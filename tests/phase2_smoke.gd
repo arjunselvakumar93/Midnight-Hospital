@@ -46,7 +46,12 @@ func run() -> void:
 	use.physical_keycode = KEY_E
 	use.pressed = true
 	Input.parse_input_event(use)
+	Input.flush_buffered_events()
+	await process_frame
 	await frames(3)
+	use.pressed = false
+	Input.parse_input_event(use)
+	Input.flush_buffered_events()
 	var security_door = main.hospital.get_node("InteractiveDoors/Securityoffice")
 	check(absf(security_door.target_angle)>0.1,"E interaction action opens targeted door")
 	security_door.reset()
