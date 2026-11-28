@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071012">
+<meta name="description" content="Midnight Hospital. Some patients never left. A first-person psychological survival horror game.">
+<title>Midnight Hospital — Some patients never left.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23071012'/%3E%3Cpath d='M6 24V8l10 9L26 8v16' fill='none' stroke='%23a8c7bd' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ink:#071012;--mist:#d2ddd7;--dim:#93aaa3;--line:#29423e;--accent:#b8d9c9;--red:#d59389}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--ink);color:var(--mist);font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{overflow:hidden}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}#canvas{display:block;width:100%;height:100%;outline:none}#launcher{position:fixed;inset:0;z-index:5;overflow:auto;background:radial-gradient(ellipse at 75% 20%,#15332e99,transparent 65%),linear-gradient(120deg,#050c10f5,#0b1619f5);display:grid;place-items:center;padding:45px 24px}#launcher[hidden]{display:none}.frame{width:min(940px,100%);position:relative;border-top:1px solid var(--line);padding-top:24px}.eyebrow{letter-spacing:.22em;font-size:11px;color:var(--dim);display:flex;justify-content:space-between;text-transform:uppercase}.clock{color:var(--red)}h1{font-weight:350;font-size:clamp(38px,6vw,70px);line-height:1.04;letter-spacing:.1em;margin:42px 0 18px}h1 span{display:block}.tagline{font-family:Georgia,serif;font-size:24px;font-style:italic;color:var(--dim);margin:0 0 32px}.intro{line-height:1.8;max-width:500px;font-size:14px;color:#a7bcb3}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:55px}.launch{display:flex;align-items:center;gap:20px;margin:30px 0 20px}#play{border:1px solid #88ad9b;background:#bad0c4;color:#0a1715;padding:16px 32px;letter-spacing:.12em;font-size:12px;font-weight:700;text-transform:uppercase}#play:hover{background:#d1e4d7}#play:disabled{opacity:.5;cursor:wait}#progress{width:100%;height:4px;accent-color:#a3c6b6;display:block;margin:14px 0}#status{font-size:12px;color:var(--dim);min-height:36px;line-height:1.6}.controls{border-left:1px solid var(--line);padding-left:28px;margin-top:38px}.controls h2{font-size:11px;letter-spacing:.17em;color:var(--dim);font-weight:500;text-transform:uppercase}.control{display:flex;justify-content:space-between;gap:20px;margin:17px 0;font-size:13px;color:#a7bab1}kbd{font:11px ui-monospace,monospace;color:#dde8e0}.notice{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;line-height:1.7;color:var(--dim)}.notice strong{color:var(--red);font-weight:500}#unsupported{color:#f1bbb0;background:#491f2444;border:1px solid #71443b;padding:16px;font-size:13px;line-height:1.6}footer{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);margin-top:34px;padding-top:18px;font-size:11px;line-height:1.6;color:var(--dim)}a{color:#a9c8bb;text-underline-offset:4px}#browser-tools{position:fixed;right:16px;top:12px;z-index:4;display:flex;gap:8px}#browser-tools button{border:1px solid #425e52;background:#071012db;color:#c2d3ca;padding:8px 12px;font-size:11px}.locked #browser-tools{opacity:.2;pointer-events:none}#browser-message{position:fixed;bottom:12px;right:16px;max-width:360px;font-size:12px;color:#c4d5c9;background:#071012dc;padding:10px;z-index:4}#browser-message:empty{display:none}@media(max-width:700px){#launcher{align-items:start;padding-top:28px}.layout{grid-template-columns:1fr;gap:0}.controls{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;margin-top:18px}h1{margin-top:30px}footer{flex-direction:column}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Midnight Hospital game. Keyboard and mouse required.">Your browser needs WebAssembly and WebGL 2.0 to run this game.</canvas>
+<div id="browser-tools"><button id="fullscreen" type="button">Full screen</button><button id="show-controls" type="button">Controls</button></div>
+<div id="browser-message" role="status" aria-live="polite"></div>
+<section id="launcher" aria-label="Game launcher">
+<div class="frame">
+<div class="eyebrow"><span>Emergency broadcast / Floor 01</span><span class="clock">00:00</span></div>
+<div class="layout"><main>
+<h1>MIDNIGHT<span>HOSPITAL</span></h1>
+<p class="tagline">Some patients never left.</p>
+<p class="intro">An abandoned ward. A sealed entrance. A second set of footsteps.<br>Uncover Project Midnight, restore emergency power and find a way out.</p>
+<div id="unsupported" role="alert" hidden></div>
+<div class="launch"><button id="play" type="button">Click to Play</button><button id="launch-fullscreen" type="button" style="border:1px solid #425e52;background:transparent;color:#b9cfc3;padding:15px 18px;font-size:12px">Full screen</button></div>
+<progress id="progress" max="100" value="0" aria-label="Loading the hospital"></progress>
+<div id="status" role="status" aria-live="polite">Ready to load. Select Enter / Resume in the game to capture the mouse and enable audio.</div>
+</main><aside class="controls"><h2>Survival instructions</h2>
+<div class="control"><kbd>W A S D + MOUSE</kbd><span>Move / look</span></div>
+<div class="control"><kbd>SHIFT / C</kbd><span>Sprint / crouch</span></div>
+<div class="control"><kbd>E</kbd><span>Interact / hide</span></div>
+<div class="control"><kbd>F / TAB</kbd><span>Flashlight / inventory</span></div>
+<div class="control"><kbd>ESC</kbd><span>Pause / release mouse</span></div>
+<p class="notice"><strong>Psychological horror warning</strong><br>Fictional pursuit and disturbing imagery. Optional light flicker; reduced flashing is on by default.</p>
+<p class="notice" id="recommendation">Use a desktop browser with a keyboard and mouse. Chrome, Edge or Firefox recommended. Progress lasts for this session; settings storage may be limited in private browsing.</p>
+</aside></div>
+<footer><span>WebAssembly / WebGL 2.0 · Single-player<br>Phase 4 development milestone</span><a href="https://github.com/arjunselvakumar93/Midnight-Hospital" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a></footer>
+</div></section>
+<script src="$GODOT_URL"></script>
+<script>
+'use strict';
+const config = $GODOT_CONFIG;
+const canvas = document.getElementById('canvas');
+const launcher = document.getElementById('launcher');
+const play = document.getElementById('play');
+const progress = document.getElementById('progress');
+const status = document.getElementById('status');
+const message = document.getElementById('browser-message');
+let started = false;
+let failed = false;
+function showProblem(text) { const box=document.getElementById('unsupported'); box.hidden=false; box.textContent=text; }
+if (typeof WebAssembly === 'undefined' || typeof Engine === 'undefined' || !Engine.isWebGLAvailable(2)) {
+  showProblem('This browser cannot start the hospital. WebAssembly and WebGL 2.0 with hardware acceleration are required. Try an updated desktop browser.');
+  play.disabled = true;
+  status.textContent = 'Unsupported browser or graphics configuration.';
+}
+if (matchMedia('(pointer:coarse)').matches) document.getElementById('recommendation').textContent='A keyboard and mouse are required. Touch-only devices are not supported; use a desktop browser.';
+window.midnightReturnToLauncher = () => { launcher.hidden=false; play.disabled=false; play.textContent='Return to hospital'; status.textContent='The game is paused. Return, then select Enter / Resume.'; };
+document.getElementById('show-controls').onclick = () => { if(document.pointerLockElement) document.exitPointerLock(); window.midnightReturnToLauncher(); };
+document.getElementById('fullscreen').onclick = async () => { try { if(document.fullscreenElement) await document.exitFullscreen(); else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); else message.textContent='Fullscreen is unavailable in this browser.'; } catch (_) { message.textContent='Fullscreen was blocked. You can continue in this window.'; } };
+document.getElementById('launch-fullscreen').onclick = document.getElementById('fullscreen').onclick;
+document.addEventListener('pointerlockchange',()=>document.body.classList.toggle('locked',!!document.pointerLockElement));
+play.onclick = async () => {
+  if(failed) { location.reload(); return; }
+  if(started) { launcher.hidden=true; canvas.focus(); return; }
+  play.disabled=true;
+  play.textContent='Loading hospital';
+  status.textContent='Downloading engine and hospital resources…';
+  const engine = new Engine(config);
+  window.midnightEngine = engine;
+  try {
+    await engine.startGame({canvas, canvasResizePolicy:2,
+      onProgress(current,total) { if(total>0) {progress.max=total;progress.value=current;status.textContent=current>=total?'Preparing the ward…':`Loading ${Math.round(current/total*100)}% · ${(current/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB`; } else {progress.removeAttribute('value');status.textContent=`Loading ${(current/1048576).toFixed(1)} MB…`; } },
+      onPrint: (...args)=>console.log(...args),
+      onPrintError: (...args)=>console.error(...args),
+      onExit(code) { if(started) { failed=true; launcher.hidden=false;play.disabled=false;play.textContent='Reload hospital';status.textContent=`The game stopped (code ${code}). Reload to begin again.`; } }
+    });
+    started=true;
+    progress.max=100;progress.value=100;
+    launcher.hidden=true;
+    canvas.focus();
+    window.midnightEngineStarted=true;
+  } catch(error) {
+    console.error(error);
+    failed=true;play.disabled=false;play.textContent='Reload hospital';
+    showProblem('The hospital could not load. Check your connection, enable hardware acceleration, and try again.');
+    status.textContent=String(error.message || error);
+  }
+};
+</script>
+</body>
+</html>

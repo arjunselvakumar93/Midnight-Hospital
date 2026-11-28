@@ -22,6 +22,11 @@ func _ready() -> void:
 	session = preload("res://scripts/gameplay/session.gd").new()
 	session.main = self
 	add_child(session)
+	if OS.has_feature("web"):
+		var platform = preload("res://scripts/web_platform.gd").new()
+		platform.name = "WebPlatform"
+		platform.main = self
+		add_child(platform)
 	set_simulation(false)
 	update_hud()
 
@@ -35,6 +40,11 @@ func configure_inputs() -> void:
 		var event := InputEventKey.new()
 		event.physical_keycode = bindings[action]
 		InputMap.action_add_event(action,event)
+	if OS.has_feature("web"):
+		# Ctrl+W is reserved by browsers; keep Ctrl and offer a safe web alias.
+		var crouch_key := InputEventKey.new()
+		crouch_key.physical_keycode = KEY_C
+		InputMap.action_add_event("crouch",crouch_key)
 
 func build_interface() -> void:
 	var canvas := CanvasLayer.new()
@@ -54,6 +64,8 @@ func build_interface() -> void:
 	root.add_child(crosshair)
 	var help := Label.new()
 	help.text = "WASD Move  SHIFT Sprint  CTRL Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / close"
+	if OS.has_feature("web"):
+		help.text = "WASD Move  SHIFT Sprint  C Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / release mouse"
 	help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	help.position = Vector2(30,-70)
 	root.add_child(help)
@@ -122,8 +134,12 @@ func build_interface() -> void:
 	fullscreen.toggled.connect(func(value: bool): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if value else DisplayServer.WINDOW_MODE_WINDOWED))
 	column.add_child(fullscreen)
 	var quit := Button.new()
-	quit.text = "Quit"
-	quit.pressed.connect(func(): get_tree().quit())
+	quit.text = "Back to browser" if OS.has_feature("web") else "Quit"
+	quit.pressed.connect(func():
+		if OS.has_feature("web"):
+			get_node("WebPlatform").return_to_launcher()
+		else:
+			get_tree().quit())
 	column.add_child(quit)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
@@ -134,9 +150,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if menu.visible and started:
 			resume()
 		else:
-			set_simulation(false)
-			menu.show()
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			pause_game()
+
+func pause_game() -> void:
+	set_simulation(false)
+	menu.show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func resume() -> void:
 	if session and session.ended:

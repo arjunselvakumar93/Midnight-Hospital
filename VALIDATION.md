@@ -70,3 +70,27 @@ The Patient is an original articulated procedural development model, not a produ
 The existing restricted-host certificate-store, global editor-settings and GLES cache-write diagnostics can still appear; they do not prevent the verified tests or renders. No network calls or external services are used by gameplay. Phase 5 ambience/direction and later campaign features remain pending. No stable version tag or automatic PR merge is authorized by these checks.
 
 Local evidence: `validation-phase2-combined.log`, `validation-phase3-combined.log`, `validation-phase4-tests.log`, `validation-phase4-final-import.log`, `validation-phase4-final-runtime.log`, `validation-phase4-render.log`, and the ignored `validation/phase3-*.png` / `phase4-*.png` captures.
+
+# Approved merges and browser deployment review
+
+The user reported manual gameplay review and explicitly approved Phase 3 and Phase 4 merges. PR #1 was merged regularly at `3a66825a2b148e40eed314fdeaedd9b89b9e3e42`. A synthetic-key headless fixture needed an input-buffer flush and process-frame yield before asserting the E action; its key release is now explicit. The validated Phase 3 checkpoint is `f2f2f58c05a7fc4c78ebf83aeaa9334beb9e5465`, tagged `v0.3.0` after 55+74 checks passed. PR #2 was retargeted to main before merging at `03f3fa0e4b8294c14f6f541e96275f89fcf1777f`, tagged `v0.4.0` after all **182 checks** passed again. No feature branch was deleted and no history was rewritten.
+
+On the web branch, `tools/validate_project.cjs` also completed import, runtime and the 55+74+53 native assertions successfully. It checks both exit status and parser/gameplay error text, rather than treating any exit-0 log as clean.
+
+## Local browser evidence
+
+Official Godot 4.7.2 matching Web templates were installed and checksum-verified. Production and opt-in diagnostic exports completed. A real HTTP server served the project at a GitHub Pages-style subpath, without COOP/COEP headers. Headless Chrome **158.0.8127.37** used WebGL 2 / ANGLE Intel Iris Xe Direct3D11. The production release booted with no diagnostic callback exposed; fullscreen entered/exited through user input.
+
+The completed local browser run passed **21 scenario checks**, with **zero critical JavaScript/engine console errors and zero failed resource responses**. Real browser keyboard/mouse input exercised pointer capture, camera movement, WASD/sprint, C crouch, F flashlight, Tab inventory and Escape. It collected eight records, opened containers, unlocked security with the key, used healing/batteries and reopened records. Numeric keypad buttons rejected an incorrect code; keyboard input accepted the clued code. Baked navigation reached all nine patrol destinations. The enemy pursued/searched, hiding worked in a locker and under bed 103, attacks observed cooldown, death/restart worked, and the fuse/power/card/door sequence ended in a physical exit crossing. A real Web Audio context was running after interaction.
+
+These scenarios use the `Web Test` preset's actor-positioning/state reader to isolate mechanics; they are not an uninterrupted human escape playthrough. The production preset has no `web_test` feature and exposes none of those callbacks. Only its output directory is eligible for Pages upload. The later harness also adds a return-to-launcher round trip and on/off flashlight captures; its final CI result will be recorded after execution.
+
+Rendered launcher, production menu/environment and outcome views were inspected. This does not establish a pixel-level desktop/web graphics equivalence or human verification of audio quality. The first cold local release startup was about 75.7 seconds, another was 60.6 seconds; the subsequent diagnostic boot in the same Chrome process took 4.4 seconds. The uncompressed release bundle was about 41 MiB. No FPS measurement, mobile claim, public-network measurement, Safari/Firefox or macOS browser test is claimed.
+
+Fixed during preparation: UTF-8 BOM prevented export preset discovery; the preset is now BOM-free. The diagnostic reader attempted `bool(null)` when looking at a non-container; it now reads container-only fields only from the correct component. Browser-reserved Ctrl+W is avoided with the additional C alias. Existing regular fog/lighting remains; web shadows use a 2048 atlas and stream playback preserves procedural PCM/spatial audio. Unsupported browsers get an explicit launcher warning, and losing pointer lock/focus pauses active play.
+
+## Deployment gate
+
+Workflow YAML was parsed locally and official action revisions were verified. GitHub Actions execution is pending the web branch push/PR; no successful deployment is claimed here. Build failures, native/browser assertion failures or export errors prevent deployment. The deployment job is limited to approved main push/manual events, depends on the successful build, and alone gets Pages/OIDC write permissions. The user must approve publication before the web PR is merged. The intended Pages URL remains unverified, so no Play Online badge/link has been added.
+
+Local evidence is in ignored `validation-merged-*.log`, `validation-web-*.log`, `.tools/validation/`, and `.tools/web-reports/`. CI retains summaries and browser captures as workflow artifacts. Cold-start latency, browser audio quality, default-speed stealth feel, user-gesture/fullscreen edge cases and sustained hardware performance remain manual review items. Phase 5 is not part of this change.
