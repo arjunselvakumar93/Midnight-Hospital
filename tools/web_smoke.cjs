@@ -51,7 +51,9 @@ async function loadGame(context, dir, diagnostic) {
   const systemBrowser = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined);
   const args = ['--enable-webgl', '--ignore-gpu-blocklist', '--autoplay-policy=user-gesture-required'];
   if(process.env.CI || process.env.WEB_SMOKE_SOFTWARE === '1') args.push('--use-angle=swiftshader','--enable-unsafe-swiftshader');
-  browser = await chromium.launch({ headless: true, executablePath: systemBrowser, args });
+  // Full Chromium avoids pointer-lock/event-loop stalls seen in the reduced
+  // Linux headless shell. Windows continues to use the installed Chrome binary.
+  browser = await chromium.launch({ headless: true, channel:systemBrowser?undefined:'chromium', executablePath: systemBrowser, args });
   report.browser = await browser.version();
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
   let page = await loadGame(context, process.argv[2] || 'build/web', false);
@@ -82,6 +84,7 @@ async function loadGame(context, dir, diagnostic) {
   await waitState(s=>s.active,'begin gameplay');
   await page.waitForFunction(() => !!document.pointerLockElement, null, { timeout:10000 });
   pass('Native game menu captures the mouse');
+  await page.bringToFront();
   // Some headless platforms discard the first locked motion as a pointer warp.
   await page.waitForTimeout(200);
   const oldYaw=(await snapshot()).yaw;
