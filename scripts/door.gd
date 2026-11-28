@@ -1,4 +1,4 @@
-﻿extends Node3D
+extends Node3D
 ## A hinge whose proposed collision volume is checked before each angular step.
 @export var display_name := "Door"
 @export var locked := false
@@ -8,6 +8,9 @@
 var target_angle := 0.0
 var leaf: AnimatableBody3D
 var paused := false
+@export var required_key := ""
+@export var required_flag := ""
+var game: Node
 
 func _ready() -> void:
 	leaf = get_node("Leaf")
@@ -19,6 +22,14 @@ func prompt() -> String:
 	return "[E] %s %s" % ["Close" if absf(target_angle) > 0.1 else "Open", display_name]
 
 func interact() -> String:
+	if game:
+		if name == "Mainentrance":
+			game.flags.entrance_checked = true
+		if locked and not required_key.is_empty() and game.inventory.count(required_key)>0:
+			locked = false
+			game.flags.security_open = true
+		if locked and not required_flag.is_empty() and game.flags.get(required_flag,false):
+			locked = false
 	if locked:
 		return lock_reason
 	target_angle = 0.0 if absf(target_angle) > 0.1 else deg_to_rad(open_angle)

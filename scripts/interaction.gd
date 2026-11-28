@@ -1,4 +1,4 @@
-﻿extends Node
+extends Node
 ## Reusable short-range ray interaction. Walls occlude prompts naturally.
 var player: CharacterBody3D
 var target: Node

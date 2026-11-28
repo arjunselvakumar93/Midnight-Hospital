@@ -1,4 +1,4 @@
-﻿extends SceneTree
+extends SceneTree
 ## Graphical render inspection; writes screenshots without altering the game scene.
 func _initialize() -> void:
 	call_deferred("run")

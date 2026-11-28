@@ -8,6 +8,7 @@ var hud: Label
 var menu: PanelContainer
 var sensitivity_slider: HSlider
 var started := false
+var session: Node
 
 func _ready() -> void:
 	configure_inputs()
@@ -18,6 +19,9 @@ func _ready() -> void:
 	player.status_changed.connect(update_hud)
 	build_interface()
 	load_settings()
+	session = preload("res://scripts/gameplay/session.gd").new()
+	session.main = self
+	add_child(session)
 	set_simulation(false)
 	update_hud()
 
@@ -49,7 +53,7 @@ func build_interface() -> void:
 	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(crosshair)
 	var help := Label.new()
-	help.text = "WASD  Move    SHIFT  Sprint    CTRL  Crouch    F  Flashlight    ESC  Pause\nE  Open / close doors. Explore reception and the patient ward."
+	help.text = "WASD Move  SHIFT Sprint  CTRL Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / close"
 	help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	help.position = Vector2(30,-70)
 	root.add_child(help)
@@ -81,7 +85,7 @@ func build_interface() -> void:
 	title.add_theme_font_size_override("font_size",28)
 	column.add_child(title)
 	var subtitle := Label.new()
-	subtitle.text = "Some patients never left.\nPHASE 02 / HOSPITAL FLOOR"
+	subtitle.text = "Some patients never left.\nMIDNIGHT / EMERGENCY EVACUATION"
 	column.add_child(subtitle)
 	var play := Button.new()
 	play.text = "Enter / Resume"
@@ -133,6 +137,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func resume() -> void:
+	if session and session.ended:
+		return
 	started = true
 	menu.hide()
 	set_simulation(true)
@@ -146,13 +152,21 @@ func restart() -> void:
 	player.stamina = 100
 	player.battery = 100
 	player.flashlight_on = true
+	player.health = 100
+	player.damage_recovery = 0
 	for door in get_tree().get_nodes_in_group("doors"):
 		door.reset()
+	if session:
+		session.reset()
 	resume()
 
 func update_hud() -> void:
 	if is_instance_valid(hud):
 		hud.text = "MIDNIGHT / 00:00\nHealth  %03d    Stamina  %03d    Battery  %03d%%\nFlashlight: %s" % [player.health, player.stamina, player.battery, "ON" if player.flashlight_on else "OFF"]
+		if session and is_instance_valid(session.ui):
+			hud.text += "\n\n"+session.objective()
+			if session.notification_time > 0:
+				hud.text += "\n"+session.notice
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
