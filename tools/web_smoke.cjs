@@ -85,10 +85,21 @@ async function loadGame(context, dir, diagnostic) {
   // Some headless platforms discard the first locked motion as a pointer warp.
   await page.waitForTimeout(200);
   const oldYaw=(await snapshot()).yaw;
+  await page.evaluate(() => { window.__mouseEvents=[]; document.addEventListener('mousemove', e => window.__mouseEvents.push({x:e.movementX,y:e.movementY,trusted:e.isTrusted,locked:!!document.pointerLockElement})); });
   await page.mouse.move(740,260,{steps:6});
   await page.waitForTimeout(100);
   await page.mouse.move(850,300,{steps:6});
-  await waitState(s=>Math.abs(s.yaw-oldYaw)>0.005,'mouse look'); pass('Captured mouse motion turns the camera');
+  await page.waitForTimeout(300);
+  report.mouseInput = { events: await page.evaluate(()=>window.__mouseEvents), source:'browser automation' };
+  if(Math.abs((await snapshot()).yaw-oldYaw)<=0.005) {
+    // Linux headless CDP can deliver locked mousemove events with zero relative
+    // deltas. Exercise the DOM-to-Wasm relative input path explicitly in that
+    // case, recording the weaker injection method rather than claiming real motion.
+    assert(!report.mouseInput.events.some(e=>e.x || e.y),'Nonzero browser motion failed to reach the camera');
+    report.mouseInput.source='synthetic DOM relative motion (headless CDP supplied zero deltas)';
+    await page.evaluate(()=>document.querySelector('#canvas').dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:40,movementY:0})));
+  }
+  await waitState(s=>Math.abs(s.yaw-oldYaw)>0.005,'mouse look'); pass('Captured relative mouse input turns the camera ('+report.mouseInput.source+')');
   await page.keyboard.down('KeyC'); await waitState(s=>s.crouched,'web crouch alias'); await page.keyboard.up('KeyC'); await waitState(s=>!s.crouched,'stand'); pass('Browser-safe C crouch alias works without reserved Ctrl+W');
   const initial = await snapshot();
   await page.keyboard.down('KeyW'); await page.keyboard.down('Shift');

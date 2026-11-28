@@ -97,7 +97,7 @@ Local evidence is in ignored `validation-merged-*.log`, `validation-web-*.log`, 
 
 ## Resumed publication and startup profiling
 
-Publication was explicitly authorized after successful validation. Existing PR #3 and all local work were preserved. Its first CI failure was a headless Linux test assumption: the first pointer-locked motion can be discarded as a warp. The harness now sends a short real motion sequence and still asserts a changed camera angle. Sprint movement is checked in the facing direction rather than assuming world -Z, and waits for both displacement and stamina use.
+Publication was explicitly authorized after successful validation. Existing PR #3 and all local work were preserved. Linux CI exposed a headless pointer-motion limitation. The harness records DOM movement deltas and first attempts normal browser automation. If those events contain only zero relative deltas, it explicitly injects a relative DOM mouse event and still requires the actual WebAssembly camera angle to change. Reports identify that weaker injection method; it is not a claim of real hardware mouse testing on Linux. Nonzero browser motion that fails to turn the camera remains a test failure. Local Windows Chrome previously passed ordinary browser mouse automation. Sprint movement is checked in the facing direction rather than assuming world -Z, and waits for both displacement and stamina use.
 
 Fresh-process Chrome 158 / Intel Iris Xe measurements with HTTP cache disabled and identical profiling hooks:
 
