@@ -126,7 +126,18 @@ async function loadGame(context, dir, diagnostic) {
   const records=await snapshot(); assert.equal(records.documents,8); assert.notEqual(records.enemy_state,'Dormant'); pass('All eight records collect and classified report triggers the enemy before the director card');
   await command('enemy_chase'); await waitState(s=>s.enemy_detection>0,'gradual detection'); await waitState(s=>s.enemy_state==='Chase'&&s.enemy_position[2]>-14.5,'enemy chase',15000); await command('break_sight'); await waitState(s=>s.enemy_state==='Search','lost sight search',15000); pass('Enemy sees, navigates toward the player and searches after occlusion');
   await command('park_enemy');
-  for(const spot of [0,5]) { await command('hiding',{spot}); await page.waitForTimeout(250); await page.keyboard.press('KeyE'); await waitState(s=>s.hidden,'hide'); await page.waitForTimeout(650); const hidden=await snapshot(); assert(!hidden.enemy_can_see); await page.keyboard.down('KeyW'); await page.waitForTimeout(250); await page.keyboard.up('KeyW'); const still=await snapshot(); assert(Math.abs(still.position[0]-hidden.position[0])<0.02); await page.keyboard.press('KeyE'); await waitState(s=>!s.hidden,'leave hiding'); }
+  for(const spot of [0,5]) {
+    await command('hiding',{spot}); await page.waitForTimeout(250); await page.keyboard.press('KeyE');
+    const hidden=await waitState(s=>s.hidden&&!s.hiding_transition,'completed hiding entry');
+    assert(!hidden.enemy_can_see);
+    await page.keyboard.down('KeyW');
+    let still;
+    try { still=await waitState(s=>s.physics_frame>=hidden.physics_frame+5,'hidden movement physics'); }
+    finally { await page.keyboard.up('KeyW'); }
+    assert(still.hidden&&!still.hiding_transition);
+    assert(Math.hypot(...still.position.map((v,i)=>v-hidden.position[i]))<0.02,'Completed hiding blocks displacement');
+    await page.keyboard.press('KeyE'); await waitState(s=>!s.hidden&&!s.hiding_transition,'completed hiding exit');
+  }
   pass('Locker and under-bed hiding conceal, block movement and allow safe exit');
   await command('enemy_attack'); await waitState(s=>s.health===68,'enemy damage'); await page.waitForTimeout(800); assert.equal((await snapshot()).health,68); await command('damage',{amount:100}); await waitState(s=>s.ended&&s.ui_mode==='outcome','death'); await page.screenshot({path:path.join(reportDir,'death.png')}); await clickButton('Restart from reception'); await waitState(s=>!s.ended&&s.health===100&&s.enemy_state==='Dormant','death restart'); pass('Enemy attack cooldown, death screen and native restart work');
   await collect('security_key','drawer'); await command('door',{door:'Securityoffice'}); await page.waitForTimeout(150); await page.keyboard.press('KeyE'); await waitState(s=>s.flags.security_open,'replay security'); await collect('incident'); await collect('admission');
