@@ -7,9 +7,9 @@
 - [x] Phase 2 graphical launch and rendered-view inspection.
 - [ ] Phase 2 user acceptance: full human walkthrough, door checks from both sides, preferred graphics/display settings and consumer-hardware performance. See README checklist.
 - [x] Phase 3 implementation and automated validation: session inventory, eight records, containers, consumables, keys/card, keypad, fuse/power, contextual objectives and an enemy-free escape route. 74 progression checks plus 55 regression checks pass; UI renders inspected. Human gameplay approval pending.
-- [ ] Phase 4: navigation mesh, The Patient FSM, hearing/vision, hiding, damage and blocked-path recovery.
+- [x] Phase 4 implementation: runtime navigation bake, physical room/door traversal, articulated original Patient model, FSM, vision/hearing and memory, chase/search/attacks, four lockers/two under-bed spaces, witnessed hiding, damage/death and full reset. Automated and graphical validation recorded in VALIDATION.md; full human gameplay approval pending.
 - [ ] Phase 5: spatial audio/buses and restrained horror event director.
 - [ ] Phase 6: complete 10-15 minute loop, expanded menus/settings, checkpoints, death/escape, performance and regression testing.
 - [ ] Phase 7: surgery, morgue, laboratory, expanded story, multiple endings and desktop release exports.
 
-Phase 3 is on its dedicated feature branch. Phase 4 will branch from it after available checks pass. Neither branch may be merged or tagged stable without manual gameplay approval.
+Phase 3 is on feature/phase-3-inventory-puzzles (PR targets main). Phase 4 is based on it at feature/phase-4-enemy-ai (stacked PR targets Phase 3). Neither branch may be merged or tagged stable without manual gameplay approval. Phase 5 has not started.

@@ -18,6 +18,10 @@ var notification_time := 0.0
 var p = preload("res://scripts/props.gd").new()
 var objects: Array[Node] = []
 var power_lights: Array[OmniLight3D] = []
+var noise: Node
+var enemy: CharacterBody3D
+var hiding: Node3D
+var navigation: NavigationRegion3D
 
 func _ready() -> void:
 	name = "GameSession"
@@ -30,6 +34,20 @@ func _ready() -> void:
 	main.player.died.connect(func(): finish(false))
 	build_world()
 	configure_doors()
+	noise = preload("res://scripts/enemy/noise.gd").new()
+	add_child(noise)
+	main.player.noise = noise
+	main.player.audio_feedback = feedback
+	hiding = preload("res://scripts/enemy/hiding.gd").new()
+	hiding.game = self
+	add_child(hiding)
+	navigation = preload("res://scripts/enemy/hospital_navigation.gd").new()
+	add_child(navigation)
+	navigation.build(main)
+	enemy = preload("res://scripts/enemy/patient.gd").new()
+	enemy.game = self
+	add_child(enemy)
+	main.player.collision_mask = 5
 
 func _process(delta: float) -> void:
 	if main.player.active and not ended:
@@ -76,11 +94,15 @@ func collect(id: String) -> bool:
 		flags.shutdown_known = true
 	if id == "security_key":
 		flags.entrance_checked = true
+	if id == "experiment" and enemy:
+		enemy.activate()
 	return true
 
 func perform(item: Node) -> String:
 	match item.kind:
 		"pickup", "document":
+			if item.item_id == "access_card" and inventory.count("experiment")==0:
+				return "Director's card is sealed with the classified report. Read the report first."
 			if collect(item.item_id):
 				item.taken = true
 				item.hide()
@@ -104,6 +126,8 @@ func submit_code(code: String) -> bool:
 	return true
 
 func operate_power() -> String:
+	if noise:
+		noise.emit_noise(get_node("PowerPanel").global_position,10,"electrical switch")
 	if flags.get("power",false):
 		return "Emergency bus stable."
 	if not flags.get("fuse_inserted",false):
@@ -163,6 +187,10 @@ func reset() -> void:
 	notification_time = 0
 	ui.mode = ""
 	ui.panel.hide()
+	if hiding:
+		hiding.reset()
+	if enemy:
+		enemy.reset()
 	for item in objects:
 		item.reset()
 		item.collision_layer = 1
@@ -174,6 +202,13 @@ func apply_power() -> void:
 	for light in power_lights:
 		light.visible = flags.get("power",false)
 	main.hospital.get_node("Lighting/ExitSign").visible = flags.get("power",false)
+
+func visibility_at(at: Vector3) -> float:
+	var brightness := 0.2
+	for light in main.hospital.get_node("Lighting").get_children()+power_lights:
+		if light is OmniLight3D and light.visible:
+			brightness = maxf(brightness,light.light_energy*clampf(1.0-at.distance_to(light.global_position)/light.omni_range,0,1))
+	return clampf(brightness,0.2,1.2)
 
 func add_object(id: String, kind: String, pos: Vector3, label: String = "", angle: float = 0) -> Node:
 	var item := StaticBody3D.new()

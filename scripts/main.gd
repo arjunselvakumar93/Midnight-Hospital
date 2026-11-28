@@ -128,6 +128,8 @@ func build_interface() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _unhandled_input(event: InputEvent) -> void:
+	if session and session.ended:
+		return
 	if event.is_action_pressed("pause"):
 		if menu.visible and started:
 			resume()
@@ -148,12 +150,14 @@ func restart() -> void:
 	player.position = hospital.get_node("PlayerSpawn").position
 	player.rotation = Vector3.ZERO
 	player.camera.rotation = Vector3.ZERO
+	player.camera.position = Vector3(0,1.57,0)
 	player.velocity = Vector3.ZERO
 	player.stamina = 100
 	player.battery = 100
 	player.flashlight_on = true
 	player.health = 100
 	player.damage_recovery = 0
+	player.foot_distance = 0
 	for door in get_tree().get_nodes_in_group("doors"):
 		door.reset()
 	if session:
@@ -167,6 +171,10 @@ func update_hud() -> void:
 			hud.text += "\n\n"+session.objective()
 			if session.notification_time > 0:
 				hud.text += "\n"+session.notice
+			if session.enemy and session.enemy.state in ["Chase","Attack"]:
+				hud.text += "\nFootsteps quicken nearby. Break line of sight."
+			if session.enemy and session.enemy.debug_enabled:
+				hud.text += "\nDEV: %s | detection %.2f | last %s" % [session.enemy.state,session.enemy.detection,str(session.enemy.last_known)]
 
 func save_settings() -> void:
 	var config := ConfigFile.new()
@@ -188,7 +196,15 @@ func load_settings() -> void:
 
 func set_simulation(enabled: bool) -> void:
 	player.active = enabled
+	hud.visible = enabled
 	hospital.get_node("Lighting").set_process(enabled)
 	hospital.get_node("ReceptionDust").speed_scale = 1.0 if enabled else 0.0
 	for door in get_tree().get_nodes_in_group("doors"):
 		door.paused = not enabled
+	if session and session.enemy:
+		session.enemy.paused = not enabled
+	if session and session.hiding and session.hiding.transition and session.hiding.transition.is_valid():
+		if enabled:
+			session.hiding.transition.play()
+		else:
+			session.hiding.transition.pause()

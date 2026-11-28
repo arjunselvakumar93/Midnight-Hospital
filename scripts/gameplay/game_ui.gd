@@ -40,6 +40,12 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory") and game.main.started and not game.ended:
+		if mode.is_empty() and not game.main.player.active:
+			return
+		if game.main.player.hidden:
+			game.notify("Leave hiding before opening inventory.")
+			get_viewport().set_input_as_handled()
+			return
 		if mode.is_empty():
 			inventory()
 		else:
