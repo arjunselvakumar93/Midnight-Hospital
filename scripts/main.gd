@@ -172,7 +172,7 @@ func resume() -> void:
 	set_simulation(true)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func restart() -> void:
+func restart(resume_play: bool = true) -> void:
 	player.position = hospital.get_node("PlayerSpawn").position
 	player.rotation = Vector3.ZERO
 	player.camera.rotation = Vector3.ZERO
@@ -188,7 +188,10 @@ func restart() -> void:
 		door.reset()
 	if session:
 		session.reset()
-	resume()
+	if resume_play:
+		resume()
+	else:
+		pause_game()
 
 func update_hud() -> void:
 	if is_instance_valid(hud):
