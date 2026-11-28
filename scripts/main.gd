@@ -1,0 +1,180 @@
+extends Node3D
+
+const PlayerController = preload("res://scripts/player.gd")
+const Interaction = preload("res://scripts/interaction.gd")
+var hospital: Node3D
+var player: PlayerController
+var hud: Label
+var menu: PanelContainer
+var sensitivity_slider: HSlider
+var started := false
+
+func _ready() -> void:
+	configure_inputs()
+	hospital = get_node("HospitalFloor")
+	player = PlayerController.new()
+	player.position = hospital.get_node("PlayerSpawn").position
+	add_child(player)
+	player.status_changed.connect(update_hud)
+	build_interface()
+	load_settings()
+	set_simulation(false)
+	update_hud()
+
+func configure_inputs() -> void:
+	var bindings := {"forward": KEY_W, "back": KEY_S, "left": KEY_A, "right": KEY_D,
+		"sprint": KEY_SHIFT, "crouch": KEY_CTRL, "flashlight": KEY_F,
+		"interact": KEY_E, "inventory": KEY_TAB, "pause": KEY_ESCAPE}
+	for action in bindings:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		var event := InputEventKey.new()
+		event.physical_keycode = bindings[action]
+		InputMap.action_add_event(action,event)
+
+func build_interface() -> void:
+	var canvas := CanvasLayer.new()
+	add_child(canvas)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(root)
+	hud = Label.new()
+	hud.position = Vector2(30,25)
+	hud.add_theme_font_size_override("font_size",18)
+	root.add_child(hud)
+	var crosshair := Label.new()
+	crosshair.text = "·"
+	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(crosshair)
+	var help := Label.new()
+	help.text = "WASD  Move    SHIFT  Sprint    CTRL  Crouch    F  Flashlight    ESC  Pause\nE  Open / close doors. Explore reception and the patient ward."
+	help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	help.position = Vector2(30,-70)
+	root.add_child(help)
+	var prompt := Label.new()
+	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	prompt.position = Vector2(-230,45)
+	prompt.custom_minimum_size.x = 460
+	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.add_theme_font_size_override("font_size",20)
+	root.add_child(prompt)
+	var interaction := Interaction.new()
+	interaction.player = player
+	interaction.prompt_label = prompt
+	add_child(interaction)
+	menu = PanelContainer.new()
+	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	menu.position = Vector2(-240,-290)
+	menu.custom_minimum_size = Vector2(480,580)
+	root.add_child(menu)
+	var margin := MarginContainer.new()
+	for side in ["left","top","right","bottom"]:
+		margin.add_theme_constant_override("margin_"+side,24)
+	menu.add_child(margin)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation",12)
+	margin.add_child(column)
+	var title := Label.new()
+	title.text = "MIDNIGHT HOSPITAL"
+	title.add_theme_font_size_override("font_size",28)
+	column.add_child(title)
+	var subtitle := Label.new()
+	subtitle.text = "Some patients never left.\nPHASE 02 / HOSPITAL FLOOR"
+	column.add_child(subtitle)
+	var play := Button.new()
+	play.text = "Enter / Resume"
+	play.pressed.connect(resume)
+	column.add_child(play)
+	var reset := Button.new()
+	reset.text = "Restart exploration"
+	reset.pressed.connect(restart)
+	column.add_child(reset)
+	var label := Label.new()
+	label.text = "Mouse sensitivity"
+	column.add_child(label)
+	sensitivity_slider = HSlider.new()
+	sensitivity_slider.min_value = 0.0005
+	sensitivity_slider.max_value = 0.006
+	sensitivity_slider.step = 0.0001
+	sensitivity_slider.value = player.sensitivity
+	sensitivity_slider.value_changed.connect(func(value: float): player.sensitivity = value; save_settings())
+	column.add_child(sensitivity_slider)
+	var bob := CheckButton.new()
+	bob.text = "Subtle head bob"
+	bob.button_pressed = true
+	bob.toggled.connect(func(value: bool): player.head_bob = value; save_settings())
+	column.add_child(bob)
+	bob.name = "HeadBob"
+	var comfort := CheckButton.new()
+	comfort.name = "ReducedFlashing"
+	comfort.text = "Reduced flashing"
+	comfort.button_pressed = true
+	comfort.toggled.connect(func(value: bool): player.reduced_flashing = value; hospital.get_node("Lighting").reduced_flashing = value; save_settings())
+	column.add_child(comfort)
+	var fullscreen := CheckButton.new()
+	fullscreen.text = "Fullscreen"
+	fullscreen.toggled.connect(func(value: bool): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if value else DisplayServer.WINDOW_MODE_WINDOWED))
+	column.add_child(fullscreen)
+	var quit := Button.new()
+	quit.text = "Quit"
+	quit.pressed.connect(func(): get_tree().quit())
+	column.add_child(quit)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if menu.visible and started:
+			resume()
+		else:
+			set_simulation(false)
+			menu.show()
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func resume() -> void:
+	started = true
+	menu.hide()
+	set_simulation(true)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func restart() -> void:
+	player.position = hospital.get_node("PlayerSpawn").position
+	player.rotation = Vector3.ZERO
+	player.camera.rotation = Vector3.ZERO
+	player.velocity = Vector3.ZERO
+	player.stamina = 100
+	player.battery = 100
+	player.flashlight_on = true
+	for door in get_tree().get_nodes_in_group("doors"):
+		door.reset()
+	resume()
+
+func update_hud() -> void:
+	if is_instance_valid(hud):
+		hud.text = "MIDNIGHT / 00:00\nHealth  %03d    Stamina  %03d    Battery  %03d%%\nFlashlight: %s" % [player.health, player.stamina, player.battery, "ON" if player.flashlight_on else "OFF"]
+
+func save_settings() -> void:
+	var config := ConfigFile.new()
+	config.set_value("controls","sensitivity",player.sensitivity)
+	config.set_value("comfort","head_bob",player.head_bob)
+	config.set_value("comfort","reduced_flashing",player.reduced_flashing)
+	config.save("user://settings.cfg")
+
+func load_settings() -> void:
+	var config := ConfigFile.new()
+	if config.load("user://settings.cfg") == OK:
+		player.sensitivity = float(config.get_value("controls","sensitivity",0.0022))
+		player.head_bob = bool(config.get_value("comfort","head_bob",true))
+		sensitivity_slider.set_value_no_signal(player.sensitivity)
+		menu.find_child("HeadBob",true,false).set_pressed_no_signal(player.head_bob)
+		player.reduced_flashing = bool(config.get_value("comfort","reduced_flashing",true))
+		menu.find_child("ReducedFlashing",true,false).set_pressed_no_signal(player.reduced_flashing)
+		hospital.get_node("Lighting").reduced_flashing = player.reduced_flashing
+
+func set_simulation(enabled: bool) -> void:
+	player.active = enabled
+	hospital.get_node("Lighting").set_process(enabled)
+	hospital.get_node("ReceptionDust").speed_scale = 1.0 if enabled else 0.0
+	for door in get_tree().get_nodes_in_group("doors"):
+		door.paused = not enabled

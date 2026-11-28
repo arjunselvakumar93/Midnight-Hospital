@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_la1wf"]
+[ext_resource type="Material" path="res://materials/wood.res" id="2_18pbm"]
+[ext_resource type="Material" path="res://materials/metal.res" id="3_q5w8r"]
+[ext_resource type="Material" path="res://materials/glass.res" id="4_t58dd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ju5n0"]
+size = Vector3(1.5, 2.35, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kgbum"]
+size = Vector3(1.5, 2.35, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pg2b6"]
+size = Vector3(1.4, 0.3, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ey00f"]
+size = Vector3(0.48, 0.58, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4ayau"]
+size = Vector3(0.19, 0.04, 0.08)
+
+[node name="HospitalDoor" type="Node3D" unique_id=867575918]
+script = ExtResource("1_la1wf")
+
+[node name="Leaf" type="AnimatableBody3D" parent="." unique_id=1643149889]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="Leaf" unique_id=1542155253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="Leaf" unique_id=75267925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="Leaf/DoorSlab" unique_id=1623510769]
+material_override = ExtResource("2_18pbm")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="Leaf" unique_id=1381247420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="Leaf/KickPlate" unique_id=1771519133]
+material_override = ExtResource("3_q5w8r")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="Leaf" unique_id=1818604026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="Leaf/GlassPane" unique_id=2110602292]
+material_override = ExtResource("4_t58dd")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="Leaf" unique_id=594805924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="Leaf/Handle" unique_id=898995527]
+material_override = ExtResource("3_q5w8r")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="Leaf" unique_id=195224432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="Leaf/@Node3D@6" unique_id=304563582]
+material_override = ExtResource("3_q5w8r")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="Leaf" unique_id=1229520614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="Leaf/@Node3D@8" unique_id=407599310]
+material_override = ExtResource("4_t58dd")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="Leaf" unique_id=2028552637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="Leaf/@Node3D@10" unique_id=540932054]
+material_override = ExtResource("3_q5w8r")
+mesh = SubResource("BoxMesh_4ayau")

@@ -1,0 +1,57 @@
+﻿# Godot generated caches
+.godot/
+.import/
+shader_cache/
+.shader_cache/
+
+# Builds and generated executables (keep authored binary .res materials)
+/build/
+/builds/
+/dist/
+/exports/
+/export/
+*.exe
+*.dll
+*.pdb
+*.dylib
+*.so
+*.app/
+*.apk
+*.aab
+*.pck
+
+# Local validation evidence; validation source tools remain tracked
+/validation/
+*.log
+
+# Local tooling, configuration and credentials
+/.tools/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+export_credentials.cfg
+/export_presets.cfg
+/.codex/
+/.agents/
+/.aws/
+
+# Temporary, OS and IDE files
+*.tmp
+*.temp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.vs/
+*.sln
+*.csproj
+*.user
