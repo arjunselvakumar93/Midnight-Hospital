@@ -9,8 +9,13 @@ var menu: PanelContainer
 var sensitivity_slider: HSlider
 var started := false
 var session: Node
+const Startup = preload("res://scripts/startup_metrics.gd")
+
+func _enter_tree() -> void:
+	Startup.mark("scene_enter")
 
 func _ready() -> void:
+	Startup.mark("main_ready_begin")
 	configure_inputs()
 	hospital = get_node("HospitalFloor")
 	player = PlayerController.new()
@@ -20,8 +25,10 @@ func _ready() -> void:
 	build_interface()
 	load_settings()
 	session = preload("res://scripts/gameplay/session.gd").new()
+	Startup.mark("procedural_begin")
 	session.main = self
 	add_child(session)
+	Startup.mark("procedural_end")
 	if OS.has_feature("web"):
 		var platform = preload("res://scripts/web_platform.gd").new()
 		platform.name = "WebPlatform"

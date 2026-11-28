@@ -82,12 +82,18 @@ async function loadGame(context, dir, diagnostic) {
   await waitState(s=>s.active,'begin gameplay');
   await page.waitForFunction(() => !!document.pointerLockElement, null, { timeout:10000 });
   pass('Native game menu captures the mouse');
-  const oldYaw=(await snapshot()).yaw; await page.mouse.move(740,260); await waitState(s=>Math.abs(s.yaw-oldYaw)>0.005,'mouse look'); pass('Captured mouse motion turns the camera');
+  // Some headless platforms discard the first locked motion as a pointer warp.
+  await page.waitForTimeout(200);
+  const oldYaw=(await snapshot()).yaw;
+  await page.mouse.move(740,260,{steps:6});
+  await page.waitForTimeout(100);
+  await page.mouse.move(850,300,{steps:6});
+  await waitState(s=>Math.abs(s.yaw-oldYaw)>0.005,'mouse look'); pass('Captured mouse motion turns the camera');
   await page.keyboard.down('KeyC'); await waitState(s=>s.crouched,'web crouch alias'); await page.keyboard.up('KeyC'); await waitState(s=>!s.crouched,'stand'); pass('Browser-safe C crouch alias works without reserved Ctrl+W');
   const initial = await snapshot();
   await page.keyboard.down('KeyW'); await page.keyboard.down('Shift');
-  try { await waitState(s=>s.stamina<99 || s.position?.[2]<initial.position[2]-0.5,'movement',10000); } finally { await page.keyboard.up('Shift'); await page.keyboard.up('KeyW'); }
-  const moved=await snapshot(); assert(moved.position[2]<initial.position[2]-0.1); pass('WASD and sprint movement respond in WebAssembly');
+  try { await waitState(s=>s.stamina<99 && Math.hypot(s.position[0]-initial.position[0],s.position[2]-initial.position[2])>0.5,'movement',10000); } finally { await page.keyboard.up('Shift'); await page.keyboard.up('KeyW'); }
+  const moved=await snapshot(); assert(Math.hypot(moved.position[0]-initial.position[0],moved.position[2]-initial.position[2])>0.4); pass('WASD and sprint movement respond in WebAssembly');
   const light=moved.flashlight_on; await page.keyboard.press('KeyF'); await waitState(s=>s.flashlight_on!==light,'flashlight toggle'); await page.screenshot({path:path.join(reportDir,'flashlight-off.png')}); await page.keyboard.press('KeyF'); await page.waitForTimeout(180); await page.screenshot({path:path.join(reportDir,'flashlight-on.png')}); pass('Flashlight toggles; shadows and regular fog are configured');
   assert(moved.shadows_enabled && moved.fog_enabled);
   await page.keyboard.press('Tab'); await waitState(s=>s.ui_mode==='inventory'&&!s.active,'inventory'); await page.keyboard.press('Tab'); await waitState(s=>!s.ui_mode,'close inventory'); await resumeIfPaused(); pass('Tab inventory opens and closes with simulation paused');

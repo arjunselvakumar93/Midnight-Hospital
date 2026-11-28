@@ -232,3 +232,5 @@ References: [Godot Web export](https://docs.godotengine.org/en/stable/tutorials/
 ## Licensing
 
 No open-source license has been granted. No third-party attribution notices have been removed. See the asset provenance above.
+
+Startup profiling isolated shader compilation/link-status waits, not procedural construction or navigation, as the cold-start bottleneck on the tested Intel/ANGLE driver. A web-only four-light-per-object limit reduced a paired fresh-process click-to-first-frame sample from 47.46 s to 38.70 s; desktop lighting remains unchanged. This is a single-machine comparison, not an FPS/CDN guarantee. Some overlapping light contributions differ on web. See VALIDATION.md and `node tools/profile_startup.cjs --label profile` for reproducible timing stages; `--url` profiles an HTTP deployment and `--software` selects a software-rendered test.

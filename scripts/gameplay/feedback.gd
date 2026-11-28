@@ -3,6 +3,8 @@ extends Node
 var voice: AudioStreamPlayer
 func _ready() -> void:
 	voice = AudioStreamPlayer.new()
+	if OS.has_feature("web"):
+		voice.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	voice.volume_db = -21
 	add_child(voice)
 func cue(success: bool = true) -> void:
@@ -32,6 +34,8 @@ func world_cue(at: Vector3, frequency: float = 120, seconds: float = 0.07) -> vo
 		data.encode_s16(i*2,int(sin(TAU*frequency*i/22050)*envelope*16000))
 	stream.data = data
 	var sound := AudioStreamPlayer3D.new()
+	if OS.has_feature("web"):
+		sound.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	add_child(sound)
 	sound.global_position = at+Vector3.UP*0.2
 	sound.stream = stream

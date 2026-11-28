@@ -50,6 +50,15 @@ const status = document.getElementById('status');
 const message = document.getElementById('browser-message');
 let started = false;
 let failed = false;
+window.midnightTimings = {};
+window.midnightMark = name => { window.midnightTimings[name] = performance.now(); };
+if(new URLSearchParams(location.search).has('profile')) {
+  window.midnightProfile = {};
+  for(const name of ['compileShader','linkProgram','getShaderParameter','getProgramParameter','drawElements','drawArrays']) {
+    const original = WebGL2RenderingContext.prototype[name];
+    WebGL2RenderingContext.prototype[name] = function(...args) { const begin=performance.now(); try {return original.apply(this,args);} finally {const entry=window.midnightProfile[name] ||= {calls:0,ms:0};entry.calls++;entry.ms+=performance.now()-begin;} };
+  }
+}
 function showProblem(text) { const box=document.getElementById('unsupported'); box.hidden=false; box.textContent=text; }
 if (typeof WebAssembly === 'undefined' || typeof Engine === 'undefined' || !Engine.isWebGLAvailable(2)) {
   showProblem('This browser cannot start the hospital. WebAssembly and WebGL 2.0 with hardware acceleration are required. Try an updated desktop browser.');
@@ -68,16 +77,24 @@ play.onclick = async () => {
   play.disabled=true;
   play.textContent='Loading hospital';
   status.textContent='Downloading engine and hospital resources…';
-  const engine = new Engine(config);
+  window.midnightMark('click');
+  const engine = new Engine({...config, canvas, canvasResizePolicy:2,
+    onProgress(current,total) { if(total>0) {progress.max=total;progress.value=current;status.textContent=current>=total?'Initializing the engine and preparing the ward…':`Loading ${Math.round(current/total*100)}% · ${(current/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB`; } else {progress.removeAttribute('value');status.textContent=`Loading ${(current/1048576).toFixed(1)} MB…`; } },
+    onPrint: (...args)=>console.log(...args), onPrintError: (...args)=>console.error(...args)
+  });
   window.midnightEngine = engine;
   try {
-    await engine.startGame({canvas, canvasResizePolicy:2,
-      onProgress(current,total) { if(total>0) {progress.max=total;progress.value=current;status.textContent=current>=total?'Preparing the ward…':`Loading ${Math.round(current/total*100)}% · ${(current/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB`; } else {progress.removeAttribute('value');status.textContent=`Loading ${(current/1048576).toFixed(1)} MB…`; } },
-      onPrint: (...args)=>console.log(...args),
-      onPrintError: (...args)=>console.error(...args),
+    await Promise.all([
+      engine.init(config.executable).then(()=>window.midnightMark('wasm_ready')),
+      engine.preloadFile(`${config.executable}.pck`,`${config.executable}.pck`).then(()=>window.midnightMark('resources_ready'))
+    ]);
+    status.textContent='Building the ward and compiling graphics…';
+    window.midnightMark('engine_start');
+    await engine.start({args:['--main-pack',`${config.executable}.pck`,...(config.args || [])],
       onExit(code) { if(started) { failed=true; launcher.hidden=false;play.disabled=false;play.textContent='Reload hospital';status.textContent=`The game stopped (code ${code}). Reload to begin again.`; } }
     });
     started=true;
+    window.midnightMark('engine_started');
     progress.max=100;progress.value=100;
     launcher.hidden=true;
     canvas.focus();

@@ -25,7 +25,23 @@ jobs:
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
+      - name: Cache verified engine and Web templates
+        id: godot-cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            .tools/bin/godot
+            ~/.local/share/godot/export_templates/4.7.2.stable
+          key: godot-linux-4.7.2-cadd3204-f298490b
+      - name: Cache Chromium and npm downloads
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm
+          key: chromium-linux-playwright-1.65.1
       - name: Install checksum-verified Godot and matching Web templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail

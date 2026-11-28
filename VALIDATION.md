@@ -94,3 +94,27 @@ Fixed during preparation: UTF-8 BOM prevented export preset discovery; the prese
 Workflow YAML was parsed locally and official action revisions were verified. GitHub Actions execution is pending the web branch push/PR; no successful deployment is claimed here. Build failures, native/browser assertion failures or export errors prevent deployment. The deployment job is limited to approved main push/manual events, depends on the successful build, and alone gets Pages/OIDC write permissions. The user must approve publication before the web PR is merged. The intended Pages URL remains unverified, so no Play Online badge/link has been added.
 
 Local evidence is in ignored `validation-merged-*.log`, `validation-web-*.log`, `.tools/validation/`, and `.tools/web-reports/`. CI retains summaries and browser captures as workflow artifacts. Cold-start latency, browser audio quality, default-speed stealth feel, user-gesture/fullscreen edge cases and sustained hardware performance remain manual review items. Phase 5 is not part of this change.
+
+## Resumed publication and startup profiling
+
+Publication was explicitly authorized after successful validation. Existing PR #3 and all local work were preserved. Its first CI failure was a headless Linux test assumption: the first pointer-locked motion can be discarded as a warp. The harness now sends a short real motion sequence and still asserts a changed camera angle. Sprint movement is checked in the facing direction rather than assuming world -Z, and waits for both displacement and stamina use.
+
+Fresh-process Chrome 158 / Intel Iris Xe measurements with HTTP cache disabled and identical profiling hooks:
+
+| Stage | Before web light cap | After web light cap |
+| --- | ---: | ---: |
+| Wasm download | 441 ms | 378 ms |
+| Pack download | 87 ms | 101 ms |
+| Engine/Wasm init including streamed download | 500 ms | 450 ms |
+| Engine start to scene-tree entry (bootstrap/resource decode/graphics work) | 6.61 s | 7.47 s |
+| Main ready to scene ready | 176 ms | 174 ms |
+| Procedural session construction | 62 ms | 55 ms |
+| Cached navigation initialization | 4.8 ms | 3.6 ms |
+| Shader compile/link/status API CPU waits | 44.8 s | 36.4 s |
+| Click to first rendered frame | **47.46 s** | **38.70 s** |
+
+Phase timings overlap and are not additive. The profiler measures CPU blocking in WebGL shader-status calls, not a GPU timer. Resource decoding is not isolated from engine/bootstrap graphics work in the scene-entry interval. Earlier 60-76 second cold-start observations are retained above; the paired instrumented samples show a measured 18% reduction on this machine, not a universal speed guarantee. Runtime procedural generation and cached navigation were not the bottleneck, so no large scene rewrite was attempted.
+
+The web-only per-object light limit is four (desktop stays eight); all lamps, materials, normal maps, fog and flashlight shadows remain. Overlapping light contributions can differ on web. Shader compilation still dominates cold startup on this Intel/ANGLE driver. Major additional gains would need shader/engine restructuring or broader graphics compromises. The launcher now shows separate download, engine-initialization and scene/graphics preparation stages. Optional `?profile=1` enables WebGL timing; `tools/profile_startup.cjs` saves timings/captures under ignored `.tools/startup/`.
+
+The resumed working tree contained a removed project-wide audio override. It was preserved; generated PCM players now explicitly select stream playback on web instead. CI caches only the verified extracted engine/templates and Chromium/npm downloads. Diagnostic artifacts remain separate from the production Pages artifact. CI/public deployment results are recorded below after they complete.

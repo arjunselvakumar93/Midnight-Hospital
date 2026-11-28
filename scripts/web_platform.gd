@@ -12,6 +12,9 @@ func _ready() -> void:
 		var probe = preload("res://scripts/web_test_probe.gd").new()
 		probe.main = main
 		add_child(probe)
+	preload("res://scripts/startup_metrics.gd").mark("scene_ready")
+	await RenderingServer.frame_post_draw
+	preload("res://scripts/startup_metrics.gd").mark("first_frame")
 func _browser_event(args: Array) -> void:
 	if args.size()>0 and main.started and main.player.active and not main.session.ended:
 		main.pause_game()
