@@ -17,6 +17,7 @@ Phases 3 and 4 are approved and merged into main. Both historical feature branch
 - [x] Web implementation: tracked single-threaded export presets, branded launcher, browser focus/pointer handling, C crouch alias, stream audio override, reduced shadow atlas and pre-baked navigation.
 - [x] Local browser scenarios: release boot/fullscreen and diagnostic controls, UI/puzzles, enemy/hiding, audio, death/restart and escape verified in Chrome. See VALIDATION.md for scope and limits.
 - [x] Deployment workflow implemented with checksum-verified engine/templates, native/browser validation, artifact upload and main-only deployment gate.
-- [ ] GitHub Actions run and web PR review: tracked in the web deployment PR.
-- [ ] Explicit publication approval, merge web PR, configure Pages source as Actions if needed, deploy and verify the public URL.
-- [ ] Add prominent Play Online link/badge after successful public deployment; test cold startup, audio quality and sustained performance in ordinary browsers.
+- [x] GitHub Actions validation passed; web PR #3 reviewed and merged under explicit publication authorization.
+- [x] Publication approved, PR merged, Pages source set to Actions, production deployed and public URL verified.
+- [x] Prominent Play Online link/badge added after public deployment verification.
+- [ ] Further ordinary-browser audio-quality, cold-start and sustained-performance review; Firefox/Safari and macOS coverage.
