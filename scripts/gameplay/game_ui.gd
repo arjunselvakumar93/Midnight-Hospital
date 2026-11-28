@@ -162,4 +162,4 @@ func outcome(victory: bool) -> void:
 	label("Some patients never left." if victory else "A second set of footsteps. Then nothing.",22)
 	label("Time %02d:%02d   /   Records %d of 8\nItems recovered %d" % [int(game.elapsed)/60,int(game.elapsed)%60,game.inventory.documents_found(),game.collected_total])
 	button("Restart from reception",func(): panel.hide(); mode=""; game.main.restart())
-	button("Return to menu",func(): panel.hide(); mode=""; game.main.restart(); game.main.set_simulation(false); game.main.menu.show(); Input.mouse_mode=Input.MOUSE_MODE_VISIBLE)
+	button("Return to menu",func(): panel.hide(); mode=""; game.main.restart(false))

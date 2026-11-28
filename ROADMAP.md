@@ -6,10 +6,17 @@
 - [x] Phase 2 automated checks: engine import/runtime, movement regression, ray prompts and E, capsule room routes, door collision/opening/obstruction/recovery, spawn, perimeter rays and restart.
 - [x] Phase 2 graphical launch and rendered-view inspection.
 - [ ] Phase 2 user acceptance: full human walkthrough, door checks from both sides, preferred graphics/display settings and consumer-hardware performance. See README checklist.
-- [x] Phase 3 implementation and automated validation: session inventory, eight records, containers, consumables, keys/card, keypad, fuse/power, contextual objectives and an enemy-free escape route. 74 progression checks plus 55 regression checks pass; UI renders inspected. Human gameplay approval pending.
-- [x] Phase 4 implementation: runtime navigation bake, physical room/door traversal, articulated original Patient model, FSM, vision/hearing and memory, chase/search/attacks, four lockers/two under-bed spaces, witnessed hiding, damage/death and full reset. Automated and graphical validation recorded in VALIDATION.md; full human gameplay approval pending.
+- [x] Phase 3 implementation and automated validation: session inventory, eight records, containers, consumables, keys/card, keypad, fuse/power, contextual objectives and an enemy-free escape route. 74 progression checks plus 55 regression checks pass; UI renders inspected. User manual gameplay approval received; PR #1 merged with regular ancestry and tagged v0.3.0.
+- [x] Phase 4 implementation: runtime navigation bake, physical room/door traversal, articulated original Patient model, FSM, vision/hearing and memory, chase/search/attacks, four lockers/two under-bed spaces, witnessed hiding, damage/death and full reset. Automated and graphical validation recorded in VALIDATION.md; user manual gameplay approval received; PR #2 retargeted to main, merged regularly and tagged v0.4.0.
 - [ ] Phase 5: spatial audio/buses and restrained horror event director.
 - [ ] Phase 6: complete 10-15 minute loop, expanded menus/settings, checkpoints, death/escape, performance and regression testing.
 - [ ] Phase 7: surgery, morgue, laboratory, expanded story, multiple endings and desktop release exports.
 
-Phase 3 is on feature/phase-3-inventory-puzzles (PR targets main). Phase 4 is based on it at feature/phase-4-enemy-ai (stacked PR targets Phase 3). Neither branch may be merged or tagged stable without manual gameplay approval. Phase 5 has not started.
+Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phase 5 has not started.
+
+- [x] Web implementation: tracked single-threaded export presets, branded launcher, browser focus/pointer handling, C crouch alias, stream audio override, reduced shadow atlas and pre-baked navigation.
+- [x] Local browser scenarios: release boot/fullscreen and diagnostic controls, UI/puzzles, enemy/hiding, audio, death/restart and escape verified in Chrome. See VALIDATION.md for scope and limits.
+- [x] Deployment workflow implemented with checksum-verified engine/templates, native/browser validation, artifact upload and main-only deployment gate.
+- [ ] GitHub Actions run and web PR review: tracked in the web deployment PR.
+- [ ] Explicit publication approval, merge web PR, configure Pages source as Actions if needed, deploy and verify the public URL.
+- [ ] Add prominent Play Online link/badge after successful public deployment; test cold startup, audio quality and sustained performance in ordinary browsers.

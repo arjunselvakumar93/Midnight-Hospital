@@ -1,0 +1,113 @@
+name: Validate and deploy Web
+
+on:
+  push:
+    branches: [main, feature/web-deployment]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Cache verified engine and Web templates
+        id: godot-cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            .tools/bin/godot
+            ~/.local/share/godot/export_templates/4.7.2.stable
+          key: godot-linux-4.7.2-cadd3204-f298490b
+      - name: Cache Chromium and npm downloads
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.npm
+          key: chromium-linux-playwright-1.65.1
+      - name: Install checksum-verified Godot and matching Web templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable"
+          mkdir -p .tools/bin "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          curl --fail --location --retry 3 --silent --show-error "$base/Godot_v4.7.2-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/godot.zip" -d .tools/bin
+          mv .tools/bin/Godot_v4.7.2-stable_linux.x86_64 .tools/bin/godot
+          chmod +x .tools/bin/godot
+          curl --fail --location --retry 3 --silent --show-error "$base/Godot_v4.7.2-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
+          echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  $RUNNER_TEMP/templates.tpz" | sha256sum --check
+          unzip -j -q "$RUNNER_TEMP/templates.tpz" templates/web_nothreads_release.zip templates/web_nothreads_debug.zip templates/version.txt -d "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          .tools/bin/godot --version
+      - name: Import, parse, run and validate all 182 gameplay checks
+        run: node tools/validate_project.cjs .tools/bin/godot
+      - name: Bake browser navigation and export production and diagnostic builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          .tools/bin/godot --headless --path . --script tools/bake_web_navigation.gd
+          mkdir -p build/web build/web-test
+          .tools/bin/godot --headless --path . --export-release Web build/web/index.html
+          .tools/bin/godot --headless --path . --export-debug "Web Test" build/web-test/index.html
+          test -s build/web/index.html
+          test -s build/web/index.js
+          test -s build/web/index.wasm
+          test -s build/web/index.pck
+      - name: Install isolated Chromium test tooling
+        run: |
+          npm install --prefix .tools/browser --no-audit --no-fund playwright-core@1.65.1
+          node .tools/browser/node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Test browser startup, controls and game progression over HTTP
+        env:
+          CI: 'true'
+        run: node tools/web_smoke.cjs build/web build/web-test
+      - name: Retain validation summaries and browser captures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-validation-${{ github.run_id }}
+          path: |
+            .tools/web-reports/
+            .tools/validation/summary.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Upload validated production Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: build/web
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build-web
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure approved main deployment
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Deploy validated artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

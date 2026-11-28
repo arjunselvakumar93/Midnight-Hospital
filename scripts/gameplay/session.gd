@@ -33,6 +33,7 @@ func _ready() -> void:
 	inventory.changed.connect(func(): main.update_hud())
 	main.player.died.connect(func(): finish(false))
 	build_world()
+	preload("res://scripts/startup_metrics.gd").mark("items_ready")
 	configure_doors()
 	noise = preload("res://scripts/enemy/noise.gd").new()
 	add_child(noise)
@@ -41,12 +42,15 @@ func _ready() -> void:
 	hiding = preload("res://scripts/enemy/hiding.gd").new()
 	hiding.game = self
 	add_child(hiding)
+	preload("res://scripts/startup_metrics.gd").mark("hiding_ready")
 	navigation = preload("res://scripts/enemy/hospital_navigation.gd").new()
 	add_child(navigation)
 	navigation.build(main)
+	preload("res://scripts/startup_metrics.gd").mark("navigation_ready")
 	enemy = preload("res://scripts/enemy/patient.gd").new()
 	enemy.game = self
 	add_child(enemy)
+	preload("res://scripts/startup_metrics.gd").mark("enemy_ready")
 	main.player.collision_mask = 5
 
 func _process(delta: float) -> void:

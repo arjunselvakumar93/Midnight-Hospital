@@ -26,3 +26,4 @@
 - Never force-push or rewrite existing history.
 - Do not introduce unrelated code changes or unnecessary files.
 - When a prerequisite phase is unmerged, base the next authorized phase branch on that completed branch and target its stacked pull request at the prerequisite branch. Retarget only after the prerequisite is approved and merged; never merge automatically.
+- Web exports must stay single-threaded and use the Compatibility renderer for Pages. Bake navigation before export. Keep diagnostic actor/state controls gated by the separate web_test feature; upload only the production build. Do not publish or merge the web deployment PR before explicit publication approval.

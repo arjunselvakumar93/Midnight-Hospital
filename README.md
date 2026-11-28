@@ -6,15 +6,15 @@ Some patients never left.
 [![Forks](https://img.shields.io/github/forks/arjunselvakumar93/Midnight-Hospital?style=flat)](https://github.com/arjunselvakumar93/Midnight-Hospital/forks)
 [![Version](https://img.shields.io/github/v/tag/arjunselvakumar93/Midnight-Hospital?label=checkpoint)](https://github.com/arjunselvakumar93/Midnight-Hospital/tags)
 
-The combined Phase 4 branch connects exploration, inventory, records, puzzles and escape with a roaming enemy and stealth. The stable main branch remains at the Phase 2 checkpoint until gameplay approval.
+Phases 3 and 4 are approved and merged into main: exploration, inventory, records, puzzles and escape are connected with a roaming enemy and stealth. Milestones v0.3.0 and v0.4.0 preserve their validated commits. Browser export and deployment are under review on feature/web-deployment; no public browser release is claimed yet.
 
 ## Overview and story
 
 Midnight Hospital is a single-player, offline, first-person psychological survival horror project. You wake in an abandoned hospital at midnight with no memory of arriving. The planned story follows patient records and evidence of Project Midnight, an illegal neurological experiment, while the player seeks an escape from a creature known as The Patient.
 
-**Current status:** Phases 1-4 are implemented on the combined Phase 4 feature branch. Inventory, eight readable records, puzzles, consumables, escape/death, The Patient and hiding are connected. Both phase pull requests require manual gameplay approval before merging. Full manual playtesting and performance benchmarking remain pending. The initial gameplay target is 10-15 minutes; the eventual 45-60 minute game is a roadmap goal, not current playable content.
+**Current status:** Phases 1-4 are implemented and merged after the user approved manual gameplay review. Inventory, eight readable records, puzzles, consumables, escape/death, The Patient and hiding are connected. Browser manual review, macOS and performance benchmarking remain pending. The initial gameplay target is 10-15 minutes; the eventual 45-60 minute game is a roadmap goal, not current playable content.
 
-**Technology:** Godot 4.7.2, GDScript, Compatibility/OpenGL rendering, original procedural geometry and PBR materials. Source targets Windows and macOS; only Windows validation has been performed. No paid services or runtime network dependencies are required.
+**Technology:** Godot 4.7.2, GDScript, Compatibility/OpenGL rendering, original procedural geometry and PBR materials. Desktop source targets Windows and macOS. Native validation has been performed on Windows; the web branch also has real headless Chrome testing. macOS remains untested. No paid services or runtime network dependencies are required.
 
 ## Implemented features
 
@@ -41,8 +41,8 @@ Actual in-engine captures from the Phase 2 graphical validation harness; these a
 | --- | --- | --- |
 | 1 | First-person movement, flashlight and foundation | Implemented |
 | 2 | Hospital environment, props, lighting and doors | Implemented; manual acceptance pending |
-| 3 | Inventory, documents and puzzles | Implemented; manual approval pending |
-| 4 | The Patient enemy AI and hiding | Implemented; manual approval pending |
+| 3 | Inventory, documents and puzzles | Approved and merged; v0.3.0 |
+| 4 | The Patient enemy AI and hiding | Approved and merged; v0.4.0 |
 | 5 | Horror direction and spatial audio | Planned |
 | 6 | Complete playable MVP, saves and escape/death flow | Planned |
 | 7 | Additional departments, story and endings | Planned |
@@ -57,7 +57,7 @@ See [ROADMAP.md](ROADMAP.md) for detailed progress and [VALIDATION.md](VALIDATIO
    ```sh
    git clone https://github.com/arjunselvakumar93/Midnight-Hospital.git
    cd Midnight-Hospital
-   git switch feature/phase-4-enemy-ai
+   git switch main
    ```
 
 3. Import `project.godot` in Godot and press **F5**. Click **Enter / Resume**.
@@ -189,8 +189,48 @@ The stealth fixture tests sight/hearing, physical navigation into every accessib
 
 Human acceptance must still cover: follow clues without a walkthrough; use actual Tab/Esc and mouse/keyboard keypad input; open doors from both sides under pursuit; hide in every locker and both beds unseen and while witnessed; restore power during patrol; survive a full escape; die and restart; test return-to-menu and comfort settings. Confirm readability, animation feel, audio levels and fairness at normal speeds. macOS, exported builds, prolonged stability and 1080p hardware benchmarking remain unverified. Runtime navigation baking can add startup cost, and single-enemy dynamic door navigation is heuristic rather than a general crowds system.
 
-Phase 3 PR targets main. Phase 4 is stacked on Phase 3 until it is approved and merged. Do not merge either PR or create a stable tag without explicit manual gameplay approval. Phase 5 and later work has not started.
+PR #1 and PR #2 were merged into main with regular merge commits after explicit manual gameplay approval. Future feature work still requires separate branches and review. Phase 5 has not started.
+
+## Browser build and deployment review
+
+The `feature/web-deployment` branch adds the real Godot WebAssembly/WebGL 2.0 export, a branded loading/controls page, mouse/focus pause handling, fullscreen and a browser-safe **C crouch** alias. Ctrl remains available, but Ctrl+W is a browser-reserved shortcut; use C on the web. Audio starts after interaction. Quit returns to the launcher instead of terminating the browser engine.
+
+**Publication is pending approval.** The intended GitHub Pages address is `https://arjunselvakumar93.github.io/Midnight-Hospital/`. It is a deployment target, not a verified Play Online link. A prominent Play Online link/badge will be added only after the approved workflow has deployed successfully and the public URL is checked.
+
+The production `Web` preset uses the existing Compatibility renderer, single-threaded templates, no GDExtension or service worker, and no cross-origin-isolation requirement. Regular environment fog and atmospheric lamps are retained; the flashlight keeps shadows with a 2048-pixel web atlas. There is no volumetric fog/SSAO dependency. Navigation is baked once from actual collision geometry before export and loaded as a resource in the browser. Screenshots, test sources and local tools are excluded from the game pack. Desktop navigation and graphics remain unchanged.
+
+Use the standard Godot **4.7.2** editor and install its matching export templates (Editor > Manage Export Templates). The workflow downloads official release assets and verifies their SHA-256 digests. `export_presets.cfg` contains no credentials; generated builds remain ignored under `build/`.
+
+From the web branch, create `build/web` and `build/web-test` directories, then run (replace `Godot` with the installed executable):
+
+```text
+node tools/validate_project.cjs Godot
+Godot --headless --path . --script tools/bake_web_navigation.gd
+Godot --headless --path . --export-release Web build/web/index.html
+Godot --headless --path . --export-debug "Web Test" build/web-test/index.html
+node tools/serve_web.cjs build/web 8060
+```
+
+Open `http://127.0.0.1:8060/Midnight-Hospital/` over HTTP, not `file://`. Click to Play, then Enter / Resume in the game. Escape releases the mouse; leaving the tab pauses active gameplay. Fullscreen is available from the launcher or the in-game browser toolbar. A keyboard and mouse are required; touch-only play is not supported.
+
+For reproducible Chromium scenarios:
+
+```text
+npm install --prefix .tools/browser --no-audit --no-fund playwright-core@1.65.1
+node .tools/browser/node_modules/playwright-core/cli.js install chromium
+node tools/web_smoke.cjs build/web build/web-test
+```
+
+Windows uses installed Chrome by default; set `CHROME_PATH` to choose another Chromium executable. Linux/macOS use the installed Playwright Chromium. Linux CI installs browser dependencies with `install --with-deps chromium`. The private `Web Test` preset adds opt-in state inspection and actor positioning so the harness can exercise real keyboard/mouse input, physics, UI, puzzles and AI. The production preset never exposes those controls, and only `build/web` is uploaded as the Pages game. This is automated scenario testing, not a natural human walkthrough or an FPS benchmark. Reports/captures are stored under ignored `.tools/web-reports/`.
+
+`.github/workflows/web-deploy.yml` validates native gameplay, exports both presets, runs browser scenarios, retains test reports and uploads the production Pages artifact. It runs on main/web-branch pushes and PRs, and supports manual dispatch. Deployment needs the successful build and is restricted to main push/manual events; feature branches and PRs cannot deploy. The deployment job alone receives `pages: write` and `id-token: write`. GitHub Pages must be configured with **GitHub Actions** as its source. The web PR must not be merged until browser validation passes and publication is explicitly approved.
+
+Single-threaded audio uses Godot stream playback to preserve the original generated PCM/spatial cues, with potential extra latency. Browser storage/fullscreen policies can vary. The first local release startup took about 60-76 seconds; a later diagnostic startup in the same Chrome process took about 4 seconds. The uncompressed game bundle is roughly 41 MiB. These are specific local observations, not network/CDN or consumer hardware guarantees. Manual sound quality, cold-start behavior, sustained performance, Firefox/Safari and the actual public URL still need review.
+
+References: [Godot Web export](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html), [custom HTML shell](https://docs.godotengine.org/en/stable/tutorials/platform/web/customizing_html5_shell.html), [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Licensing
 
 No open-source license has been granted. No third-party attribution notices have been removed. See the asset provenance above.
+
+Startup profiling isolated shader compilation/link-status waits, not procedural construction or navigation, as the cold-start bottleneck on the tested Intel/ANGLE driver. A web-only four-light-per-object limit reduced a paired fresh-process click-to-first-frame sample from 47.46 s to 38.70 s; desktop lighting remains unchanged. This is a single-machine comparison, not an FPS/CDN guarantee. Some overlapping light contributions differ on web. See VALIDATION.md and `node tools/profile_startup.cjs --label profile` for reproducible timing stages; `--url` profiles an HTTP deployment and `--software` selects a software-rendered test.

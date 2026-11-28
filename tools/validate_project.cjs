@@ -1,0 +1,34 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const godot = process.argv[2] || process.env.GODOT || 'godot';
+const entries = [
+  { name: 'import', args: ['--editor', '--quit'] },
+  { name: 'runtime', args: ['--quit-after', '120'] },
+  { name: 'phase2', args: ['--script', 'tests/phase2_smoke.gd'], count: 55 },
+  { name: 'phase3', args: ['--script', 'tests/phase3_progression.gd'], count: 74 },
+  { name: 'phase4', args: ['--script', 'tests/phase4_stealth.gd'], count: 53 },
+];
+fs.mkdirSync(path.join(root, '.tools', 'validation'), { recursive: true });
+const results = [];
+for (const entry of entries) {
+  const result = spawnSync(godot, ['--headless', '--path', root, ...entry.args], {
+    cwd: root, encoding: 'utf8', timeout: 150000,
+    env: { ...process.env, GODOT_SILENCE_ROOT_WARNING: '1' }, maxBuffer: 8 * 1024 * 1024,
+  });
+  const output = (result.stdout || '') + (result.stderr || '');
+  fs.writeFileSync(path.join(root, '.tools', 'validation', `${entry.name}.log`), output);
+  const count = (output.match(/^PASS:/gm) || []).length;
+  const errors = /SCRIPT ERROR|Parse Error|FAIL:|NavigationServer navigation map query failed|ERROR: Failed (?:loading|to load)|Missing browser navigation/i.test(output);
+  if (result.error || result.status !== 0 || errors || (entry.count && count !== entry.count)) {
+    console.error(output);
+    console.error(result.error || `${entry.name} failed: exit ${result.status}, ${count} checks`);
+    process.exit(1);
+  }
+  results.push({ name: entry.name, checks: count, exit: result.status });
+  console.log(`PASS ${entry.name}: ${count} assertions, exit 0`);
+}
+fs.writeFileSync(path.join(root, '.tools', 'validation', 'summary.json'), JSON.stringify(results, null, 2));
+console.log('PASS total: 182 gameplay assertions plus import/runtime validation');

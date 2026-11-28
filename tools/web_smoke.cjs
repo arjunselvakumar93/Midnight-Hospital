@@ -1,0 +1,153 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { createServer } = require('./serve_web.cjs');
+const root = path.resolve(__dirname, '..');
+const { chromium } = require(path.join(root, '.tools/browser/node_modules/playwright-core'));
+const reportDir = path.join(root, '.tools/web-reports');
+fs.mkdirSync(reportDir, { recursive: true });
+const report = { checks: [], console: [], failures: [], missing: [], note: 'Headless Chromium. Diagnostic scenarios position actors; keyboard, mouse, UI, physics and game rules run in WebAssembly. Not a natural full human playthrough.' };
+const servers = [];
+let browser;
+function pass(name) { report.checks.push(name); console.log('PASS: ' + name); }
+async function serve(dir) {
+  const server = createServer(path.resolve(root, dir));
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  servers.push(server);
+  return `http://127.0.0.1:${server.address().port}/Midnight-Hospital/`;
+}
+async function loadGame(context, dir, diagnostic) {
+  for (const file of ['index.html', 'index.js', 'index.wasm', 'index.pck']) assert(fs.statSync(path.join(root, dir, file)).size > 0, file + ' exists');
+  const url = await serve(dir);
+  const page = await context.newPage();
+  page.on('pageerror', error => report.failures.push(String(error)));
+  page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) { if(!report.console.includes(msg.text())) report.console.push(msg.text()); if(msg.type() === 'error' && !report.failures.includes(msg.text())) report.failures.push(msg.text()); } });
+  page.on('response', response => { if (response.status() >= 400) report.missing.push(`${response.status()} ${response.url()}`); });
+  await page.addInitScript(() => {
+    window.__observedAudio = [];
+    const Native = window.AudioContext || window.webkitAudioContext;
+    if (Native) window.AudioContext = new Proxy(Native, { construct(target, args) { const ctx = Reflect.construct(target, args); window.__observedAudio.push(ctx); return ctx; } });
+  });
+  await page.goto(url, { waitUntil: 'domcontentloaded' });
+  assert(await page.locator('#launcher').isVisible());
+  assert(!(await page.locator('#play').isDisabled()), await page.locator('#unsupported').textContent());
+  assert(await page.locator('#progress').isVisible());
+  await page.screenshot({ path: path.join(reportDir, diagnostic ? 'diagnostic-launcher.png' : 'launcher.png') });
+  const began = Date.now();
+  await page.locator('#play').click();
+  await page.waitForFunction(() => window.midnightEngineStarted && window.midnightRuntimeReady, null, { timeout: 180000 });
+  await page.waitForTimeout(1200);
+  assert(!(await page.locator('#launcher').isVisible()));
+  const graphics = await page.evaluate(() => { const gl = document.querySelector('#canvas').getContext('webgl2'); const info = gl?.getExtension('WEBGL_debug_renderer_info'); return { webgl2: !!gl, renderer: info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER), crossOriginIsolated, diagnosticExposed: typeof window.midnightProbeCommand === 'function' }; });
+  assert(graphics.webgl2 && !graphics.crossOriginIsolated, 'Single-threaded build boots without isolation headers');
+  assert.equal(graphics.diagnosticExposed, diagnostic, 'Production must not expose diagnostic controls');
+  report[diagnostic ? 'diagnosticBoot' : 'releaseBoot'] = { milliseconds: Date.now() - began, ...graphics };
+  pass(diagnostic ? 'Diagnostic build boots with WebGL 2 and baked navigation' : 'Production release boots on a project subpath without COOP/COEP or diagnostic hooks');
+  await page.screenshot({ path: path.join(reportDir, diagnostic ? 'diagnostic-menu.png' : 'release-menu.png') });
+  return page;
+}
+(async () => {
+  const systemBrowser = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : undefined);
+  const args = ['--enable-webgl', '--ignore-gpu-blocklist', '--autoplay-policy=user-gesture-required'];
+  if(process.env.CI || process.env.WEB_SMOKE_SOFTWARE === '1') args.push('--use-angle=swiftshader','--enable-unsafe-swiftshader');
+  // Full Chromium avoids pointer-lock/event-loop stalls seen in the reduced
+  // Linux headless shell. Windows continues to use the installed Chrome binary.
+  browser = await chromium.launch({ headless: true, channel:systemBrowser?undefined:'chromium', executablePath: systemBrowser, args });
+  report.browser = await browser.version();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  let page = await loadGame(context, process.argv[2] || 'build/web', false);
+  const fullscreenEnabled = await page.evaluate(() => document.fullscreenEnabled);
+  if(fullscreenEnabled) { await page.locator('#fullscreen').click(); await page.waitForFunction(() => !!document.fullscreenElement); await page.evaluate(() => document.exitFullscreen()); pass('Browser fullscreen enters and exits through a user gesture'); }
+  else report.fullscreen = 'Unavailable in this test environment';
+  await page.close();
+  if(process.argv.includes('--boot-only')) {
+    assert.equal(report.missing.length,0,'No failed resources');
+    assert.equal(report.failures.length,0,'No boot errors: '+report.failures.join('\n'));
+    return;
+  }
+  page = await loadGame(context, process.argv[3] || 'build/web-test', true);
+  const snapshot = async () => page.evaluate(() => JSON.parse(window.midnightProbeSnapshot || '{}'));
+  const waitState = async (predicate, label, timeout = 20000) => { const end=Date.now()+timeout; let state; while(Date.now()<end) { if(report.failures.length) throw Error(report.failures.slice(0,8).join("\n")); state=await snapshot(); if(predicate(state)) return state; await page.waitForTimeout(80); } throw Error(label+'; last state '+JSON.stringify(state)); };
+  let sequence = 0;
+  const command = async (action, values = {}) => { const id=++sequence; await page.evaluate(json => window.midnightProbeCommand(json), JSON.stringify({ id, action, ...values })); const state=await waitState(s=>s.last_id===id,action); assert(!state.error,state.error); return state; };
+  const clickRect = async rect => { assert(rect,'UI rectangle exists'); await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2); await page.waitForTimeout(120); };
+  const clickButton = async text => { const state=await snapshot(); const button=(state.buttons || []).find(b=>b.text===text || b.text.includes(text)); assert(button,'Button '+text+' in '+JSON.stringify(state.buttons)); await clickRect(button); };
+  const resumeIfPaused = async () => { const state=await snapshot(); if(!state.active && !state.ended && !state.ui_mode) { await clickButton('Enter / Resume'); await waitState(s=>s.active,'resume'); } };
+  const closeModal = async () => { if((await snapshot()).ui_mode) { await page.keyboard.press('Escape'); await waitState(s=>!s.ui_mode,'close modal'); } await resumeIfPaused(); };
+  const approach = async (id, kind) => { await resumeIfPaused(); await command('approach',{ item:id, ...(kind?{kind}:{}) }); await waitState(s=>s.target_id===id && s.active,'ray target '+id); };
+  const collect = async (id, kind) => { const before=(await snapshot()).inventory?.[id] || 0; await approach(id,kind); if(['drawer','cabinet'].includes(kind)) { await page.keyboard.press('KeyE'); await waitState(s=>s.target_opened,'container opening'); await page.waitForTimeout(350); } await page.keyboard.press('KeyE'); await waitState(s=>(s.inventory?.[id] || 0)>before,'collect '+id); await closeModal(); };
+  await waitState(s=>s.nav_ready && s.nav_polygons>0,'baked navigation synchronization');
+  assert.equal((await command('navigation')).path_count,9);
+  pass('Baked browser navigation reaches all nine corridor and room patrol destinations');
+  await clickButton('Enter / Resume');
+  await waitState(s=>s.active,'begin gameplay');
+  await page.waitForFunction(() => !!document.pointerLockElement, null, { timeout:10000 });
+  pass('Native game menu captures the mouse');
+  await page.bringToFront();
+  // Some headless platforms discard the first locked motion as a pointer warp.
+  await page.waitForTimeout(200);
+  const oldYaw=(await snapshot()).yaw;
+  await page.evaluate(() => { window.__mouseEvents=[]; document.addEventListener('mousemove', e => window.__mouseEvents.push({x:e.movementX,y:e.movementY,trusted:e.isTrusted,locked:!!document.pointerLockElement})); });
+  await page.mouse.move(740,260,{steps:6});
+  await page.waitForTimeout(100);
+  await page.mouse.move(850,300,{steps:6});
+  await page.waitForTimeout(300);
+  report.mouseInput = { events: await page.evaluate(()=>window.__mouseEvents), source:'browser automation' };
+  if(Math.abs((await snapshot()).yaw-oldYaw)<=0.005) {
+    // Linux headless CDP can deliver each locked motion followed by an equal
+    // opposite pointer warp. Zero net motion correctly leaves the camera still.
+    // Only that recorded cancellation permits explicit DOM relative input.
+    report.mouseInput.net = report.mouseInput.events.reduce((sum,e)=>({x:sum.x+e.x,y:sum.y+e.y}),{x:0,y:0});
+    assert(Math.abs(report.mouseInput.net.x)<1 && Math.abs(report.mouseInput.net.y)<1,'Nonzero net browser motion failed to reach the camera');
+    report.mouseInput.source='synthetic DOM relative motion (headless CDP zero-net pointer warps)';
+    await page.evaluate(()=>document.querySelector('#canvas').dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:40,movementY:0})));
+  }
+  await waitState(s=>Math.abs(s.yaw-oldYaw)>0.005,'mouse look'); pass('Captured relative mouse input turns the camera ('+report.mouseInput.source+')');
+  await page.keyboard.down('KeyC'); await waitState(s=>s.crouched,'web crouch alias'); await page.keyboard.up('KeyC'); await waitState(s=>!s.crouched,'stand'); pass('Browser-safe C crouch alias works without reserved Ctrl+W');
+  const initial = await snapshot();
+  await page.keyboard.down('KeyW'); await page.keyboard.down('Shift');
+  try { await waitState(s=>s.stamina<99 && Math.hypot(s.position[0]-initial.position[0],s.position[2]-initial.position[2])>0.5,'movement',10000); } finally { await page.keyboard.up('Shift'); await page.keyboard.up('KeyW'); }
+  const moved=await snapshot(); assert(Math.hypot(moved.position[0]-initial.position[0],moved.position[2]-initial.position[2])>0.4); pass('WASD and sprint movement respond in WebAssembly');
+  const light=moved.flashlight_on; await page.keyboard.press('KeyF'); await waitState(s=>s.flashlight_on!==light,'flashlight toggle'); await page.screenshot({path:path.join(reportDir,'flashlight-off.png')}); await page.keyboard.press('KeyF'); await page.waitForTimeout(180); await page.screenshot({path:path.join(reportDir,'flashlight-on.png')}); pass('Flashlight toggles; shadows and regular fog are configured');
+  assert(moved.shadows_enabled && moved.fog_enabled);
+  await page.keyboard.press('Tab'); await waitState(s=>s.ui_mode==='inventory'&&!s.active,'inventory'); await page.keyboard.press('Tab'); await waitState(s=>!s.ui_mode,'close inventory'); await resumeIfPaused(); pass('Tab inventory opens and closes with simulation paused');
+  await page.keyboard.press('Escape'); await waitState(s=>!s.active&&!s.ui_mode,'pause'); await page.waitForFunction(()=>!document.pointerLockElement); await resumeIfPaused(); pass('Escape releases pointer lock and pauses safely');
+  await collect('evacuation');
+  await collect('security_key','drawer');
+  await command('door',{door:'Securityoffice'}); await waitState(s=>s.target_name==='Security office','security door ray'); await page.keyboard.press('KeyE'); await waitState(s=>s.flags.security_open,'key unlock'); pass('Real E input collects a key from an animated drawer and unlocks security');
+  for(const id of ['incident','restricted','admission','nurse','maintenance']) await collect(id);
+  await collect('battery'); await collect('medkit');
+  await command('drain'); await page.keyboard.press('Tab'); await waitState(s=>s.ui_mode==='inventory','inventory supply'); await clickButton('Flashlight battery'); await clickButton('Use supply'); await waitState(s=>s.battery===100,'battery use'); await page.keyboard.press('Tab'); await waitState(s=>!s.ui_mode,'supply close'); await resumeIfPaused();
+  await command('damage',{amount:45}); await page.keyboard.press('Tab'); await waitState(s=>s.ui_mode==='inventory','medkit inventory'); await clickButton('Medical kit'); await clickButton('Use supply'); await waitState(s=>s.health===100,'medkit healing'); await clickButton('Patient 013 admission'); await waitState(s=>s.ui_mode==='document','review document'); await clickButton('Back to inventory'); await closeModal(); pass('Inventory supplies heal/recharge and collected documents reopen');
+  await approach('','keypad'); await page.keyboard.press('KeyE'); await waitState(s=>s.ui_mode==='keypad','keypad');
+  for(let i=0;i<4;i++) await clickButton('9'); await clickButton('Confirm'); await waitState(s=>s.keypad_status?.includes('DENIED'),'wrong keypad'); await clickButton('Clear'); await clickRect((await snapshot()).code_entry); await page.keyboard.type('0317'); await page.keyboard.press('Enter'); await waitState(s=>s.flags.ward_unlocked&&s.keypad_status?.includes('GRANTED'),'correct code'); await closeModal(); pass('Keypad pointer buttons reject wrong code and keyboard input unlocks ward 103');
+  await approach('access_card'); await page.keyboard.press('KeyE'); await page.waitForTimeout(300); assert(!(await snapshot()).inventory.access_card); await collect('experiment'); await collect('access_card'); await collect('director');
+  const records=await snapshot(); assert.equal(records.documents,8); assert.notEqual(records.enemy_state,'Dormant'); pass('All eight records collect and classified report triggers the enemy before the director card');
+  await command('enemy_chase'); await waitState(s=>s.enemy_detection>0,'gradual detection'); await waitState(s=>s.enemy_state==='Chase'&&s.enemy_position[2]>-14.5,'enemy chase',15000); await command('break_sight'); await waitState(s=>s.enemy_state==='Search','lost sight search',15000); pass('Enemy sees, navigates toward the player and searches after occlusion');
+  await command('park_enemy');
+  for(const spot of [0,5]) {
+    await command('hiding',{spot}); await page.waitForTimeout(250); await page.keyboard.press('KeyE');
+    const hidden=await waitState(s=>s.hidden&&!s.hiding_transition,'completed hiding entry');
+    assert(!hidden.enemy_can_see);
+    await page.keyboard.down('KeyW');
+    let still;
+    try { still=await waitState(s=>s.physics_frame>=hidden.physics_frame+5,'hidden movement physics'); }
+    finally { await page.keyboard.up('KeyW'); }
+    assert(still.hidden&&!still.hiding_transition);
+    assert(Math.hypot(...still.position.map((v,i)=>v-hidden.position[i]))<0.02,'Completed hiding blocks displacement');
+    await page.keyboard.press('KeyE'); await waitState(s=>!s.hidden&&!s.hiding_transition,'completed hiding exit');
+  }
+  pass('Locker and under-bed hiding conceal, block movement and allow safe exit');
+  await command('enemy_attack'); await waitState(s=>s.health===68,'enemy damage'); await page.waitForTimeout(800); assert.equal((await snapshot()).health,68); await command('damage',{amount:100}); await waitState(s=>s.ended&&s.ui_mode==='outcome','death'); await page.screenshot({path:path.join(reportDir,'death.png')}); await clickButton('Restart from reception'); await waitState(s=>!s.ended&&s.health===100&&s.enemy_state==='Dormant','death restart'); pass('Enemy attack cooldown, death screen and native restart work');
+  await collect('security_key','drawer'); await command('door',{door:'Securityoffice'}); await page.waitForTimeout(150); await page.keyboard.press('KeyE'); await waitState(s=>s.flags.security_open,'replay security'); await collect('incident'); await collect('admission');
+  await approach('','keypad'); await page.keyboard.press('KeyE'); await waitState(s=>s.ui_mode==='keypad','replay keypad'); await page.keyboard.type('0317'); await page.keyboard.press('Enter'); await waitState(s=>s.flags.ward_unlocked,'replay code'); await closeModal(); await collect('experiment'); await collect('access_card'); await command('park_enemy'); await collect('fuse','cabinet');
+  await approach('','power'); await page.keyboard.press('KeyE'); await waitState(s=>s.flags.fuse_inserted&&!s.flags.power,'fuse installation'); await page.keyboard.press('KeyE'); await waitState(s=>s.flags.power&&s.powered_lights>0,'emergency power');
+  await approach('','exit'); await page.keyboard.press('KeyE'); await waitState(s=>s.flags.exit_authorized,'card authorization'); await command('exit_approach'); await page.waitForTimeout(200); await page.keyboard.press('KeyE'); await waitState(s=>Math.abs(s.doors.Emergencyexit.angle)>1.5,'exit door'); await page.keyboard.down('KeyW'); try {await waitState(s=>s.ended&&s.health>0&&s.position[2]<-26.6,'escape completion',12000);} finally {await page.keyboard.up('KeyW');}
+  await page.screenshot({path:path.join(reportDir,'escape.png')}); pass('Fuse installation, emergency lighting, card authorization and physical exit completion work');
+  const audio = await page.evaluate(()=>window.__observedAudio.map(ctx=>ctx.state)); report.audioContexts=audio; assert(audio.includes('running'),'Web Audio context running after interaction'); pass('Web Audio initializes and runs after user input');
+  report.finalState=await snapshot();
+  await clickButton('Return to menu'); await waitState(s=>!s.active&&!s.ended,'return to menu'); await page.waitForFunction(()=>!document.pointerLockElement); await page.waitForTimeout(400); await clickButton('Back to browser'); await page.locator('#launcher').waitFor({state:'visible',timeout:10000}); await page.locator('#play').click(); await resumeIfPaused(); await waitState(s=>s.active,'return from browser launcher'); pass('Return to menu and browser launcher resume without terminating the engine');
+  assert.equal(report.missing.length,0,'No failed resources'); assert.equal(report.failures.length,0,'No JavaScript or engine console errors: '+report.failures.join('\n'));
+  pass('No critical console errors or missing resources during browser scenarios');
+})().catch(error=>{ report.failed=String(error.stack||error); console.error(report.failed); process.exitCode=1; }).finally(async()=>{ if(browser) await browser.close(); for(const server of servers) await new Promise(resolve=>server.close(resolve)); fs.writeFileSync(path.join(reportDir,'summary.json'),JSON.stringify(report,null,2)); console.log('Browser report: '+path.join(reportDir,'summary.json')); });

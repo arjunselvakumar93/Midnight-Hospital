@@ -36,7 +36,6 @@ shader_cache/
 credentials.json
 service-account*.json
 export_credentials.cfg
-/export_presets.cfg
 /.codex/
 /.agents/
 /.aws/

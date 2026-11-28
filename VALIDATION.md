@@ -70,3 +70,55 @@ The Patient is an original articulated procedural development model, not a produ
 The existing restricted-host certificate-store, global editor-settings and GLES cache-write diagnostics can still appear; they do not prevent the verified tests or renders. No network calls or external services are used by gameplay. Phase 5 ambience/direction and later campaign features remain pending. No stable version tag or automatic PR merge is authorized by these checks.
 
 Local evidence: `validation-phase2-combined.log`, `validation-phase3-combined.log`, `validation-phase4-tests.log`, `validation-phase4-final-import.log`, `validation-phase4-final-runtime.log`, `validation-phase4-render.log`, and the ignored `validation/phase3-*.png` / `phase4-*.png` captures.
+
+# Approved merges and browser deployment review
+
+The user reported manual gameplay review and explicitly approved Phase 3 and Phase 4 merges. PR #1 was merged regularly at `3a66825a2b148e40eed314fdeaedd9b89b9e3e42`. A synthetic-key headless fixture needed an input-buffer flush and process-frame yield before asserting the E action; its key release is now explicit. The validated Phase 3 checkpoint is `f2f2f58c05a7fc4c78ebf83aeaa9334beb9e5465`, tagged `v0.3.0` after 55+74 checks passed. PR #2 was retargeted to main before merging at `03f3fa0e4b8294c14f6f541e96275f89fcf1777f`, tagged `v0.4.0` after all **182 checks** passed again. No feature branch was deleted and no history was rewritten.
+
+On the web branch, `tools/validate_project.cjs` also completed import, runtime and the 55+74+53 native assertions successfully. It checks both exit status and parser/gameplay error text, rather than treating any exit-0 log as clean.
+
+## Local browser evidence
+
+Official Godot 4.7.2 matching Web templates were installed and checksum-verified. Production and opt-in diagnostic exports completed. A real HTTP server served the project at a GitHub Pages-style subpath, without COOP/COEP headers. Headless Chrome **158.0.8127.37** used WebGL 2 / ANGLE Intel Iris Xe Direct3D11. The production release booted with no diagnostic callback exposed; fullscreen entered/exited through user input.
+
+The completed local browser run passed **21 scenario checks**, with **zero critical JavaScript/engine console errors and zero failed resource responses**. Real browser keyboard/mouse input exercised pointer capture, camera movement, WASD/sprint, C crouch, F flashlight, Tab inventory and Escape. It collected eight records, opened containers, unlocked security with the key, used healing/batteries and reopened records. Numeric keypad buttons rejected an incorrect code; keyboard input accepted the clued code. Baked navigation reached all nine patrol destinations. The enemy pursued/searched, hiding worked in a locker and under bed 103, attacks observed cooldown, death/restart worked, and the fuse/power/card/door sequence ended in a physical exit crossing. A real Web Audio context was running after interaction.
+
+These scenarios use the `Web Test` preset's actor-positioning/state reader to isolate mechanics; they are not an uninterrupted human escape playthrough. The production preset has no `web_test` feature and exposes none of those callbacks. Only its output directory is eligible for Pages upload. The later harness also adds a return-to-launcher round trip and on/off flashlight captures; its final CI result will be recorded after execution.
+
+Rendered launcher, production menu/environment and outcome views were inspected. This does not establish a pixel-level desktop/web graphics equivalence or human verification of audio quality. The first cold local release startup was about 75.7 seconds, another was 60.6 seconds; the subsequent diagnostic boot in the same Chrome process took 4.4 seconds. The uncompressed release bundle was about 41 MiB. No FPS measurement, mobile claim, public-network measurement, Safari/Firefox or macOS browser test is claimed.
+
+Fixed during preparation: UTF-8 BOM prevented export preset discovery; the preset is now BOM-free. The diagnostic reader attempted `bool(null)` when looking at a non-container; it now reads container-only fields only from the correct component. Browser-reserved Ctrl+W is avoided with the additional C alias. Existing regular fog/lighting remains; web shadows use a 2048 atlas and stream playback preserves procedural PCM/spatial audio. Unsupported browsers get an explicit launcher warning, and losing pointer lock/focus pauses active play.
+
+## Deployment gate
+
+Workflow YAML was parsed locally and official action revisions were verified. GitHub Actions execution is pending the web branch push/PR; no successful deployment is claimed here. Build failures, native/browser assertion failures or export errors prevent deployment. The deployment job is limited to approved main push/manual events, depends on the successful build, and alone gets Pages/OIDC write permissions. The user must approve publication before the web PR is merged. The intended Pages URL remains unverified, so no Play Online badge/link has been added.
+
+Local evidence is in ignored `validation-merged-*.log`, `validation-web-*.log`, `.tools/validation/`, and `.tools/web-reports/`. CI retains summaries and browser captures as workflow artifacts. Cold-start latency, browser audio quality, default-speed stealth feel, user-gesture/fullscreen edge cases and sustained hardware performance remain manual review items. Phase 5 is not part of this change.
+
+## Resumed publication and startup profiling
+
+Publication was explicitly authorized after successful validation. Existing PR #3 and all local work were preserved. Linux CI exposed a headless pointer-motion limitation. The harness records DOM movement deltas and first attempts normal browser automation. Linux headless Chromium 159 emitted equal and opposite pointer-warp events, leaving zero net motion. Only if the recorded net deltas cancel, the harness explicitly injects a relative DOM mouse event and still requires the actual WebAssembly camera angle to change. Reports identify that weaker injection method; it is not a claim of real hardware mouse testing on Linux. Nonzero net browser motion that fails to turn the camera remains a test failure. Local Windows Chrome previously passed ordinary browser mouse automation. Sprint movement is checked in the facing direction rather than assuming world -Z, and waits for both displacement and stamina use.
+
+Fresh-process Chrome 158 / Intel Iris Xe measurements with HTTP cache disabled and identical profiling hooks:
+
+| Stage | Before web light cap | After web light cap |
+| --- | ---: | ---: |
+| Wasm download | 441 ms | 378 ms |
+| Pack download | 87 ms | 101 ms |
+| Engine/Wasm init including streamed download | 500 ms | 450 ms |
+| Engine start to scene-tree entry (bootstrap/resource decode/graphics work) | 6.61 s | 7.47 s |
+| Main ready to scene ready | 176 ms | 174 ms |
+| Procedural session construction | 62 ms | 55 ms |
+| Cached navigation initialization | 4.8 ms | 3.6 ms |
+| Shader compile/link/status API CPU waits | 44.8 s | 36.4 s |
+| Click to first rendered frame | **47.46 s** | **38.70 s** |
+
+Phase timings overlap and are not additive. The profiler measures CPU blocking in WebGL shader-status calls, not a GPU timer. Resource decoding is not isolated from engine/bootstrap graphics work in the scene-entry interval. Earlier 60-76 second cold-start observations are retained above; the paired instrumented samples show a measured 18% reduction on this machine, not a universal speed guarantee. Runtime procedural generation and cached navigation were not the bottleneck, so no large scene rewrite was attempted.
+
+The web-only per-object light limit is four (desktop stays eight); all lamps, materials, normal maps, fog and flashlight shadows remain. Overlapping light contributions can differ on web. Shader compilation still dominates cold startup on this Intel/ANGLE driver. Major additional gains would need shader/engine restructuring or broader graphics compromises. The launcher now shows separate download, engine-initialization and scene/graphics preparation stages. Optional `?profile=1` enables WebGL timing; `tools/profile_startup.cjs` saves timings/captures under ignored `.tools/startup/`.
+
+The resumed working tree contained a removed project-wide audio override. It was preserved; generated PCM players now explicitly select stream playback on web instead. CI caches only the verified extracted engine/templates and Chromium/npm downloads. Diagnostic artifacts remain separate from the production Pages artifact. CI/public deployment results are recorded below after they complete.
+
+A focused Chrome regression exposed an asynchronous pointer-lock race in outcome Return to menu: resetting briefly captured the pointer before releasing it. Reset now accepts a paused destination, so returning to menu never requests capture. Export and an actual death/menu/browser-launcher/resume regression passed after the fix. The full suite asserts pointer release before using the browser-return menu button.
+
+Software-rendered CI exposed a test timing assumption in hiding: a wall-clock delay can expire before a game-time tween finishes. Diagnostic state now reports hiding transitions and physics frames. The scenario waits for completed entry, holds W through at least five real physics frames, asserts all-axis displacement below 2 cm, and waits for completed exit. Gameplay hiding logic is unchanged.
