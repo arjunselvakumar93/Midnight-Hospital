@@ -11,6 +11,10 @@ func _physics_process(delta: float) -> void:
 		prompt_label.text = ""
 		return
 	remaining = maxf(0,remaining-delta)
+	if player.hidden:
+		target = player.hiding_spot
+		prompt_label.text = "[E] Leave hiding place"
+		return
 	var camera: Camera3D = player.camera
 	var query := PhysicsRayQueryParameters3D.create(camera.global_position,camera.global_position-camera.global_basis.z*2.6,1,[player.get_rid()])
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)

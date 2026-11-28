@@ -21,7 +21,7 @@ func prompt() -> String:
 		return "[E] %s - LOCKED" % display_name
 	return "[E] %s %s" % ["Close" if absf(target_angle) > 0.1 else "Open", display_name]
 
-func interact() -> String:
+func interact(actor: Node = null) -> String:
 	if game:
 		if name == "Mainentrance":
 			game.flags.entrance_checked = true
@@ -33,6 +33,8 @@ func interact() -> String:
 	if locked:
 		return lock_reason
 	target_angle = 0.0 if absf(target_angle) > 0.1 else deg_to_rad(open_angle)
+	if game and game.noise:
+		game.noise.emit_noise(global_position,5.0,"door",actor)
 	return ""
 
 func set_locked(value: bool) -> void:
@@ -50,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	query.shape = $Leaf/Collision.shape
 	var proposed := Transform3D(Basis(Vector3.UP,next),Vector3.ZERO)
 	query.transform = global_transform * proposed * $Leaf/Collision.transform
-	query.collision_mask = 2
+	query.collision_mask = 6
 	# A slightly enlarged test shape keeps the moving slab clear of the capsule.
 	query.margin = 0.09
 	if get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():

@@ -25,3 +25,4 @@
 - Never commit secrets, credentials or generated caches.
 - Never force-push or rewrite existing history.
 - Do not introduce unrelated code changes or unnecessary files.
+- When a prerequisite phase is unmerged, base the next authorized phase branch on that completed branch and target its stacked pull request at the prerequisite branch. Retarget only after the prerequisite is approved and merged; never merge automatically.

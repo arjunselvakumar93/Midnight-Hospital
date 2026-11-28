@@ -25,6 +25,11 @@ var standing_height := 1.7
 var crouched := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var damage_recovery := 0.0
+var hidden := false
+var hiding_spot: Node3D
+var noise: Node
+var audio_feedback: Node
+var foot_distance := 0.0
 
 func take_damage(amount: float) -> bool:
 	if health <= 0 or amount <= 0 or damage_recovery > 0:
@@ -69,9 +74,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not active:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if hidden:
+			camera.rotation.y = clampf(camera.rotation.y-event.relative.x*sensitivity,-0.4,0.4)
+			camera.rotation.x = clampf(camera.rotation.x-event.relative.y*sensitivity,-0.3,0.3)
+			return
 		rotate_y(-event.relative.x * sensitivity)
 		camera.rotation.x = clampf(camera.rotation.x - event.relative.y * sensitivity, -1.45, 1.45)
-	if event.is_action_pressed("flashlight"):
+	if event.is_action_pressed("flashlight") and not hidden:
 		flashlight_on = not flashlight_on
 		status_changed.emit()
 
@@ -90,6 +99,11 @@ func _physics_process(delta: float) -> void:
 	if not active:
 		return
 	damage_recovery = maxf(0,damage_recovery-delta)
+	if hidden:
+		velocity = Vector3.ZERO
+		stamina = minf(100,stamina+delta*17)
+		flashlight.visible = false
+		return
 	crouched = Input.is_action_pressed("crouch") or (crouched and not can_stand())
 	var height := 1.05 if crouched else standing_height
 	shape.height = height
@@ -107,6 +121,13 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -0.1
 	move_and_slide()
 	var moving := Vector2(velocity.x, velocity.z).length() > 0.2 and is_on_floor()
+	if moving and noise:
+		foot_distance += Vector2(velocity.x,velocity.z).length()*delta
+		if foot_distance>1.5:
+			foot_distance = 0
+			noise.emit_noise(global_position,1.8 if crouched else (12.0 if sprint else 5.5),"footstep",self)
+			if audio_feedback:
+				audio_feedback.world_cue(global_position,140,0.045)
 	if moving:
 		bob_time += delta * (12.0 if sprint else 8.0)
 	var bob := sin(bob_time) * 0.018 if head_bob and moving else 0.0

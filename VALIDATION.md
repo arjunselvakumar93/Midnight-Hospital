@@ -39,3 +39,34 @@ Godot 4.7.2 was obtained from its official matching Windows release after the fo
 - Parser/type errors found during development were fixed (native method-name collision and inference from dynamically typed Node properties). A synthetic InputEventAction was replaced with a physical keyboard event in the regression fixture. Item positions were separated and furnished to give clear physical approaches.
 
 Existing restricted-host certificate/editor-settings/shader-cache diagnostics still apply. No performance benchmark or macOS test is claimed. Full clue-driven human acceptance remains pending; no stable milestone tag was created.
+
+# Phase 4 combined-branch validation record
+
+Godot 4.7.2, Windows, Compatibility renderer. Phase 4 is based on the validated Phase 3 commit; main is not merged or rewritten.
+
+| Check | Result |
+| --- | --- |
+| `tests/phase2_smoke.gd` on the combined branch | **55 checks, zero failures** |
+| `tests/phase3_progression.gd` on the combined branch | **74 checks, zero failures** |
+| `tests/phase4_stealth.gd` | **53 checks, zero failures** |
+| Editor import and 120-frame headless main-scene startup | Exit 0; no parser, missing-resource or gameplay script errors |
+| `tests/capture_stealth.gd` | Graphical launch/capture exit 0; Patient model, locker view and death UI inspected |
+
+Total available automated assertions: **182**. These are focused fixtures, not a claim of exhaustive verification or a full human playthrough. The AI fixture explicitly sets up actor positions, isolated states and accelerated patrol speeds to test physical routes. It verifies navigation paths and actual movement into all six side rooms, sight occlusion, gradual/crouch detection, hearing event-origin memory, chase/loss/search/return, locker and both under-bed entry/exit, witnessed entry/exposure, damage windup/cooldowns, a nearby door blocking attack, physical blocking/recovery at a locked door, healing, death/reset and actual exit crossing with the enemy active. The progression fixture collects through the real interaction methods and samples clear in-range ray approaches, but moves the player between item scenarios; only its escape segment uses continuous controller movement.
+
+## Phase 4 issues found and fixed
+
+- Navigation queries ran before map registration: guard the first synchronization and wait for an actual closest-region owner before AI path queries.
+- Navigation voxel/map size warnings: aligned map cell sizes and bake height/radius/climb settings.
+- Ignoring swinging leaves during baking produced poor doorway corners: bake clearance around their open positions, retain real closed-door physics and wait for full opening before traversing.
+- The enemy heard its own door actions and abandoned room destinations: noise events now carry a source; self-originated door sounds are ignored.
+- Stale sight samples could update memory with a newer hidden position: store and use sampled visible positions, immediately suppress cached visibility on hiding.
+- Closing/opening doors can be obstructed: physical actor clearance, bounded waits and route recovery avoid teleportation or permanent waiting.
+- A witnessed hiding entry now remains remembered during its entry transition. The enemy waits while exposing it instead of occupying the player's exit. Failed exposure attempts yield rather than camping indefinitely.
+- Under-bed transitions lower the camera before sliding inward and move out before standing to avoid crossing the mattress. Reset restores camera height and hidden/collision state.
+
+The Patient is an original articulated procedural development model, not a production skeletal character. Lighting-based detection is a distance/energy heuristic. Navigation is baked at startup and may add startup cost. Dynamic door handling is designed for one enemy, not crowds. Full hands-on clue discovery, stealth fairness at default speeds, all hiding viewpoints/transition motion, keyboard/pointer UI operation, prolonged stability, exported builds and macOS still need manual acceptance. No FPS or completed 10-15 minute timing measurement is claimed.
+
+The existing restricted-host certificate-store, global editor-settings and GLES cache-write diagnostics can still appear; they do not prevent the verified tests or renders. No network calls or external services are used by gameplay. Phase 5 ambience/direction and later campaign features remain pending. No stable version tag or automatic PR merge is authorized by these checks.
+
+Local evidence: `validation-phase2-combined.log`, `validation-phase3-combined.log`, `validation-phase4-tests.log`, `validation-phase4-final-import.log`, `validation-phase4-final-runtime.log`, `validation-phase4-render.log`, and the ignored `validation/phase3-*.png` / `phase4-*.png` captures.
