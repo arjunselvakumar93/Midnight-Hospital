@@ -92,11 +92,12 @@ async function loadGame(context, dir, diagnostic) {
   await page.waitForTimeout(300);
   report.mouseInput = { events: await page.evaluate(()=>window.__mouseEvents), source:'browser automation' };
   if(Math.abs((await snapshot()).yaw-oldYaw)<=0.005) {
-    // Linux headless CDP can deliver locked mousemove events with zero relative
-    // deltas. Exercise the DOM-to-Wasm relative input path explicitly in that
-    // case, recording the weaker injection method rather than claiming real motion.
-    assert(!report.mouseInput.events.some(e=>e.x || e.y),'Nonzero browser motion failed to reach the camera');
-    report.mouseInput.source='synthetic DOM relative motion (headless CDP supplied zero deltas)';
+    // Linux headless CDP can deliver each locked motion followed by an equal
+    // opposite pointer warp. Zero net motion correctly leaves the camera still.
+    // Only that recorded cancellation permits explicit DOM relative input.
+    report.mouseInput.net = report.mouseInput.events.reduce((sum,e)=>({x:sum.x+e.x,y:sum.y+e.y}),{x:0,y:0});
+    assert(Math.abs(report.mouseInput.net.x)<1 && Math.abs(report.mouseInput.net.y)<1,'Nonzero net browser motion failed to reach the camera');
+    report.mouseInput.source='synthetic DOM relative motion (headless CDP zero-net pointer warps)';
     await page.evaluate(()=>document.querySelector('#canvas').dispatchEvent(new MouseEvent('mousemove',{bubbles:true,movementX:40,movementY:0})));
   }
   await waitState(s=>Math.abs(s.yaw-oldYaw)>0.005,'mouse look'); pass('Captured relative mouse input turns the camera ('+report.mouseInput.source+')');
