@@ -1,4 +1,4 @@
-﻿extends RefCounted
+extends RefCounted
 ## Shared geometry builders. Decorative details use no physics shapes.
 var palette = preload("res://scripts/materials.gd").new()
 var meshes: Dictionary = {}

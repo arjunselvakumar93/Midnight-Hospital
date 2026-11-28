@@ -1,6 +1,7 @@
 extends CharacterBody3D
 ## Phase-one controller. All speeds are metres per second.
 signal status_changed
+signal died
 
 const WALK_SPEED := 3.2
 const SPRINT_SPEED := 5.6
@@ -23,6 +24,22 @@ var bob_time := 0.0
 var standing_height := 1.7
 var crouched := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var damage_recovery := 0.0
+
+func take_damage(amount: float) -> bool:
+	if health <= 0 or amount <= 0 or damage_recovery > 0:
+		return false
+	health = maxf(0,health-amount)
+	damage_recovery = 1.1
+	status_changed.emit()
+	if health <= 0:
+		died.emit()
+	return true
+
+func heal(amount: float) -> void:
+	if health > 0:
+		health = minf(100,health+maxf(0,amount))
+		status_changed.emit()
 
 func _ready() -> void:
 	name = "Player"
@@ -72,6 +89,7 @@ func can_stand() -> bool:
 func _physics_process(delta: float) -> void:
 	if not active:
 		return
+	damage_recovery = maxf(0,damage_recovery-delta)
 	crouched = Input.is_action_pressed("crouch") or (crouched and not can_stand())
 	var height := 1.05 if crouched else standing_height
 	shape.height = height

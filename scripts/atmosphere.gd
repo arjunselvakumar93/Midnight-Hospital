@@ -1,4 +1,4 @@
-﻿extends Node3D
+extends Node3D
 ## Slow isolated equipment fault. Comfort setting disables modulation.
 @export var reduced_flashing := true
 var elapsed := 0.0

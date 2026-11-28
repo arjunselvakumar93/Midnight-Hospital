@@ -24,6 +24,9 @@ func run() -> void:
 	current_scene = main
 	await frames(3)
 	var player = main.player
+	# Geometry/controller regression with progression locks deliberately satisfied.
+	main.session.inventory.add("security_key")
+	main.session.submit_code("0317")
 	check(get_nodes_in_group("doors").size() == 8,"Six exploration doors and two locked exits")
 	var spawn := PhysicsShapeQueryParameters3D.new()
 	spawn.shape = player.shape
@@ -39,8 +42,8 @@ func run() -> void:
 		if child.get_script() == load("res://scripts/interaction.gd"):
 			interaction = child
 	check(is_instance_valid(interaction.target) and "Security" in interaction.prompt_label.text,"Raycast provides nearby contextual door prompt")
-	var use := InputEventAction.new()
-	use.action = "interact"
+	var use := InputEventKey.new()
+	use.physical_keycode = KEY_E
 	use.pressed = true
 	Input.parse_input_event(use)
 	await frames(3)

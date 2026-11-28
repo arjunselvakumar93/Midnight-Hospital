@@ -6,13 +6,13 @@ Some patients never left.
 [![Forks](https://img.shields.io/github/forks/arjunselvakumar93/Midnight-Hospital?style=flat)](https://github.com/arjunselvakumar93/Midnight-Hospital/forks)
 [![Version](https://img.shields.io/github/v/tag/arjunselvakumar93/Midnight-Hospital?label=checkpoint)](https://github.com/arjunselvakumar93/Midnight-Hospital/tags)
 
-Phase 2 replaces the collision test room with an explorable abandoned hospital floor. The Phase 1 controller is preserved. This is an environment checkpoint, not yet the complete horror gameplay loop.
+Phase 3 adds a complete enemy-free escape route to the explorable hospital: collect supplies and records, unlock restricted rooms, restore emergency power and reach the exit.
 
 ## Overview and story
 
 Midnight Hospital is a single-player, offline, first-person psychological survival horror project. You wake in an abandoned hospital at midnight with no memory of arriving. The planned story follows patient records and evidence of Project Midnight, an illegal neurological experiment, while the player seeks an escape from a creature known as The Patient.
 
-**Current status:** Phases 1 and 2 are implemented. The explorable floor and doors work; inventory, puzzles, enemies and the story-driven escape loop are planned. Phase 3 has not started. Full manual playtesting and performance benchmarking remain pending. The initial gameplay target is 10-15 minutes; the eventual 45-60 minute game is a roadmap goal, not current playable content.
+**Current status:** Phases 1-3 are implemented on the Phase 3 feature branch. Inventory, eight readable records, puzzles, consumables and an escape completion flow are connected. Enemies and stealth are next. Full manual playtesting and performance benchmarking remain pending. The initial gameplay target is 10-15 minutes; the eventual 45-60 minute game is a roadmap goal, not current playable content.
 
 **Technology:** Godot 4.7.2, GDScript, Compatibility/OpenGL rendering, original procedural geometry and PBR materials. Source targets Windows and macOS; only Windows validation has been performed. No paid services or runtime network dependencies are required.
 
@@ -39,7 +39,7 @@ Actual in-engine captures from the Phase 2 graphical validation harness; these a
 | --- | --- | --- |
 | 1 | First-person movement, flashlight and foundation | Implemented |
 | 2 | Hospital environment, props, lighting and doors | Implemented; manual acceptance pending |
-| 3 | Inventory, documents and puzzles | Planned |
+| 3 | Inventory, documents and puzzles | Implemented; manual approval pending |
 | 4 | The Patient enemy AI and hiding | Planned |
 | 5 | Horror direction and spatial audio | Planned |
 | 6 | Complete playable MVP, saves and escape/death flow | Planned |
@@ -64,16 +64,16 @@ See [ROADMAP.md](ROADMAP.md) for detailed progress and [VALIDATION.md](VALIDATIO
 | Shift | Sprint |
 | Ctrl | Crouch |
 | F | Toggle flashlight |
-| E | Open/close a nearby door |
+| E | Interact, collect, read or operate a door/panel |
 | Escape | Pause and release mouse |
-| Tab | Reserved for planned inventory |
- Restart exploration restores spawn, stamina, battery and door positions. Tab remains reserved for the future inventory.
+| Tab | Open/close inventory; select items to use or read |
+ Restart exploration restores spawn, stamina, battery and door positions. Restart also resets collected items, locks, power and health.
 
 The pause menu includes mouse sensitivity, head bob, reduced flashing and fullscreen. Sensitivity, head bob and reduced flashing persist in `user://settings.cfg`. Reduced flashing defaults ON. Turning it off enables one slowly fading fluorescent fault every 19 seconds and the pre-existing low-battery flashlight effect. Fullscreen is session-only. Pausing freezes the controller, doors, dust and fluorescent modulation.
 
 ## Floor layout
 
-The 18 x 38 metre enclosed floor has an 8 metre deep reception to the south and a 4 metre wide corridor running north to the locked emergency exit. Each exploration doorway is 1.5 metres wide. Main entrance and emergency exit remain locked; all six side rooms can be explored without keys.
+The 18 x 38 metre enclosed floor has an 8 metre deep reception to the south and a 4 metre wide corridor running north to the locked emergency exit. Each exploration doorway is 1.5 metres wide. The main entrance stays sealed. Security requires the reception spare key; room 103 requires a clued keypad code. The north exit requires restored power and a director card.
 
 | Along the corridor, south to north | West | East |
 | --- | --- | --- |
@@ -125,10 +125,27 @@ Godot **4.7.2.stable.official.ed1daf0bf** was located through its running proces
 
 ## Limitations and next phase
 
-No enemies, combat, jumpscares, inventory, pickups, reading UI, audio, puzzles or escape completion are added. Computers, records, supplies, key rack and fuse panel are environmental props. No navmesh is baked yet; the wide corridor and tested room approaches leave space for future navigation. Collisions are simple boxes; small decorative rods, curtains and papers do not collide. Room lights are unshadowed for cost control; the flashlight casts dynamic shadows. Art is original procedural modular geometry and textures, not a final photoreal asset pass. The Compatibility renderer uses regular fog, with no volumetric fog/SSAO dependency. No 1080p frame-rate or macOS performance claim is made; hardware benchmarking and a longer human playthrough remain pending.
+The Phase 3 branch has no enemy, combat, major horror events, saved checkpoints or campaign expansion. Item icons are original typographic inventory glyphs. Health, battery and session state are reset on restart; closing the app does not save progress. Doors use simple collision volumes. Original procedural art remains a development art pass, and macOS/export/performance testing is pending. No frame-rate claim is made.
 
-Recommended next phase, after user acceptance: Phase 3 inventory, readable records, keys and environmental progression puzzles. Do not start it automatically.
+## Phase 3 gameplay and test route
 
+- Inspect the sealed main entrance. Read the reception evacuation notice and open the admissions drawer; interact again to take the security key.
+- Unlock security and read the incident/restricted records. Patient 101 holds the transfer-time clue; room 103's keypad is beside its corridor doorway.
+- Read the confidential report and recover the director card in 103. Eight records can be collected and reopened through Tab. Battery replacement and medical kits are used from inventory only when needed; quest items cannot be discarded.
+- Open the utility spare-fuse cabinet, take the fuse and operate the panel to install it. Operate again to energize the emergency bus, then use the card switch beside the north exit. Open the door and walk into the vestibule to finish.
+
+<details>
+<summary>Puzzle solution for acceptance testing (spoilers)</summary>
+
+Admission record transfer time **03:17** supplies keypad **0317**. The director card is on a small table in 103. Utility's spare-fuse cabinet is near the room's southern end; the emergency panel is on the north wall. Neither keys nor the director card are consumed. Installing the fuse consumes it once, while preserving the installed-state flag.
+
+</details>
+
+Additional validation: `Godot --headless --path . --script tests/phase3_progression.gd` exercises 74 checks. `tests/phase2_smoke.gd` retains 55 controller/geometry checks, with prerequisite locks explicitly satisfied by its setup. `tests/capture_gameplay.gd` records real rendered UI views in the ignored validation directory. It is a capture harness, not a recorded human playthrough.
+
+The new `scripts/gameplay/` modules separate catalog, inventory, world interactables, session/puzzles, modal UI and short original procedural feedback tones. Session-owned props extend the saved hospital without rebaking its art. Drawers/cabinets open smoothly before their contents can be taken. Modals pause simulation and release the mouse; Tab/Esc returns to play. The eight records, supplies, keypad and power/exit panels have visible world geometry.
+
+Manual acceptance still requires a complete clue-driven walkthrough, inventory/keypad keyboard and pointer operation, restart/menu transitions, comfort settings and battery/healing balance. Phase 4 will add enemy navigation and stealth on a branch based on this Phase 3 checkpoint.
 
 ## Licensing
 
