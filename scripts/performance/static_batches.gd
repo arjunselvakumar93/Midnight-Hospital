@@ -11,7 +11,9 @@ func build(furniture: Node3D) -> void:
 		var material: Material=node.material_override
 		if not material: continue
 		var at: Vector3=node.global_position
-		var key := str(material.get_rid())+":"+str(node.mesh.size)+":"+str(Vector2i(floori(at.x/4),floori(at.z/4)))
+		var room=node
+		while room.get_parent()!=furniture: room=room.get_parent()
+		var key := str(room.name)+":"+str(material.get_rid())+":"+str(node.mesh.size)+":"+str(Vector2i(floori(at.x/4),floori(at.z/4)))
 		if not groups.has(key): groups[key]=[]
 		groups[key].append(node)
 	for key in groups:
@@ -24,6 +26,9 @@ func build(furniture: Node3D) -> void:
 		var draw := MultiMeshInstance3D.new()
 		draw.multimesh=mesh
 		draw.material_override=nodes[0].material_override
+		var room=nodes[0]
+		while room.get_parent()!=furniture: room=room.get_parent()
+		draw.set_meta("room",str(room.name))
 		add_child(draw)
 		for i in range(nodes.size()):
 			var original: MeshInstance3D=nodes[i]

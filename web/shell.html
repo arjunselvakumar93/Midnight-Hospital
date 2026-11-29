@@ -34,9 +34,10 @@ $GODOT_HEAD_INCLUDE
 <div class="control"><kbd>F / TAB</kbd><span>Flashlight / inventory</span></div>
 <div class="control"><kbd>ESC</kbd><span>Pause / release mouse</span></div>
 <p class="notice"><strong>Psychological horror warning</strong><br>Fictional pursuit and disturbing imagery. Optional light flicker; reduced flashing is on by default.</p>
-<p class="notice" id="recommendation">Use a desktop browser with a keyboard and mouse. Chrome, Edge or Firefox recommended. Progress lasts for this session; settings storage may be limited in private browsing.</p>
+<label for="quality">Graphics before loading: </label><select id="quality" aria-label="Graphics quality"><option>Low</option><option selected>Medium</option><option>High</option></select>
+<p class="notice" id="recommendation">Use a desktop browser with a keyboard and mouse. Chrome, Edge or Firefox recommended. Checkpoints and settings persist where browser storage is permitted. Private browsing can limit storage.</p>
 </aside></div>
-<footer><span>WebAssembly / WebGL 2.0 · Single-player<br>Phase 4 development milestone</span><a href="https://github.com/arjunselvakumar93/Midnight-Hospital" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a></footer>
+<footer><span>WebAssembly / WebGL 2.0 · Single-player<br>Phase 6.1 development candidate</span><a href="https://github.com/arjunselvakumar93/Midnight-Hospital" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a></footer>
 </div></section>
 <script src="$GODOT_URL"></script>
 <script>
@@ -48,6 +49,8 @@ const play = document.getElementById('play');
 const progress = document.getElementById('progress');
 const status = document.getElementById('status');
 const message = document.getElementById('browser-message');
+const qualitySelect=document.getElementById('quality');
+try {const saved=JSON.parse(localStorage.getItem('midnight-hospital:v1:settings')||'null');const q=saved?.sections?.presentation?.quality;if(['Low','Medium','High'].includes(q))qualitySelect.value=q;}catch(_){}
 let started = false;
 let failed = false;
 window.midnightTimings = {};

@@ -38,7 +38,11 @@ func get_material(kind: String) -> StandardMaterial3D:
 			var dx := noise.get_noise_2d(x+1,y)-n
 			var dy := noise.get_noise_2d(x,y+1)-n
 			normal.set_pixel(x,y,Color(0.5-dx*0.7,0.5-dy*0.7,1))
+	if kind!="stain": image.generate_mipmaps()
+	rough.generate_mipmaps()
+	normal.generate_mipmaps(true)
 	var mat := StandardMaterial3D.new()
+	mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	mat.resource_name = kind.capitalize()
 	mat.albedo_texture = ImageTexture.create_from_image(image)
 	mat.roughness_texture = ImageTexture.create_from_image(rough)

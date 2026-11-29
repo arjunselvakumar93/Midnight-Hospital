@@ -4,6 +4,7 @@ const Difficulty=preload("res://scripts/gameplay/difficulty.gd")
 var main: Node
 var saves: Node
 var interface: CanvasLayer
+var visibility: Node
 var batches: Node3D
 var difficulty := "Normal"
 var quality := "Medium"
@@ -22,6 +23,7 @@ var autosave := false
 var idle_progress := 0.0
 var settings_path := "user://settings.cfg"
 var storage_note := ""
+var normal_defaults: Dictionary={}
 var shadow_defaults: Dictionary={}
 var dust_amount := 40
 
@@ -32,14 +34,22 @@ func _ready() -> void:
 	batches=preload("res://scripts/performance/static_batches.gd").new()
 	add_child(batches)
 	batches.build(main.hospital.get_node("Furniture"))
+	for mesh in main.find_children("*","GeometryInstance3D",true,false):
+		var material: Material=mesh.material_override
+		if material is StandardMaterial3D: normal_defaults[material]=material.normal_enabled
 	for light in main.hospital.get_node("Lighting").get_children()+main.session.power_lights:
 		if light is OmniLight3D: shadow_defaults[light]=light.shadow_enabled
 	dust_amount=main.hospital.get_node("ReceptionDust").amount
 	quality="Medium" if OS.has_feature("web") else "High"
 	load_preferences()
+	if OS.has_feature("web"):
+		var preferred: Variant=JavaScriptBridge.get_interface("window").midnightPreferredQuality
+		if preferred is String and preferred in ["Low","Medium","High"]: quality=preferred
 	Difficulty.apply(main.session,difficulty)
 	main.session.inventory.changed.connect(func(): idle_progress=0)
 	main.player.damage_received.connect(func(amount: float): stats.damage+=amount)
+	visibility=preload("res://scripts/performance/room_visibility.gd").new()
+	visibility.main=main; add_child(visibility)
 	interface=preload("res://scripts/ui/front_end.gd").new()
 	interface.controller=self; add_child(interface)
 	apply_quality()
@@ -124,6 +134,8 @@ func apply_quality() -> void:
 	var scale: float={"Low":0.65,"Medium":0.85,"High":1.0}.get(quality,0.85)
 	get_viewport().scaling_3d_mode=Viewport.SCALING_3D_MODE_BILINEAR
 	get_viewport().scaling_3d_scale=scale
+	get_viewport().positional_shadow_atlas_size=(2048 if OS.has_feature("web") else 4096) if quality=="High" else 1024
+	for material in normal_defaults: material.normal_enabled=normal_defaults[material] and quality!="Low"
 	for light in shadow_defaults:
 		light.shadow_enabled=shadow_defaults[light] and quality=="High"
 	main.player.flashlight.shadow_enabled=quality!="Low"
