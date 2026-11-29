@@ -8,12 +8,12 @@
 - [ ] Phase 2 user acceptance: full human walkthrough, door checks from both sides, preferred graphics/display settings and consumer-hardware performance. See README checklist.
 - [x] Phase 3 implementation and automated validation: session inventory, eight records, containers, consumables, keys/card, keypad, fuse/power, contextual objectives and an enemy-free escape route. 74 progression checks plus 55 regression checks pass; UI renders inspected. User manual gameplay approval received; PR #1 merged with regular ancestry and tagged v0.3.0.
 - [x] Phase 4 implementation: runtime navigation bake, physical room/door traversal, articulated original Patient model, FSM, vision/hearing and memory, chase/search/attacks, four lockers/two under-bed spaces, witnessed hiding, damage/death and full reset. Automated and graphical validation recorded in VALIDATION.md; user manual gameplay approval received; PR #2 retargeted to main, merged regularly and tagged v0.4.0.
-- [x] Phase 5 implementation: twelve-event seeded director, bounded spatial mixer/buses, tension, original props and Patient articulation. Native/browser validation recorded in VALIDATION.md; manual approval and merge remain pending.
-- [x] Phase 6 implementation candidate: opening/menu, three difficulty profiles, validated checkpoints/Continue, accessibility, HUD/outcomes, hints and cell-local instancing. Full validation and manual pacing/mix review are tracked in VALIDATION.md and docs/PLAYTEST.md; merge/publication remain pending.
-- [x] Phase 6.1 implementation: closed-room furniture visibility, mipmaps, bounded audio work and quality presets. Functional/performance evidence and release review are recorded in VALIDATION.md.
+- [x] Phase 5: horror director, spatial audio, tension and original atmosphere/Patient refinements accepted and merged through PR #4 with regular ancestry; milestone v0.5.0.
+- [x] Phase 6: opening/menu, difficulty, validated checkpoints, accessibility, HUD/outcomes and hints accepted and merged through retargeted PR #5; milestone v0.6.0.
+- [x] Phase 6.1: room-aware furniture culling, mipmaps, bounded audio work, quality selection/persistence fixes and actual render-dimension validation accepted and merged through retargeted PR #6; milestone v0.6.1. Integrated validation/deployment passed and the public game was verified.
 - [ ] Phase 7: surgery, morgue, laboratory, expanded story, multiple endings and desktop release exports.
 
-Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phase 5 is a separate unmerged candidate; public main is preserved.
+Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phases 5, 6 and 6.1 were subsequently approved and merged in order; source branches and ancestry are preserved.
 
 - [x] Web implementation: tracked single-threaded export presets, branded launcher, browser focus/pointer handling, C crouch alias, stream audio override, reduced shadow atlas and pre-baked navigation.
 - [x] Local browser scenarios: release boot/fullscreen and diagnostic controls, UI/puzzles, enemy/hiding, audio, death/restart and escape verified in Chrome. See VALIDATION.md for scope and limits.
@@ -22,3 +22,5 @@ Phases 3 and 4 are approved and merged into main. Both historical feature branch
 - [x] Publication approved, PR merged, Pages source set to Actions, production deployed and public URL verified.
 - [x] Prominent Play Online link/badge added after public deployment verification.
 - [ ] Further ordinary-browser audio-quality, cold-start and sustained-performance review; Firefox/Safari and macOS coverage.
+
+The v0.6.1 production game is published on GitHub Pages after successful integrated validation. Local and CI native coverage is 289 assertions; Chrome has 29 regression scenarios and Edge has 16 platform scenarios. Draw calls fell about 31% in the measured reception view, but no final controlled FPS gain is established. Cold shader preparation, sustained performance, human mix/pacing and unavailable-platform review remain open. Phase 7 has not started.
