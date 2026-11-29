@@ -3,7 +3,10 @@ extends SceneTree
 func _initialize() -> void:
 	call_deferred("bake")
 func bake() -> void:
-	var main = load("res://scenes/main.tscn").instantiate()
+	var args=OS.get_cmdline_user_args()
+	var scene_path=args[0] if args.size()>0 else "res://scenes/main.tscn"
+	var output=args[1] if args.size()>1 else "res://resources/web_navigation.res"
+	var main = load(scene_path).instantiate()
 	root.add_child(main)
 	current_scene = main
 	await process_frame
@@ -13,6 +16,6 @@ func bake() -> void:
 		quit(1)
 		return
 	DirAccess.make_dir_recursive_absolute("res://resources")
-	var result := ResourceSaver.save(mesh,"res://resources/web_navigation.res")
+	var result := ResourceSaver.save(mesh,output)
 	print("Baked browser navigation polygons: ",mesh.get_polygon_count(),"; save result ",result)
 	quit(result)

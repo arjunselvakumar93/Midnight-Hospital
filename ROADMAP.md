@@ -11,7 +11,7 @@
 - [x] Phase 5: horror director, spatial audio, tension and original atmosphere/Patient refinements accepted and merged through PR #4 with regular ancestry; milestone v0.5.0.
 - [x] Phase 6: opening/menu, difficulty, validated checkpoints, accessibility, HUD/outcomes and hints accepted and merged through retargeted PR #5; milestone v0.6.0.
 - [x] Phase 6.1: room-aware furniture culling, mipmaps, bounded audio work, quality selection/persistence fixes and actual render-dimension validation accepted and merged through retargeted PR #6; milestone v0.6.1. Integrated validation/deployment passed and the public game was verified.
-- [ ] Phase 7: surgery, morgue, laboratory, expanded story, multiple endings and desktop release exports.
+- [ ] Phase 7: campaign expansion is in progress on `feature/phase-7-game-expansion`; only completed subphases are listed below. Nothing from this branch is published.
 
 Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phases 5, 6 and 6.1 were subsequently approved and merged in order; source branches and ancestry are preserved.
 
@@ -28,10 +28,10 @@ The v0.6.1 production game is published on GitHub Pages after successful integra
 ## Phase 7 expansion branch
 
 - [x] 7A architecture: single active scene, campaign registry/loading overlay, Chapter 1 inherited scene, independent versioned campaign slot, explicit non-destructive legacy import, unlocked chapter menu and chapter statistics. Focused native coverage recorded in VALIDATION.md.
-- [ ] 7B Surgery environment/puzzles.
+- [x] 7B Surgery: independently loadable surgical department, chapter-specific materials/furnishings/lighting, scoped ambience and hiding points, four authored horror events, surgical access badge, ordered equipment activation, B-A-C circuit restoration, research evidence and stairwell release. Chapter 2 uses its own baked navigation resource and checkpoint flags.
 - [ ] 7C Morgue, Listener and puzzles.
 - [ ] 7D Laboratory, narrative and decisions.
 - [ ] 7E Final escape and earned endings.
 - [ ] 7F Whole-campaign/browser/performance/desktop validation.
 
-Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapter 1 inherits the original floor; later unavailable chapters remain visibly locked/in development, never substituted with a fake completed level. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. Implement later chapters through new independently loaded scenes and extend the existing systems. No campaign merge or publication is approved.
+Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapters 1 and 2 now load independently; later unavailable chapters remain visibly locked/in development, never substituted with a fake completed level. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. Chapter 2's 24 focused native assertions and the complete 340-assertion native suite pass. Browser export/review, visual/manual playtesting and campaign integration remain pending. No campaign merge or publication is approved.

@@ -21,4 +21,9 @@ const DOCUMENTS := {
 static func definition(id: String) -> Dictionary:
 	if DOCUMENTS.has(id):
 		return {"name":DOCUMENTS[id].name,"icon":"FILE","description":"Collected hospital record. Select to read again.","unique":true,"document":true}
-	return ITEMS.get(id,{})
+	return ITEMS.get(id,preload("res://scripts/campaign/chapter_catalog.gd").definition(id))
+
+static func is_document(id: String) -> bool:
+	return DOCUMENTS.has(id) or preload("res://scripts/campaign/chapter_catalog.gd").DOCUMENTS.has(id)
+static func document(id: String) -> Dictionary:
+	return DOCUMENTS.get(id,preload("res://scripts/campaign/chapter_catalog.gd").DOCUMENTS.get(id,{}))

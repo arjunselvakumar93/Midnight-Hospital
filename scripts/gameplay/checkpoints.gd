@@ -20,6 +20,7 @@ func _ready() -> void:
 func number(value: Variant, low: float, high: float) -> bool:
 	return typeof(value) in [TYPE_FLOAT,TYPE_INT] and is_finite(float(value)) and float(value)>=low and float(value)<=high
 func vector(value: Variant) -> bool:
+	if game.has_method("valid_save_position"): return game.valid_save_position(value)
 	return value is Array and value.size()==3 and number(value[0],-9,9) and number(value[1],0,3) and number(value[2],-28,12)
 func validate(data: Variant) -> bool:
 	if not data is Dictionary or data.get("version")!=VERSION: return false
@@ -35,11 +36,14 @@ func validate(data: Variant) -> bool:
 		if definition.is_empty() or not number(data.inventory[id],1,99) or float(data.inventory[id])!=floorf(data.inventory[id]): return false
 		if definition.get("unique",false) and data.inventory[id]!=1: return false
 	for flag in data.flags:
-		if flag not in FLAGS or not data.flags[flag] is bool: return false
-	if data.flags.get("power",false) and not data.flags.get("fuse_inserted",false): return false
-	if data.flags.get("exit_authorized",false) and (not data.flags.get("power",false) or not data.inventory.has("access_card")): return false
-	if data.flags.get("enemy_introduced",false) and not data.inventory.has("experiment"): return false
-	if data.inventory.has("access_card") and not data.inventory.has("experiment"): return false
+		if flag not in (game.allowed_flags() if game.has_method("allowed_flags") else FLAGS) or not data.flags[flag] is bool: return false
+	if game.has_method("validate_chapter_flags"):
+		if not game.validate_chapter_flags(data): return false
+	else:
+		if data.flags.get("power",false) and not data.flags.get("fuse_inserted",false): return false
+		if data.flags.get("exit_authorized",false) and (not data.flags.get("power",false) or not data.inventory.has("access_card")): return false
+		if data.flags.get("enemy_introduced",false) and not data.inventory.has("experiment"): return false
+		if data.inventory.has("access_card") and not data.inventory.has("experiment"): return false
 	if data.objects.size()!=game.objects.size(): return false
 	for item in game.objects:
 		var record: Variant=data.objects.get(str(item.name))
@@ -52,7 +56,7 @@ func validate(data: Variant) -> bool:
 	if not data.horror.get("triggered") is Dictionary or not data.horror.get("visits") is Dictionary: return false
 	for id in data.horror.triggered:
 		var found := false
-		for event in game.director.EVENTS:
+		for event in game.director.events():
 			if event.id==id: found=true
 		if not found or not data.horror.triggered[id] is bool: return false
 	for zone in data.horror.visits:
@@ -152,9 +156,12 @@ func restore() -> bool:
 			item.get_node("Contents").visible=not item.taken
 		else:
 			item.visible=not item.taken; item.collision_layer=0 if item.taken else 1
-	for id in ["Securityoffice","Patient103","Emergencyexit"]:
-		var flag: String={"Securityoffice":"security_open","Patient103":"ward_unlocked","Emergencyexit":"exit_authorized"}[id]
-		game.get_door(id).locked=not game.flags.get(flag,false)
+	if game.has_method("restore_chapter_flags"):
+		game.restore_chapter_flags()
+	else:
+		for id in ["Securityoffice","Patient103","Emergencyexit"]:
+			var flag: String={"Securityoffice":"security_open","Patient103":"ward_unlocked","Emergencyexit":"exit_authorized"}[id]
+			game.get_door(id).locked=not game.flags.get(flag,false)
 	for door in get_tree().get_nodes_in_group("doors"):
 		if not door.locked and data.doors[str(door.name)]: door.target_angle=deg_to_rad(door.open_angle); door.leaf.rotation.y=door.target_angle
 	game.apply_power()

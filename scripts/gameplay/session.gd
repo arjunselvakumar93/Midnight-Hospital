@@ -46,16 +46,16 @@ func _ready() -> void:
 	hiding.game = self
 	add_child(hiding)
 	preload("res://scripts/startup_metrics.gd").mark("hiding_ready")
-	navigation = preload("res://scripts/enemy/hospital_navigation.gd").new()
+	navigation = make_navigation()
 	add_child(navigation)
-	navigation.build(main)
+	navigation.call_deferred("build",main)
 	preload("res://scripts/startup_metrics.gd").mark("navigation_ready")
-	enemy = preload("res://scripts/enemy/patient.gd").new()
+	enemy = make_enemy()
 	enemy.game = self
 	add_child(enemy)
 	preload("res://scripts/startup_metrics.gd").mark("enemy_ready")
 	main.player.collision_mask = 5
-	director = preload("res://scripts/horror/director.gd").new()
+	director = make_director()
 	director.game = self
 	add_child(director)
 
@@ -194,6 +194,7 @@ func finish(victory: bool) -> void:
 
 func reset() -> void:
 	flags.clear()
+	if director: director.reset()
 	inventory.reset()
 	elapsed = 0
 	ended = false
@@ -319,3 +320,12 @@ func build_world() -> void:
 		add_child(light)
 		power_lights.append(light)
 	apply_power()
+
+func make_navigation() -> NavigationRegion3D:
+	return preload("res://scripts/enemy/hospital_navigation.gd").new()
+func make_enemy() -> CharacterBody3D:
+	return preload("res://scripts/enemy/patient.gd").new()
+func make_director() -> Node:
+	return preload("res://scripts/horror/director.gd").new()
+func document_total() -> int:
+	return 8

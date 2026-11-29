@@ -100,7 +100,7 @@ For browser regression, export the separate `Web Test` preset to `build/web-test
 | v0.5.0 | Horror direction, spatial audio and atmosphere integrated |
 | v0.6.0 | Playable MVP, saves, difficulty and accessibility integrated |
 | v0.6.1 | Rendering/audio optimization and release fixes integrated |
-| Phase 7 | Additional departments, story and endings; not started |
+| Phase 7 | Campaign architecture and Surgery chapter in progress on an unpublished feature branch |
 
 See [ROADMAP.md](ROADMAP.md), [the playtest route](docs/PLAYTEST.md) and [asset provenance](docs/ASSETS.md). Keep main stable, use feature branches and PRs, and obtain approval before future merges/publication.
 
@@ -108,4 +108,4 @@ All current game art and synthesized audio are original procedural work. Whisper
 
 ## Phase 7 expansion candidate
 
-The feature/phase-7-game-expansion branch is an unpublished campaign candidate. The original demo remains the default, with a separate Campaign menu. Version 2 campaign records and isolated chapter checkpoints preserve the original v0.6.1 demo slot; importing it is explicit and copies progress. See ROADMAP.md for the recoverable subphase checkpoint and pending departments. The Play Online link continues serving the approved v0.6.1 game.
+The feature/phase-7-game-expansion branch is an unpublished campaign candidate. Its architecture preserves the original v0.6.1 demo slot, and a separate Surgery chapter now has its own scene, objectives, puzzles and checkpoint. The original demo remains the default, and legacy progress import is explicit and non-destructive. Chapters 3-5, browser review and manual gameplay approval remain pending. The Play Online link continues serving the approved v0.6.1 game.

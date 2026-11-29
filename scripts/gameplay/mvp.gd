@@ -59,6 +59,7 @@ func _ready() -> void:
 	if not saves.persistent: storage_note="Browser storage is temporary. Keep this tab open to retain progress."
 
 func signature() -> String:
+	if main.session.has_method("progress_signature"): return main.session.progress_signature()
 	return str(main.session.flags.get("security_open",false))+str(main.session.flags.get("ward_unlocked",false))+str(main.session.flags.get("power",false))
 
 func on_restart() -> void:

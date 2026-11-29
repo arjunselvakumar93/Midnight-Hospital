@@ -5,15 +5,17 @@ var main: Node
 var enabled := true
 var rooms: Dictionary={}
 func _ready() -> void:
- for id in ROOMS:
-  rooms[id]=main.hospital.get_node('Furniture/'+id)
+ var mapping: Dictionary=main.hospital.get_meta("room_doors",ROOMS)
+ for id in mapping:
+  rooms[id]=main.hospital.get_node("Furniture/"+id)
+  rooms[id].set_meta("portal_door",mapping[id])
  update_visibility()
 func _process(_delta: float) -> void:
  update_visibility()
 func update_visibility() -> void:
  for id in rooms:
   var room: Node3D=rooms[id]
-  var door: Node3D=main.session.get_door(ROOMS[id])
+  var door: Node3D=main.session.get_door(str(room.get_meta("portal_door")))
   var offset: Vector3=main.player.global_position-room.global_position
   var inside := absf(offset.x)<3.7 and absf(offset.z)<5.0
   room.visible=not enabled or inside or absf(door.target_angle)>0.001 or absf(door.leaf.rotation.y)>0.001

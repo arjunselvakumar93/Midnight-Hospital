@@ -21,7 +21,10 @@ func available(id: int) -> bool:
  return id in range(1,6) and ResourceLoader.exists('res://scenes/chapters/chapter_'+str(id)+'.tscn')
 func bind_game(node: Node) -> void:
  game=node
- if mode!='campaign':return
+ if mode!='campaign':
+  if int(game.get_meta('chapter_id',1))>1:
+   game.mvp.saves.save_path='user://chapter-preview-'+str(game.get_meta('chapter_id'))+'.json';game.mvp.saves.storage_key='chapter-preview-'+str(game.get_meta('chapter_id'));game.mvp.interface.home()
+  return
  var saves=game.mvp.saves
  saves.save_path='user://campaign-chapter-'+str(state.current)+'.json';saves.storage_key='campaign-chapter-'+str(state.current)
  saves.snapshot_captured.connect(record_snapshot)
@@ -38,7 +41,7 @@ func continue_campaign() -> void:
  else:state=saved
  mode='campaign';load_chapter(int(state.current),'restore' if state.checkpoints.has(str(state.current)) else 'new')
 func import_demo() -> bool:
- if not is_instance_valid(game) or mode!='demo':return false
+ if not is_instance_valid(game) or mode!='demo' or int(game.get_meta('chapter_id',1))!=1:return false
  var snapshot=game.mvp.saves.read_checkpoint()
  if snapshot.is_empty():snapshot=game.mvp.saves.read_backup()
  if snapshot.is_empty() or not game.mvp.saves.validate(snapshot):return false
@@ -70,7 +73,10 @@ func _process(_delta: float) -> void:
   if action=='restore':
    if not game.mvp.saves.restore():game.mvp.storage_note=game.mvp.saves.error;game.mvp.interface.home()
    else:game.mvp.autosave=true
-  else:game.mvp.begin_new(state.difficulty,true)
+  else:
+   game.mvp.begin_new(state.difficulty,true)
+   game.player.health=maxf(1,state.health);game.player.battery=state.battery
+   for id in state.supplies:game.session.inventory.add(id,int(state.supplies[id]))
 func record_snapshot(data: Dictionary) -> void:
  if mode!='campaign' or state.is_empty():return
  state.checkpoints[str(state.current)]=data.duplicate(true);state.health=data.health;state.battery=data.battery;state.difficulty=data.difficulty
@@ -80,7 +86,7 @@ func complete_chapter() -> void:
  var id=str(state.current)
  state.completed[id]={'seconds':game.session.elapsed,'documents':game.session.inventory.documents_found(),'scares':game.session.director.event_count,'damage':game.mvp.stats.damage}
  for record in game.session.inventory.contents:
-  if preload('res://scripts/gameplay/catalog.gd').DOCUMENTS.has(record) and record not in state.evidence:state.evidence.append(record)
+  if preload('res://scripts/gameplay/catalog.gd').is_document(record) and record not in state.evidence:state.evidence.append(record)
  state.health=game.player.health;state.battery=game.player.battery
  state.supplies={}
  for item in ['battery','medkit']:

@@ -47,7 +47,7 @@ func _ready() -> void:
 			player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		add_child(player)
 		voices.append(player)
-	for data in [[Vector3(0,2,7),"vent"],[Vector3(0,2,-9),"buzz"],[Vector3(-6,1,-10),"drip"],[Vector3(6,1,0),"monitor"],[Vector3(-6,1,0),"machinery"],[Vector3(6,1,-10),"vent"]]:
+	for data in game.main.hospital.get_meta("ambience_beds",[[Vector3(0,2,7),"vent"],[Vector3(0,2,-9),"buzz"],[Vector3(-6,1,-10),"drip"],[Vector3(6,1,0),"monitor"],[Vector3(-6,1,0),"machinery"],[Vector3(6,1,-10),"vent"]]):
 		var bed := AudioStreamPlayer3D.new()
 		bed.position = data[0]
 		bed.stream = synth(data[1],true)

@@ -30,7 +30,7 @@ func use(id: String, player: Node) -> bool:
 func documents_found() -> int:
 	var total := 0
 	for id in contents:
-		if Catalog.DOCUMENTS.has(id):
+		if Catalog.is_document(id):
 			total += 1
 	return total
 func reset() -> void:
