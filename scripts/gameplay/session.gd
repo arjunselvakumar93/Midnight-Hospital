@@ -98,6 +98,7 @@ func collect(id: String) -> bool:
 	if not inventory.add(id):
 		return false
 	collected_total += 1
+	if main.mvp and id in ["battery","medkit","fuse"]: main.mvp.stats.resources+=1
 	notify("Collected: "+Catalog.definition(id).name)
 	feedback.cue()
 	if id == "incident":
@@ -151,6 +152,7 @@ func operate_power() -> String:
 		return "Fuse seated. Operate the panel again to energize the bus."
 	flags.power = true
 	apply_power()
+	feedback.play_at("alarm",get_node("PowerPanel").global_position,"Sound effects",-32)
 	feedback.cue()
 	notify("Emergency power restored.")
 	return "Emergency power restored. Authorize the north exit."

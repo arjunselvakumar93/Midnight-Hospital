@@ -149,7 +149,7 @@ func can_see_player() -> bool:
 	var eye: Vector3 = player.global_position+Vector3.UP*(0.65 if player.crouched else 1.15)
 	var delta: Vector3 = eye-(global_position+Vector3.UP*1.8)
 	var distance := delta.length()
-	if distance > vision_distance+(3.0 if player.flashlight_on else 0.0):
+	if distance > vision_distance+(3.0 if player.flashlight_on and player.battery>0 else 0.0):
 		return false
 	var horizontal := Vector3(delta.x,0,delta.z).normalized()
 	if distance>1.8 and (-global_basis.z).dot(horizontal)<cos(deg_to_rad(field_of_view*0.5)):
@@ -250,7 +250,7 @@ func _physics_process(delta: float) -> void:
 				attack_hit = true
 				cooldown = attack_cooldown
 				if can_attack():
-					game.main.player.take_damage(attack_damage)
+					game.main.player.take_damage(attack_damage,"The Patient")
 					game.feedback.world_cue(global_position,85,0.15)
 			if state_time>0.85:
 				change_state("Chase" if visible_player else "Search")
@@ -290,7 +290,7 @@ func _physics_process(delta: float) -> void:
 	if desired.length()>0.2:
 		turn_toward(desired,delta)
 	foot_distance += distance_moved
-	if foot_distance>1.5:
+	if foot_distance>(0.9 if distance_moved/maxf(delta,0.001)<2 else 1.5):
 		foot_distance = 0
 		game.feedback.world_cue(global_position,115,0.06)
 	model.animate(delta,state,distance_moved/maxf(delta,0.001),state_time/0.85)

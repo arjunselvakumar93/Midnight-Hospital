@@ -137,7 +137,7 @@ Godot **4.7.2.stable.official.ed1daf0bf** was located through its running proces
 
 ## Limitations and next phase
 
-Phase 5 horror direction/ambient audio, saved checkpoints and campaign expansion are not implemented. The original modular character uses articulated procedural parts rather than a production skeletal rig. Item icons are original typographic inventory glyphs. Health, battery and session state are reset on restart; closing the app does not save progress. Doors use simple collision volumes. Original procedural art remains a development art pass. macOS and sustained performance testing remain pending. No frame-rate claim is made.
+The approved public deployment stops at Phase 4. The separate Phase 5/6 candidates add horror direction, spatial audio and checkpoints; campaign expansion remains outside this work. The original modular character uses articulated procedural parts rather than a production skeletal rig. Item icons are original typographic inventory glyphs. The public Phase 4 build resets session state on restart. The Phase 6 candidate adds validated checkpoints and persistent preferences; browser storage policies can still erase or deny saves. Doors use simple collision volumes. Original procedural art remains a development art pass. macOS and sustained performance testing remain pending. Measured candidate rendering observations are recorded in VALIDATION.md; they are not consumer-hardware guarantees.
 
 ## Puzzle route and acceptance testing
 
@@ -197,7 +197,7 @@ The stealth fixture tests sight/hearing, physical navigation into every accessib
 
 Human acceptance must still cover: follow clues without a walkthrough; use actual Tab/Esc and mouse/keyboard keypad input; open doors from both sides under pursuit; hide in every locker and both beds unseen and while witnessed; restore power during patrol; survive a full escape; die and restart; test return-to-menu and comfort settings. Confirm readability, animation feel, audio levels and fairness at normal speeds. macOS, prolonged stability and 1080p hardware benchmarking remain unverified. Automated exported browser scenarios are recorded below. Runtime navigation baking can add startup cost, and single-enemy dynamic door navigation is heuristic rather than a general crowds system.
 
-PR #1 and PR #2 were merged into main with regular merge commits after explicit manual gameplay approval. Future feature work still requires separate branches and review. Phase 5 has not started.
+PR #1 and PR #2 were merged into main with regular merge commits after explicit manual gameplay approval. Future feature work still requires separate branches and review. Phase 5 and Phase 6 are separate unmerged candidates; the public deployment remains unchanged.
 
 ## Browser build and deployment
 
@@ -209,7 +209,7 @@ The production `Web` preset uses the existing Compatibility renderer, single-thr
 
 Use the standard Godot **4.7.2** editor and install its matching export templates (Editor > Manage Export Templates). The workflow downloads official release assets and verifies their SHA-256 digests. `export_presets.cfg` contains no credentials; generated builds remain ignored under `build/`.
 
-From main, create `build/web` and `build/web-test` directories, then run (replace `Godot` with the installed executable):
+From the branch you want to test, create `build/web` and `build/web-test` directories, then run (replace `Godot` with the installed executable):
 
 ```text
 node tools/validate_project.cjs Godot
@@ -219,7 +219,7 @@ Godot --headless --path . --export-debug "Web Test" build/web-test/index.html
 node tools/serve_web.cjs build/web 8060
 ```
 
-Open `http://127.0.0.1:8060/Midnight-Hospital/` over HTTP, not `file://`. Click to Play, then Enter / Resume in the game. Escape releases the mouse; leaving the tab pauses active gameplay. Fullscreen is available from the launcher or the in-game browser toolbar. A keyboard and mouse are required; touch-only play is not supported.
+Open `http://127.0.0.1:8060/Midnight-Hospital/` over HTTP, not `file://`. Click to Play, then New Game / Continue (or Resume for a paused run) in the candidate game. Escape releases the mouse; leaving the tab pauses active gameplay. Fullscreen is available from the launcher or the in-game browser toolbar. A keyboard and mouse are required; touch-only play is not supported.
 
 For reproducible Chromium scenarios:
 
@@ -248,3 +248,23 @@ No open-source license has been granted. No third-party attribution notices have
 `feature/phase-5-horror-audio` adds a seeded twelve-event horror director, independently mixed spatial ambience/player/enemy/UI audio, gradual tension, restrained lighting events, original procedural props and a more articulated Patient. One-time state and major-event cooldowns reset on a new run. Scare presentation cannot damage the player, change puzzle flags or feed enemy hearing. Audio settings are available from the menu and persist with the existing settings.
 
 This candidate is **not the published game**. The Play Online link remains the approved Phase 4 deployment until manual review and merge. Phase 6 follows on a separate stacked branch. See [asset provenance](docs/ASSETS.md); whispers/PA are synthesized textures with captions, not recorded speech. A human mix, animation and scare-pacing review is still required.
+
+## Phase 6 combined development candidate
+
+`feature/phase-6-playable-mvp` is stacked on validated Phase 5. It adds a responsive menu (New Game, Continue, Settings, Controls, Credits and platform-appropriate Quit), a concise skippable opening, Story/Normal/Nightmare profiles, checkpoint recovery, minimal HUD, contextual hints and statistical death/escape screens. The Player retains movement/flashlight ownership; session progression and enemy hearing rules remain separate from presentation.
+
+Checkpoints record health, battery, location, inventory/consumed world items, records, doors, puzzle flags, power, difficulty, enemy memory and one-time horror state. Native snapshots use verified temporary files and backups; Web uses versioned local-storage records. Invalid data cannot partially alter a session. Continue restores combat into Search/Idle with a short grace period. Settings include six audio buses, sensitivity/invert-Y, brightness, quality, bob, reduced shake/flashing, subtitles and reduced scares.
+
+| Preset | 3D resolution scale | Shadows |
+| --- | ---: | --- |
+| Low | 65% | Disabled for performance |
+| Medium | 85% | Flashlight |
+| High | 100% | Original room lights and flashlight |
+
+Web defaults to Medium and desktop to High unless a preference is saved. All retain Compatibility rendering, regular fog, textures/material detail and the original Web light limit. Static furniture batches retain original meshes, texture coordinates and collision bodies; moving/interactive pieces remain independent.
+
+The 10-15 minute first-play target requires human timing; no playthrough length or universal FPS/startup promise is made. **[Test the combined candidate](docs/PLAYTEST.md)** locally before approving either PR. The live badge above still opens the approved Phase 4 release. Neither candidate is merged, tagged or published.
+
+![Phase 6 candidate menu, rendered in Chrome at 960x540](docs/screenshots/phase6-menu.png)
+
+Candidate screenshot from the actual browser build; the public Play Online link still opens Phase 4.

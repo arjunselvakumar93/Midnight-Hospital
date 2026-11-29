@@ -9,6 +9,7 @@ var menu: PanelContainer
 var sensitivity_slider: HSlider
 var started := false
 var session: Node
+var mvp: Node
 const Startup = preload("res://scripts/startup_metrics.gd")
 
 func _enter_tree() -> void:
@@ -29,6 +30,9 @@ func _ready() -> void:
 	session.main = self
 	add_child(session)
 	Startup.mark("procedural_end")
+	mvp = preload("res://scripts/gameplay/mvp.gd").new()
+	mvp.main = self
+	add_child(mvp)
 	if OS.has_feature("web"):
 		var platform = preload("res://scripts/web_platform.gd").new()
 		platform.name = "WebPlatform"
@@ -40,18 +44,17 @@ func _ready() -> void:
 func configure_inputs() -> void:
 	var bindings := {"forward": KEY_W, "back": KEY_S, "left": KEY_A, "right": KEY_D,
 		"sprint": KEY_SHIFT, "crouch": KEY_CTRL, "flashlight": KEY_F,
-		"interact": KEY_E, "inventory": KEY_TAB, "pause": KEY_ESCAPE}
+		"interact": KEY_E, "inventory": KEY_TAB, "pause": KEY_ESCAPE, "skip_intro": KEY_SPACE}
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
 		var event := InputEventKey.new()
 		event.physical_keycode = bindings[action]
 		InputMap.action_add_event(action,event)
-	if OS.has_feature("web"):
-		# Ctrl+W is reserved by browsers; keep Ctrl and offer a safe web alias.
-		var crouch_key := InputEventKey.new()
-		crouch_key.physical_keycode = KEY_C
-		InputMap.action_add_event("crouch",crouch_key)
+	# Ctrl+W is browser-reserved; C is a safe physical alias on every platform.
+	var crouch_key := InputEventKey.new()
+	crouch_key.physical_keycode = KEY_C
+	InputMap.action_add_event("crouch",crouch_key)
 
 func build_interface() -> void:
 	var canvas := CanvasLayer.new()
@@ -70,6 +73,7 @@ func build_interface() -> void:
 	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(crosshair)
 	var help := Label.new()
+	help.name="ControlLegend"
 	help.text = "WASD Move  SHIFT Sprint  CTRL Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / close"
 	if OS.has_feature("web"):
 		help.text = "WASD Move  SHIFT Sprint  C Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / release mouse"
@@ -87,74 +91,14 @@ func build_interface() -> void:
 	interaction.player = player
 	interaction.prompt_label = prompt
 	add_child(interaction)
+	# The lifecycle installs the single professional menu after session construction.
 	menu = PanelContainer.new()
-	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	menu.position = Vector2(-240,-290)
-	menu.custom_minimum_size = Vector2(480,580)
 	root.add_child(menu)
-	var margin := MarginContainer.new()
-	for side in ["left","top","right","bottom"]:
-		margin.add_theme_constant_override("margin_"+side,24)
-	menu.add_child(margin)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation",12)
-	margin.add_child(column)
-	var title := Label.new()
-	title.text = "MIDNIGHT HOSPITAL"
-	title.add_theme_font_size_override("font_size",28)
-	column.add_child(title)
-	var subtitle := Label.new()
-	subtitle.text = "Some patients never left.\nMIDNIGHT / EMERGENCY EVACUATION"
-	column.add_child(subtitle)
-	var play := Button.new()
-	play.text = "Enter / Resume"
-	play.pressed.connect(resume)
-	column.add_child(play)
-	var reset := Button.new()
-	reset.text = "Restart exploration"
-	reset.pressed.connect(restart)
-	column.add_child(reset)
-	var label := Label.new()
-	label.text = "Mouse sensitivity"
-	column.add_child(label)
-	sensitivity_slider = HSlider.new()
-	sensitivity_slider.min_value = 0.0005
-	sensitivity_slider.max_value = 0.006
-	sensitivity_slider.step = 0.0001
-	sensitivity_slider.value = player.sensitivity
-	sensitivity_slider.value_changed.connect(func(value: float): player.sensitivity = value; save_settings())
-	column.add_child(sensitivity_slider)
-	var bob := CheckButton.new()
-	bob.text = "Subtle head bob"
-	bob.button_pressed = true
-	bob.toggled.connect(func(value: bool): player.head_bob = value; save_settings())
-	column.add_child(bob)
-	bob.name = "HeadBob"
-	var comfort := CheckButton.new()
-	comfort.name = "ReducedFlashing"
-	comfort.text = "Reduced flashing"
-	comfort.button_pressed = true
-	comfort.toggled.connect(func(value: bool): player.reduced_flashing = value; hospital.get_node("Lighting").reduced_flashing = value; save_settings())
-	column.add_child(comfort)
-	var audio_button := Button.new()
-	audio_button.text = "Audio settings"
-	audio_button.pressed.connect(show_audio_settings)
-	column.add_child(audio_button)
-	var fullscreen := CheckButton.new()
-	fullscreen.text = "Fullscreen"
-	fullscreen.toggled.connect(func(value: bool): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if value else DisplayServer.WINDOW_MODE_WINDOWED))
-	column.add_child(fullscreen)
-	var quit := Button.new()
-	quit.text = "Back to browser" if OS.has_feature("web") else "Quit"
-	quit.pressed.connect(func():
-		if OS.has_feature("web"):
-			get_node("WebPlatform").return_to_launcher()
-		else:
-			get_tree().quit())
-	column.add_child(quit)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _unhandled_input(event: InputEvent) -> void:
+	if mvp and mvp.intro_active:
+		return
 	if session and session.ended:
 		return
 	if event.is_action_pressed("pause"):
@@ -164,6 +108,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			pause_game()
 
 func pause_game() -> void:
+	if mvp and mvp.interface:
+		mvp.interface.home()
 	set_simulation(false)
 	menu.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -182,6 +128,9 @@ func restart(resume_play: bool = true) -> void:
 	player.camera.rotation = Vector3.ZERO
 	player.camera.position = Vector3(0,1.57,0)
 	player.velocity = Vector3.ZERO
+	player.crouched=false
+	player.shape.height=player.standing_height
+	player.collider.position.y=player.standing_height/2
 	player.stamina = 100
 	player.battery = 100
 	player.flashlight_on = true
@@ -192,42 +141,41 @@ func restart(resume_play: bool = true) -> void:
 		door.reset()
 	if session:
 		session.reset()
+	if mvp:
+		mvp.on_restart()
 	if resume_play:
 		resume()
 	else:
 		pause_game()
 
 func update_hud() -> void:
-	if is_instance_valid(hud):
-		hud.text = "MIDNIGHT / 00:00\nHealth  %03d    Stamina  %03d    Battery  %03d%%\nFlashlight: %s" % [player.health, player.stamina, player.battery, "ON" if player.flashlight_on else "OFF"]
-		if session and is_instance_valid(session.ui):
-			hud.text += "\n\n"+session.objective()
-			if session.notification_time > 0:
-				hud.text += "\n"+session.notice
-			if session.enemy and session.enemy.state in ["Chase","Attack"]:
-				hud.text += "\nFootsteps quicken nearby. Break line of sight."
-			if session.enemy and session.enemy.debug_enabled:
-				hud.text += "\nDEV: %s | detection %.2f | last %s" % [session.enemy.state,session.enemy.detection,str(session.enemy.last_known)]
+	if not is_instance_valid(hud) or not is_instance_valid(player): return
+	hud.text="HEALTH %03d   /   STAMINA %03d   /   TORCH %03d%%" % [player.health,player.stamina,player.battery]
+	if session:
+		hud.text += "\n"+session.objective()
+		if session.notification_time>0: hud.text += "\n"+session.notice
+	hud.modulate=Color(1,0.7,0.65) if player.health<35 else Color(0.82,0.9,0.86)
 
-func save_settings() -> void:
+func save_settings(path: String = "user://settings.cfg") -> void:
 	var config := ConfigFile.new()
+	preload("res://scripts/platform/persistent_store.gd").load_config(config,path)
 	config.set_value("controls","sensitivity",player.sensitivity)
 	config.set_value("comfort","head_bob",player.head_bob)
 	config.set_value("comfort","reduced_flashing",player.reduced_flashing)
 	if session and session.feedback:
 		for bus in session.feedback.volumes: config.set_value("audio",bus,session.feedback.volumes[bus])
-	config.save("user://settings.cfg")
+	preload("res://scripts/platform/persistent_store.gd").save_config(config,path)
 
-func load_settings() -> void:
+func load_settings(path: String = "user://settings.cfg") -> void:
 	var config := ConfigFile.new()
-	if config.load("user://settings.cfg") == OK:
-		player.sensitivity = float(config.get_value("controls","sensitivity",0.0022))
-		player.head_bob = bool(config.get_value("comfort","head_bob",true))
-		sensitivity_slider.set_value_no_signal(player.sensitivity)
-		menu.find_child("HeadBob",true,false).set_pressed_no_signal(player.head_bob)
-		player.reduced_flashing = bool(config.get_value("comfort","reduced_flashing",true))
-		menu.find_child("ReducedFlashing",true,false).set_pressed_no_signal(player.reduced_flashing)
-		hospital.get_node("Lighting").reduced_flashing = player.reduced_flashing
+	if preload("res://scripts/platform/persistent_store.gd").load_config(config,path)!=OK: return
+	var sensitivity: Variant=config.get_value("controls","sensitivity",0.0022)
+	player.sensitivity=clampf(float(sensitivity),0.0005,0.006) if typeof(sensitivity) in [TYPE_FLOAT,TYPE_INT] and is_finite(float(sensitivity)) else 0.0022
+	var bob: Variant=config.get_value("comfort","head_bob",true)
+	player.head_bob=bob if bob is bool else true
+	var flashing: Variant=config.get_value("comfort","reduced_flashing",true)
+	player.reduced_flashing=flashing if flashing is bool else true
+	hospital.get_node("Lighting").reduced_flashing=player.reduced_flashing
 
 func set_simulation(enabled: bool) -> void:
 	player.active = enabled

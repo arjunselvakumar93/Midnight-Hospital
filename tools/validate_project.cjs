@@ -11,6 +11,7 @@ const entries = [
   { name: 'phase3', args: ['--script', 'tests/phase3_progression.gd'], count: 74 },
   { name: 'phase4', args: ['--script', 'tests/phase4_stealth.gd'], count: 53 },
   { name: 'phase5', args: ['--script', 'tests/phase5_horror.gd'], count: 34 },
+  { name: 'phase6', args: ['--script', 'tests/phase6_mvp.gd'], count: 61 },
 ];
 fs.mkdirSync(path.join(root, '.tools', 'validation'), { recursive: true });
 const results = [];

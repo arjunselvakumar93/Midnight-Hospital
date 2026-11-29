@@ -13,3 +13,5 @@ All game art and audio in these phases is original procedural work in this repos
 | `docs/screenshots/` | Genuine engine/browser captures | Development views, not promotional paintings or evidence of a human playthrough |
 
 Audio uses the native Godot mixer and stream playback on Web. A pool of twelve transient spatial voices and six room beds bounds overlap. Master, Music, Ambience, Sound effects, Enemy and Dialogue have independent levels. Wall/door ray occlusion is an attenuation approximation, not acoustic propagation. Human sound-level and accessibility review remains required.
+
+Phase 6 adds original knee/elbow/wrist articulation and distance-based gait/footstep cadence, original UI themes/fades and deterministic player/Patient footstep variants. Static instancing reuses the same box meshes/materials within small cells and keeps all collision bodies. No new external asset, recording, model, font, texture pack or runtime dependency was introduced.
