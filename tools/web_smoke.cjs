@@ -67,12 +67,34 @@ async function loadGame(context, dir, diagnostic) {
     return;
   }
   page = await loadGame(context, process.argv[3] || 'build/web-test', true);
+  await page.setViewportSize({width:960,height:540}); await page.waitForTimeout(250);
+  await page.screenshot({path:path.join(reportDir,'responsive-menu.png')});
   const snapshot = async () => page.evaluate(() => JSON.parse(window.midnightProbeSnapshot || '{}'));
   const waitState = async (predicate, label, timeout = 20000) => { const end=Date.now()+timeout; let state; while(Date.now()<end) { if(report.failures.length) throw Error(report.failures.slice(0,8).join("\n")); state=await snapshot(); if(predicate(state)) return state; await page.waitForTimeout(80); } throw Error(label+'; last state '+JSON.stringify(state)); };
   let sequence = 0;
   const command = async (action, values = {}) => { const id=++sequence; await page.evaluate(json => window.midnightProbeCommand(json), JSON.stringify({ id, action, ...values })); const state=await waitState(s=>s.last_id===id,action); assert(!state.error,state.error); return state; };
-  const clickRect = async rect => { assert(rect,'UI rectangle exists'); await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2); await page.waitForTimeout(120); };
-  const clickButton = async text => { const state=await snapshot(); const button=(state.buttons || []).find(b=>b.text===text || b.text.includes(text)); assert(button,'Button '+text+' in '+JSON.stringify(state.buttons)); await clickRect(button); };
+  const clickRect = async rect => { assert(rect,'UI rectangle exists'); const state=await snapshot(),box=await page.locator('#canvas').boundingBox(),logical=state.viewport||[1280,720]; await page.mouse.click(box.x+(rect.x+rect.width/2)*box.width/logical[0],box.y+(rect.y+rect.height/2)*box.height/logical[1]); await page.waitForTimeout(180); };
+  const clickButton = async text => {
+    let state=await snapshot();
+    const find=text=>(state.buttons||[]).find(b=>b.text===text || b.text.includes(text));
+    if(text==='Enter / Resume'&&!find(text)) {
+      if(find('Resume')) {await clickRect(find('Resume'));return;}
+      await clickRect(find('New Game')); await waitState(s=>s.menu_page==='new','new game notice');
+      state=await snapshot(); await clickRect(find('Begin new shift')); await waitState(s=>s.intro_active,'opening');
+      state=await snapshot(); await clickRect(find('Skip intro')||find('Enter hospital')); return;
+    }
+    if(text==='Restart from reception'&&!find(text)) text='Restart game';
+    if(text==='Skip intro'||text==='Enter hospital') {const skip=find('Skip intro')||find('Enter hospital');assert(skip,'Opening skip/enter button');await clickRect(skip);return;}
+    await waitState(s=>(s.buttons||[]).some(b=>b.text===text||b.text.includes(text)),'button available '+text); state=await snapshot(); let button=find(text);assert(button,'Button '+text+' in '+JSON.stringify(state.buttons));
+    for(let i=0;i<20;i++) {
+      const clip=button.clip||{x:0,y:60,width:1280,height:600},cy=button.y+button.height/2;
+      if(cy>=clip.y+5&&cy<=clip.y+clip.height-5)break;
+      const box=await page.locator('#canvas').boundingBox(),logical=state.viewport||[1280,720];
+      await page.mouse.move(box.x+(clip.x+clip.width/2)*box.width/logical[0],box.y+(clip.y+clip.height/2)*box.height/logical[1]);
+      await page.mouse.wheel(0,cy<clip.y?-140:140);await page.waitForTimeout(250);state=await snapshot();button=find(text);assert(button,text);
+    }
+    await clickRect(button);
+  };
   const resumeIfPaused = async () => { const state=await snapshot(); if(!state.active && !state.ended && !state.ui_mode) { await clickButton('Enter / Resume'); await waitState(s=>s.active,'resume'); } };
   const closeModal = async () => { if((await snapshot()).ui_mode) { await page.keyboard.press('Escape'); await waitState(s=>!s.ui_mode,'close modal'); } await resumeIfPaused(); };
   const approach = async (id, kind) => { await resumeIfPaused(); await command('approach',{ item:id, ...(kind?{kind}:{}) }); await waitState(s=>s.target_id===id && s.active,'ray target '+id); };
@@ -83,7 +105,7 @@ async function loadGame(context, dir, diagnostic) {
   await clickButton('Enter / Resume');
   await waitState(s=>s.active,'begin gameplay');
   await page.waitForFunction(() => !!document.pointerLockElement, null, { timeout:10000 });
-  pass('Native game menu captures the mouse');
+  pass('Native game menu captures the mouse'); pass('Responsive 960x540 menu accepts real New Game and opening input');
   await page.bringToFront();
   // Some headless platforms discard the first locked motion as a pointer warp.
   await page.waitForTimeout(200);
@@ -111,7 +133,18 @@ async function loadGame(context, dir, diagnostic) {
   const moved=await snapshot(); assert(Math.hypot(moved.position[0]-initial.position[0],moved.position[2]-initial.position[2])>0.4); pass('WASD and sprint movement respond in WebAssembly');
   const horror=await command('horror_event'); assert(horror.horror_accepted); const once=horror.horror_count; const repeated=await command('horror_event'); assert(!repeated.horror_accepted&&repeated.horror_count===once); pass('Seeded horror director presents a one-time event without repeating it');
   assert((await command('audio_volume',{value:0})).audio_muted); assert(!(await command('audio_volume',{value:0.7})).audio_muted); assert.equal((await snapshot()).audio_pool,12); pass('Spatial ambience bus mutes/restores with a bounded voice pool');
-  const light=moved.flashlight_on; await page.keyboard.press('KeyF'); await waitState(s=>s.flashlight_on!==light,'flashlight toggle'); await page.screenshot({path:path.join(reportDir,'flashlight-off.png')}); await page.keyboard.press('KeyF'); await page.waitForTimeout(180); await page.screenshot({path:path.join(reportDir,'flashlight-on.png')}); pass('Flashlight toggles; shadows and regular fog are configured');
+  await page.keyboard.press('Escape'); await waitState(s=>!s.active,'settings pause'); await page.waitForFunction(()=>!document.pointerLockElement); await clickButton('Settings'); await waitState(s=>s.menu_page==='settings','settings navigation');
+  await clickButton('Invert mouse Y'); await waitState(s=>s.invert_y,'invert setting'); await clickButton('Subtitles'); await waitState(s=>!s.subtitles,'subtitles setting');
+  await page.keyboard.press('Escape'); await waitState(s=>s.menu_page==='home','settings back'); await resumeIfPaused();
+  await command('audio_volume',{value:0.35,persist:true}); await collect('battery'); const stored=await command('save_checkpoint'); assert(stored.checkpoint_accepted&&stored.checkpoint); assert.equal(stored.inventory.battery,1); assert.equal(stored.saved_inventory.battery,1); report.persistence={before:stored};
+  await page.waitForTimeout(1800); await page.reload({waitUntil:'domcontentloaded'}); await page.locator('#play').click(); await page.waitForFunction(()=>window.midnightEngineStarted&&window.midnightRuntimeReady,null,{timeout:180000});
+  await waitState(s=>s.checkpoint,'persistent checkpoint discovery'); report.persistence.after=await snapshot(); assert((await snapshot()).invert_y&&!(await snapshot()).subtitles); assert(Math.abs((await snapshot()).ambience_gain-0.35)<0.01,'Persisted mixer value: '+JSON.stringify(report.persistence.after)); await clickButton('Continue'); await waitState(s=>s.active&&s.inventory.battery===1,'continue persistent inventory'); pass('Checkpoint inventory and accessibility settings survive an actual browser reload');
+  await page.keyboard.press('Escape'); await waitState(s=>!s.active,'reset preferences pause'); await clickButton('Settings'); await clickButton('Invert mouse Y'); await clickButton('Subtitles'); await page.keyboard.press('Escape'); await waitState(s=>s.menu_page==='home','home before new run');
+  await clickButton('New Game'); await waitState(s=>s.menu_page==='new','new run notice'); await clickButton('Begin new shift'); await waitState(s=>s.intro_active,'new opening'); await clickButton('Skip intro'); await waitState(s=>s.active&&!s.inventory.battery,'new game clears inventory'); pass('Content notice, skippable opening, Continue and New Game use real menu input'); await command('audio_volume',{value:0.7,persist:true});
+  await command('storage_failure',{value:true}); const failedSave=await command('save_checkpoint'); assert(!failedSave.checkpoint_accepted&&failedSave.checkpoint&&failedSave.save_error); await command('storage_failure',{value:false}); assert((await command('save_checkpoint')).checkpoint_accepted); pass('Simulated unavailable checkpoint storage retains a session copy and reports failure');
+  await command('quality',{value:'Low'}); assert(Math.abs((await snapshot()).render_scale-0.65)<0.01); await command('quality',{value:'Medium'}); pass('Low and Medium quality presets apply without reloading or changing progression');
+  if(process.argv.includes('--platform-only')) {const audio=await page.evaluate(()=>window.__observedAudio.map(c=>c.state)); assert(audio.includes('running')); assert(!report.failures.length&&!report.missing.length);pass('Platform input, persistent storage and Web Audio checks pass');return;}
+  const light=(await snapshot()).flashlight_on; await page.keyboard.press('KeyF'); await waitState(s=>s.flashlight_on!==light,'flashlight toggle'); await page.screenshot({path:path.join(reportDir,'flashlight-off.png')}); await page.keyboard.press('KeyF'); await page.waitForTimeout(180); await page.screenshot({path:path.join(reportDir,'flashlight-on.png')}); pass('Flashlight toggles; shadows and regular fog are configured');
   assert(moved.shadows_enabled && moved.fog_enabled);
   await page.keyboard.press('Tab'); await waitState(s=>s.ui_mode==='inventory'&&!s.active,'inventory'); await page.keyboard.press('Tab'); await waitState(s=>!s.ui_mode,'close inventory'); await resumeIfPaused(); pass('Tab inventory opens and closes with simulation paused');
   await page.keyboard.press('Escape'); await waitState(s=>!s.active&&!s.ui_mode,'pause'); await page.waitForFunction(()=>!document.pointerLockElement); await resumeIfPaused(); pass('Escape releases pointer lock and pauses safely');

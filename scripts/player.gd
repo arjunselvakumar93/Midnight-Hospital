@@ -2,10 +2,15 @@ extends CharacterBody3D
 ## Phase-one controller. All speeds are metres per second.
 signal status_changed
 signal died
+signal damage_received(amount: float)
 
 const WALK_SPEED := 3.2
 const SPRINT_SPEED := 5.6
 const CROUCH_SPEED := 1.65
+var invert_y := false
+var reduced_shake := true
+var battery_drain_multiplier := 1.0
+var last_damage_cause := "Injury"
 var sensitivity := 0.0022
 var head_bob := true
 var health := 100.0
@@ -31,9 +36,11 @@ var noise: Node
 var audio_feedback: Node
 var foot_distance := 0.0
 
-func take_damage(amount: float) -> bool:
+func take_damage(amount: float, cause: String = "Injury") -> bool:
 	if health <= 0 or amount <= 0 or damage_recovery > 0:
 		return false
+	last_damage_cause=cause
+	damage_received.emit(minf(health,amount))
 	health = maxf(0,health-amount)
 	damage_recovery = 1.1
 	status_changed.emit()
@@ -76,10 +83,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if hidden:
 			camera.rotation.y = clampf(camera.rotation.y-event.relative.x*sensitivity,-0.4,0.4)
-			camera.rotation.x = clampf(camera.rotation.x-event.relative.y*sensitivity,-0.3,0.3)
+			camera.rotation.x = clampf(camera.rotation.x-event.relative.y*sensitivity*(-1 if invert_y else 1),-0.3,0.3)
 			return
 		rotate_y(-event.relative.x * sensitivity)
-		camera.rotation.x = clampf(camera.rotation.x - event.relative.y * sensitivity, -1.45, 1.45)
+		camera.rotation.x = clampf(camera.rotation.x - event.relative.y * sensitivity * (-1 if invert_y else 1), -1.45, 1.45)
 	if event.is_action_pressed("flashlight") and not hidden:
 		flashlight_on = not flashlight_on
 		status_changed.emit()
@@ -134,7 +141,7 @@ func _physics_process(delta: float) -> void:
 	camera.position.y = lerpf(camera.position.y, height - 0.13 + bob, 12.0 * delta)
 	flashlight.rotation.y = lerp_angle(flashlight.rotation.y, -input.x * 0.025, delta * 8.0)
 	if flashlight_on and battery > 0:
-		battery = maxf(0, battery - delta * 0.09)
+		battery = maxf(0, battery - delta * 0.09 * battery_drain_multiplier)
 	flashlight.visible = flashlight_on and battery > 0
 	var flicker := 1.0
 	if battery < 15 and not reduced_flashing:
@@ -142,6 +149,7 @@ func _physics_process(delta: float) -> void:
 	flashlight.light_energy = beam_energy * flicker
 	flashlight.spot_range = beam_range
 	status_changed.emit()
+	camera.rotation.z = 0.0 if reduced_shake else sin(damage_recovery*35)*minf(0.008,damage_recovery*0.008)
 	if position.y < -5:
 		position = Vector3(0, 0.1, 4)
 		velocity = Vector3.ZERO

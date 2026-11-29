@@ -43,7 +43,6 @@ func zone_at(at: Vector3) -> String:
 	if absf(at.x)<2.5: return "corridor"
 	if at.x<0 and at.z>-4: return "security"
 	if at.x>0 and at.z>-14: return "utility" if at.z<-4 else "nurse"
-	if at.x<0 and at.z<-14: return "nurse"
 	return "patient"
 
 func eligible(event: Dictionary, zone: String) -> bool:
@@ -88,7 +87,7 @@ func trigger(id: String, enforce: bool = true) -> bool:
 		"distant_door": kind="close"; at=Vector3(-6,1,-19)
 		"empty_footsteps": kind="recorded_steps"; at=Vector3(0,0,-8)
 		"broken_announcement": kind="announcement"; at=Vector3(0,2.7,6)
-		"monitor_awakes": kind="monitor"; at=Vector3(-6,1,-19)
+		"monitor_awakes": kind="monitor"; at=Vector3(6,1,0)
 		"locked_knocking": kind="knock"; at=Vector3(-3,1,0)
 		"help_whisper": kind="whisper"; at=Vector3(6,1.4,-10)
 		"report_echo": kind="announcement"; at=Vector3(5,1.5,-20)
@@ -106,7 +105,7 @@ func _process(delta: float) -> void:
 	major_cooldown = maxf(0,major_cooldown-delta)
 	subtitle_time = maxf(0,subtitle_time-delta)
 	var player = game.main.player
-	var dark: bool = game.visibility_at(player.position)<0.35 and not player.flashlight_on
+	var dark: bool = game.visibility_at(player.position)<0.35 and (not player.flashlight_on or player.battery<=0)
 	darkness = clampf(darkness+(delta if dark else -delta*2),0,35)
 	var danger := 0.0
 	if game.enemy.state!="Dormant":

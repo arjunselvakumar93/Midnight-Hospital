@@ -9,6 +9,9 @@ var error := ""
 var interaction: Node
 var path_count := 0
 var horror_accepted := false
+var checkpoint_accepted := false
+var saved_inventory: Dictionary={}
+var settings_gain := -1.0
 func _ready() -> void:
 	if not OS.has_feature("web_test"):
 		queue_free()
@@ -16,6 +19,8 @@ func _ready() -> void:
 	for child in main.get_children():
 		if child.get_script() == load("res://scripts/interaction.gd"):
 			interaction = child
+	var settings := ConfigFile.new()
+	if preload("res://scripts/platform/persistent_store.gd").load_config(settings,"user://settings.cfg")==OK: settings_gain=float(settings.get_value("audio","Ambience",-1.0))
 	callback = JavaScriptBridge.create_callback(receive)
 	JavaScriptBridge.get_interface("window").midnightProbeCommand = callback
 func receive(args: Array) -> void:
@@ -34,17 +39,42 @@ func _process(_delta: float) -> void:
 	var player = main.player
 	var target: Node = interaction.target
 	var buttons: Array[Dictionary] = []
-	for parent in [main.menu,game.ui.panel]:
+	for parent in [main.menu,game.ui.panel,main.mvp.interface.opening]:
 		for button in parent.find_children("*","Button",true,false):
 			if button.is_visible_in_tree():
 				var rect: Rect2 = button.get_global_rect()
-				buttons.append({"text":button.text,"x":rect.position.x,"y":rect.position.y,"width":rect.size.x,"height":rect.size.y})
+				var clip: Rect2=main.get_viewport().get_visible_rect()
+				var ancestor=button.get_parent()
+				while ancestor:
+					if ancestor is ScrollContainer: clip=clip.intersection(ancestor.get_global_rect())
+					ancestor=ancestor.get_parent()
+				buttons.append({"text":button.text,"x":rect.position.x,"y":rect.position.y,"width":rect.size.x,"height":rect.size.y,"clip":{"x":clip.position.x,"y":clip.position.y,"width":clip.size.x,"height":clip.size.y}})
 	var result := {"last_id":last_id,"error":error,"started":main.started,"active":player.active,"ended":game.ended,"ui_mode":game.ui.mode,"health":player.health,"battery":player.battery,"hidden":player.hidden,"hiding_transition":game.hiding.transitioning,"physics_frame":Engine.get_physics_frames(),"position":[player.position.x,player.position.y,player.position.z],"flags":game.flags,"inventory":game.inventory.contents,"documents":game.inventory.documents_found(),"buttons":buttons,"target_id":str(target.get("item_id")) if is_instance_valid(target) else "","target_name":str(target.get("display_name")) if is_instance_valid(target) else "","target_opened":false,"enemy_state":game.enemy.state,"enemy_position":[game.enemy.position.x,game.enemy.position.y,game.enemy.position.z],"enemy_detection":game.enemy.detection,"enemy_can_see":game.enemy.can_see_player(),"nav_ready":game.navigation.synchronized,"nav_polygons":game.navigation.polygon_total,"keypad_status":game.ui.keypad_status.text if is_instance_valid(game.ui.keypad_status) else ""}
 	if is_instance_valid(target) and target.get_script() == load("res://scripts/gameplay/world_interactable.gd"):
 		result.target_opened = target.opened
+	result.viewport=[main.get_viewport().get_visible_rect().size.x,main.get_viewport().get_visible_rect().size.y]
+	result.intro_active=main.mvp.intro_active
+	result.menu_page=main.mvp.interface.page
+	result.difficulty=main.mvp.difficulty
+	result.quality=main.mvp.quality
+	result.invert_y=main.mvp.invert_y
+	result.subtitles=main.mvp.subtitles
+	result.checkpoint=main.mvp.saves.available()
+	result.saved_inventory=saved_inventory
+	result.checkpoint_accepted=checkpoint_accepted
+	result.save_error=main.mvp.saves.error
+	result.persistent=main.mvp.saves.persistent
+	result.frames_drawn=Engine.get_frames_drawn()
+	result.draw_calls=Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
+	result.batch_sources=main.mvp.batches.source_count
+	result.batch_count=main.mvp.batches.batches.size()
+	result.render_scale=main.get_viewport().scaling_3d_scale
+	result.stats=main.mvp.stats
 	result.horror_count = game.director.event_count
 	result.horror_accepted = horror_accepted
 	result.horror_time = game.director.time
+	result.settings_gain=settings_gain
+	result.ambience_gain=game.feedback.volumes.Ambience
 	result.audio_muted = AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambience"))
 	result.audio_pool = game.feedback.voices.size()
 	result.flashlight_on = player.flashlight_on
@@ -74,12 +104,27 @@ func run_command(command: Dictionary) -> void:
 	var game = main.session
 	var player = main.player
 	match str(command.get("action","")):
+		"save_checkpoint":
+			checkpoint_accepted=main.mvp.saves.write_checkpoint()
+			saved_inventory=main.mvp.saves.read_checkpoint().get("inventory",{})
+		"storage_failure":
+			main.mvp.saves.simulate_failure=bool(command.get("value",false))
+		"quality":
+			var quality: String=str(command.get("value","Medium"))
+			if quality in ["Low","Medium","High"]:
+				main.mvp.quality=quality; main.mvp.save_preferences()
+		"batching":
+			main.mvp.batches.set_enabled(bool(command.get("value",true)))
 		"horror_event":
 			game.director.enabled=false
 			game.director.since_event=100
 			horror_accepted=game.director.trigger(str(command.get("event","broken_announcement")))
 		"audio_volume":
 			game.feedback.set_volume("Ambience",float(command.get("value",0.7)))
+			if command.get("persist",false):
+				main.save_settings()
+				var settings := ConfigFile.new()
+				if settings.load("user://settings.cfg")==OK: settings_gain=float(settings.get_value("audio","Ambience",-1.0))
 		"navigation":
 			path_count = 0
 			for point in game.enemy.patrol_points:

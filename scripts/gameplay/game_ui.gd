@@ -27,7 +27,11 @@ func _ready() -> void:
 	center.add_child(panel)
 	column = VBoxContainer.new()
 	column.add_theme_constant_override("separation",12)
-	panel.add_child(column)
+	var modal_scroll := ScrollContainer.new()
+	modal_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(modal_scroll)
+	column.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	modal_scroll.add_child(column)
 	overlay = ColorRect.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -36,9 +40,13 @@ func _ready() -> void:
 	panel.hide()
 
 func _process(_delta: float) -> void:
-	overlay.color.a = clampf((35-game.main.player.health)/160,0,0.2)
+	if not game.ended: overlay.color.a = clampf((35-game.main.player.health)/160,0,0.2)
+	var size := get_viewport().get_visible_rect().size
+	panel.custom_minimum_size=Vector2(minf(650,size.x-32),minf(540,size.y-32))
 
 func _input(event: InputEvent) -> void:
+	if game.main.mvp and game.main.mvp.intro_active:
+		return
 	if event.is_action_pressed("inventory") and game.main.started and not game.ended:
 		if mode.is_empty() and not game.main.player.active:
 			return
@@ -56,6 +64,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func clear(title: String, new_mode: String) -> void:
+	column.get_parent().scroll_vertical=0
 	if game.feedback: game.feedback.interface_cue()
 	for node in column.get_children():
 		column.remove_child(node)
@@ -79,7 +88,7 @@ func button(words: String, callback: Callable, parent: Node = null) -> Button:
 	var node := Button.new()
 	node.text = words
 	node.custom_minimum_size.y = 34
-	node.pressed.connect(callback)
+	node.pressed.connect(func(): game.feedback.interface_cue(); callback.call())
 	(parent if parent else column).add_child(node)
 	return node
 
@@ -137,6 +146,7 @@ func keypad() -> void:
 	code_entry.max_length = 4
 	code_entry.placeholder_text = "----"
 	code_entry.secret = true
+	code_entry.text_changed.connect(func(_text: String): game.feedback.interface_cue("keypad"))
 	code_entry.text_submitted.connect(func(_value: String): submit_code())
 	column.add_child(code_entry)
 	keypad_status = label("",18)
@@ -145,7 +155,7 @@ func keypad() -> void:
 	column.add_child(grid)
 	for digit in ["1","2","3","4","5","6","7","8","9","0"]:
 		var key: String = digit
-		button(key,func(): code_entry.text = (code_entry.text+key).left(4),grid)
+		button(key,func(): code_entry.text = (code_entry.text+key).left(4); game.feedback.interface_cue("keypad"),grid)
 	button("Clear",func(): code_entry.clear(),grid)
 	button("Confirm",submit_code,grid)
 	button("Leave keypad [Esc]",close)
@@ -158,9 +168,26 @@ func submit_code() -> void:
 	if accepted:
 		code_entry.editable = false
 
-func outcome(victory: bool) -> void:
+func legacy_outcome(victory: bool) -> void:
 	clear("DAWN / YOU LEFT THE WARD" if victory else "THE WARD KEEPS YOU", "outcome")
 	label("Some patients never left." if victory else "A second set of footsteps. Then nothing.",22)
 	label("Time %02d:%02d   /   Records %d of 8\nItems recovered %d" % [int(game.elapsed)/60,int(game.elapsed)%60,game.inventory.documents_found(),game.collected_total])
 	button("Restart from reception",func(): panel.hide(); mode=""; game.main.restart())
 	button("Return to menu",func(): panel.hide(); mode=""; game.main.restart(false))
+
+func outcome(victory: bool) -> void:
+	if not game.main.mvp:
+		legacy_outcome(victory)
+		return
+	var run=game.main.mvp
+	clear("DAWN / YOU LEFT THE WARD" if victory else "THE WARD KEEPS YOU","outcome")
+	label("There is no one waiting outside." if victory else "Cause: "+game.main.player.last_damage_cause,20)
+	label("Active run %02d:%02d   /   Records %d of 8\nScares encountered %d   /   Damage taken %d\nResources collected %d   /   Difficulty %s" % [int(game.elapsed)/60,int(game.elapsed)%60,game.inventory.documents_found(),game.director.event_count,run.stats.damage,run.stats.resources,run.difficulty],18)
+	var checkpoint=button("Restart checkpoint",func(): panel.hide(); mode=""; run.continue_game())
+	checkpoint.disabled=not run.saves.available()
+	button("Restart game",func(): panel.hide(); mode=""; run.begin_new(run.difficulty,false))
+	button("Return to menu",func(): panel.hide(); mode=""; run.return_menu())
+	overlay.color=Color(0.03,0.05,0.05,0.85) if victory else Color(0,0,0,0.9)
+	create_tween().tween_property(overlay,"color:a",0.0,0.7)
+	game.feedback.voice.bus="Music"
+	game.feedback.interface_cue("drone" if victory else "heartbeat","Music")

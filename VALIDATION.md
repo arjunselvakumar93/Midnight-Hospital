@@ -140,3 +140,41 @@ Baseline main passed the existing 182 checks before changes. Phase 5 native regr
 The extended local Chrome 158 / Intel Iris Xe HTTP harness passed **24 scenarios**, including new one-time event and real mixer mute/restore checks, alongside the complete enemy-active escape route. Production exposed no diagnostic callbacks; critical errors and missing resources were zero. Final branch CI repeats these checks against the pushed source, including the final ambience mix. Native graphical Patient/hospital captures were rendered and inspected; face/finger proportions were corrected after inspection. This does not establish human sound quality, stealth fairness or a natural first-play completion time.
 
 Twelve events: corridor dip/buzz, distant decorative door, recorded empty footsteps, broken PA, doorway silhouette, patient light dip, monitor activation, wheelchair roll, locked-door knocking, utility whisper, emergency-light dip and report echo. Reduced flashing avoids light modulation; major apparitions can be suppressed. Scares never damage the player, alter required locks, or emit enemy-hearing signals. The model remains procedural and stylized, not a production character rig. Original asset provenance is in docs/ASSETS.md. Public Pages remains unchanged pending manual approval; no release tag is created.
+
+
+## Phase 6 combined candidate
+
+This section describes the unmerged combined Phase 5/6 candidate, not the public Phase 4 build above. Godot 4.7.2 Windows validation passes **277 gameplay assertions** (55 + 74 + 53 + 34 + 61), plus editor import and headless runtime. Focused MVP checks cover all difficulty profiles and required supplies, version/checksum/type validation, inventory/objective/door/power/location restoration, consumed fuse integrity, combat grace, one-time horror memory, repeated Continue, disk/backup recovery, unavailable storage, preferences, quality scales and outcomes. Headless parser/runtime checks do not establish visual or sound quality.
+
+Web checkpoints/settings use small synchronous versioned local-storage records through JavaScriptBridge. A real browser reload exposed stale asynchronous filesystem writes during development; the browser storage adapter replaces those paths. Native files retain verified temporary writes and last-valid backups. Browser denial/quota is handled with a session checkpoint; automated unavailability is simulated, not a claim that every browser policy was reproduced.
+
+### Startup and size measurements
+
+Fresh Chrome 158 / Intel Iris Xe ANGLE D3D11 local production profiles: Phase 5 baseline **66.25 s**, Phase 6 original budgets **69.01 s** click-to-first-rendered-frame. Phase 6 spent about **66.31 s** blocked in shader/program-status calls, versus about 254 ms procedural session construction and 4 ms cached navigation. Timings overlap; they are not additive. Reducing global light budgets measured 69.13 s and a two-light overlap limit measured 69.04 s. Neither helped, so both experiments were reverted; the existing four-light Web limit remains. An earlier pilot was 63.05 s, illustrating variability rather than proving a gain. The sub-20-second aspiration is **not met** and no new startup improvement is demonstrated. The historical Phase 4 paired 47.46/38.70 s and public 69.83 s observations remain historical, not a directly controlled Phase 6 comparison.
+
+Current production output is **42,750,070 bytes / 40.77 MiB**, versus published Phase 4 **42,525,645 bytes / 40.56 MiB** (about 0.53% larger). This includes original authored skin/material detail, audio generation code and MVP systems; no downloaded audio dependency. Generated outputs remain ignored. Navigation stays baked at 307 polygons with all nine patrol destinations checked. Static furniture retains original meshes/UVs/collision while grouping 442 repeated boxes into 60 spatial batches. This count alone is not a measured FPS gain.
+
+### Review boundaries
+
+Original procedural Patient anatomy, elbow/knee articulation, fingers, cloth/skin, gait/listen/turn/attack and room details have rendered captures; this is a stylized procedural character, not a production motion-captured rig. Whisper and PA cues are synthesized textures with optional captions, not recorded intelligible voice acting. Compatibility uses ordinary fog and restrained particles, not volumetric fog or unsupported desktop effects. Low/Medium/High change render scale, shadows and particle count; shared materials and geometry detail remain.
+
+Human headphones/mix review, scare fairness, long-session stability and the 10-15 minute first-play pacing target remain pending. Firefox is not installed on this machine; Safari/macOS are unavailable and are not certified. Mobile is outside scope. Follow [the combined review route](docs/PLAYTEST.md). No candidate merge, publication or milestone tag is authorized by these automated results.
+
+Local full Chrome 158.0.8127.37 HTTP regression passes **29 scenarios** on the combined candidate. It exercises production boot without diagnostic callbacks, fullscreen, responsive 960x540 menus, captured mouse/WASD/sprint/C, one-time events and buses, an actual reload restoring inventory/accessibility/audio volume, New Game reset, simulated storage failure, presets, flashlight, documents/supplies/keypad, all eight records, active Patient chase/search/hiding/attack, death/restart, emergency-power/card/physical escape and browser return. Critical engine/JavaScript errors: **0**; missing resource responses: **0**. The harness uses actor-position fixtures and real UI/input/physics; this is not an uninterrupted human playthrough. Menu, flashlight and escape renders were inspected. Release boot in this run was 70.58 s including the harness readiness wait; use the instrumented first-frame profiles above for detailed startup stages.
+
+### Measured runtime sample
+
+Headless Chrome 158.0.8127.37, Intel Iris Xe ANGLE D3D11, 1280x720 stationary reception, 20 one-second readings per configuration after warm-up; engine rendered-frame counters divided by actual wall time. No second GPU test ran concurrently. This is a diagnostic build with instrumentation, not a sustained natural-play benchmark.
+
+| Configuration | Mean rendered FPS | Mean draw calls |
+| --- | ---: | ---: |
+| Medium / original furniture | 10.04 | 1709 |
+| Medium / local batches | 10.17 | 1265 |
+| Low / local batches | 13.33 | 917 |
+| High / local batches | 13.19 | 1265 |
+
+Batching reduced draw calls by about 26% in this view, but Medium frame rate was effectively unchanged. Low and High samples both reached about 13 FPS in this ordered run, so these timings do not establish a reliable quality-preset speed ranking. The measured browser frame rate is low; stable 30/60 FPS is **not established**. Driver, headless mode, temperature and warm-up can affect these sequential samples. Ordinary-browser human/hardware profiling remains required. Reproduce with `node tools/profile_runtime.cjs`; ignored JSON includes each interval, renderer and final scene state. Low disables shadows, reduces pixels/particles and preserves gameplay; it is an option, not a performance guarantee.
+
+Phase 5 final branch CI passed: [run 46279305933](https://github.com/arjunselvakumar93/Midnight-Hospital/actions/runs/46279305933), head `39229f6`. It passed 216 native assertions and 24 browser scenarios; deployment was skipped. A preceding software-rendered chase timeout was fixed by allowing more wall time while retaining the actual Chase/movement assertion. The combined candidate includes the same correction.
+
+Microsoft Edge 158.0.4370.45 passed **16 platform scenarios**: production/diagnostic boot, fullscreen, pointer/keyboard, responsive menu/opening, Web Audio/mixer, one-time event, real reload with checkpoint/settings, New Game, simulated storage denial and presets. Critical errors and missing resources: **0**. Edge did not run the later full puzzle/enemy/escape route; that complete route passed in Chrome. Windows native graphical Patient/hospital captures also completed and were inspected; sound quality is not inferred from captures.

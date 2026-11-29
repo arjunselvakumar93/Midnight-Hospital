@@ -56,4 +56,6 @@ func _physics_process(delta: float) -> void:
 	# A slightly enlarged test shape keeps the moving slab clear of the capsule.
 	query.margin = 0.09
 	if get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
+		if game and absf(next)<0.01 and absf(leaf.rotation.y)>=0.01:
+			game.feedback.play_at("close",global_position,"Sound effects",-27)
 		leaf.rotation.y = next

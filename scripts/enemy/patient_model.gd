@@ -8,6 +8,8 @@ var phase := 0.0
 var clock := 0.0
 var knees: Array[Node3D] = []
 var wrists: Array[Node3D] = []
+var elbows: Array[Node3D] = []
+var previous_facing := 0.0
 var p = preload("res://scripts/props.gd").new()
 func _ready() -> void:
 	torso = p.group(self,"BentTorso",Vector3(0,1.35,0))
@@ -65,13 +67,16 @@ func _ready() -> void:
 	for side in [-1,1]:
 		var leg := p.group(self,"Leg",Vector3(side*0.16,0.95,0))
 		p.rod(leg,Vector3(0,-0.22,0),0.065,0.44,"skin")
-		p.rod(leg,Vector3(0,-0.64,-0.025),0.047,0.43,"skin")
-		rounded(leg,Vector3(0,-0.87,-0.09),Vector3(0.07,0.06,0.15),"skin")
+		var shin := p.group(leg,"Shin",Vector3(0,-0.45,-0.025))
+		p.rod(shin,Vector3(0,-0.19,0),0.047,0.43,"skin")
+		rounded(shin,Vector3(0,-0.42,-0.065),Vector3(0.07,0.06,0.15),"skin")
 		legs.append(leg)
 		var arm := p.group(torso,"LongArm",Vector3(side*0.31,0.28,0))
 		arm.rotation.z = side*0.08
 		p.rod(arm,Vector3(0,-0.27,0),0.055,0.55,"skin")
-		p.rod(arm,Vector3(0,-0.71,-0.06),0.038,0.42,"skin")
+		var elbow := p.group(arm,"Elbow",Vector3(0,-0.54,0))
+		p.rod(elbow,Vector3(0,-0.17,-0.06),0.038,0.42,"skin")
+		elbows.append(elbow)
 		p.box(arm,"Hand",Vector3(0,-0.98,-0.07),Vector3(0.1,0.18,0.07),"linen",false)
 		for finger in range(3):
 			p.rod(arm,Vector3(-0.035+finger*0.035,-1.1,-0.07),0.009,0.13,"skin")
@@ -82,7 +87,7 @@ func _ready() -> void:
 		rounded(head,Vector3(side*0.11,-0.045,-0.11),Vector3(0.035,0.065,0.035),"skin")
 		rounded(head,Vector3(side*0.177,0.01,0),Vector3(0.018,0.045,0.02),"skin")
 		var arm: Node3D = arms[0 if side==-1 else 1]
-		var hand := p.group(arm,"ArticulatedWrist",Vector3(0,-0.96,-0.07))
+		var hand := p.group(arm.get_node("Elbow"),"ArticulatedWrist",Vector3(0,-0.42,-0.07))
 		wrists.append(hand)
 		rounded(hand,Vector3.ZERO,Vector3(0.065,0.11,0.045),"skin")
 		for finger in range(4):
@@ -91,7 +96,7 @@ func _ready() -> void:
 			rounded(digit,Vector3(0,-0.06,0),Vector3(0.014,0.075,0.014),"skin")
 			rounded(digit,Vector3(0,-0.13,-0.018),Vector3(0.012,0.045,0.012),"skin")
 		rounded(hand,Vector3(side*0.07,-0.025,-0.02),Vector3(0.025,0.07,0.02),"skin")
-		var knee := p.group(legs[0 if side==-1 else 1],"KneeCap",Vector3(0,-0.45,-0.025))
+		var knee: Node3D = legs[0 if side==-1 else 1].get_node("Shin")
 		rounded(knee,Vector3.ZERO,Vector3(0.07,0.09,0.07),"skin")
 		knees.append(knee)
 	rounded(head,Vector3(0,-0.135,-0.09),Vector3(0.085,0.04,0.065),"skin")
@@ -109,7 +114,7 @@ func rounded(parent: Node3D, at: Vector3, dimensions: Vector3, material: String)
 	parent.add_child(part)
 func animate(delta: float, state: String, speed: float, attack_phase: float) -> void:
 	clock += delta
-	phase += speed*delta*4.8
+	phase += speed*delta*PI/(0.9 if speed<2 else 1.5)
 	var stride := clampf(speed/2,0,1)
 	for i in range(2):
 		var wave := sin(phase+i*PI)*stride
@@ -122,7 +127,14 @@ func animate(delta: float, state: String, speed: float, attack_phase: float) -> 
 
 	# Slow asymmetric breathing, listening and searching retain a coherent silhouette.
 	torso.scale.z = 1.0+sin(clock*1.7)*0.018
-	torso.rotation.z = lerp_angle(torso.rotation.z,sin(clock*0.7)*0.025,delta*3)
+	var turning := clampf(angle_difference(previous_facing,global_rotation.y)/maxf(delta,0.001)*0.02,-0.1,0.1)
+	previous_facing=global_rotation.y
+	torso.rotation.z = lerp_angle(torso.rotation.z,turning+sin(clock*0.7)*0.025,delta*3)
+	torso.rotation.x=lerpf(torso.rotation.x,0.18+stride*0.08,delta*4)
 	for i in range(wrists.size()):
 		wrists[i].rotation.x=sin(clock*1.1+i)*0.09+(0.3 if state=="Attack" else 0.0)
-		knees[i].rotation.x=maxf(0,-sin(phase+i*PI))*stride*0.28
+		knees[i].rotation.x=maxf(0,-sin(phase+i*PI))*stride*0.5
+		elbows[i].rotation.x=lerpf(elbows[i].rotation.x,-0.8 if state=="Attack" else -0.15+sin(phase+i*PI)*stride*0.1,delta*8)
+		if sin(phase+i*PI)<0:
+			legs[i].position.y=0.08+0.45*cos(legs[i].rotation.x)+0.42*cos(legs[i].rotation.x+knees[i].rotation.x)
+		else: legs[i].position.y=0.95
