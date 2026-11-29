@@ -2,9 +2,9 @@ name: Validate and deploy Web
 
 on:
   push:
-    branches: [main, feature/web-deployment, feature/phase-5-horror-audio, feature/phase-6-playable-mvp]
+    branches: [main, feature/web-deployment, feature/phase-5-horror-audio, feature/phase-6-playable-mvp, feature/phase-6-performance]
   pull_request:
-    branches: [main, feature/phase-5-horror-audio]
+    branches: [main, feature/phase-5-horror-audio, feature/phase-6-playable-mvp]
   workflow_dispatch:
 
 permissions:

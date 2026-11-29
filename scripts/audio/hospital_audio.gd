@@ -10,6 +10,7 @@ var elapsed := 0.0
 var pulse := 0.0
 var enemy_breath := 0.0
 var occlusion_clock := 0.0
+var occlusion_cursor := 0
 var variation := 0
 var volumes: Dictionary = {}
 var previous_health := 100.0
@@ -168,8 +169,9 @@ func _process(delta: float) -> void:
 		var target: float=float(sound.get_meta("gain",-25.0))-(10.0 if sound.get_meta("blocked",false) else 0.0)
 		sound.volume_db=move_toward(sound.volume_db,target,delta*30)
 	for bed in beds:
-		bed.stream_paused = not ambience_active
-		if ambience_active and not bed.playing:
+		var audible: bool=bed.global_position.distance_squared_to(player.global_position)<pow(bed.max_distance+1.0,2)
+		bed.stream_paused = not ambience_active or not audible
+		if ambience_active and audible and not bed.playing:
 			bed.play()
 		var target_gain := float(bed.get_meta("gain"))-(10.0 if bed.get_meta("blocked",false) else 0.0)-(8.0 if intro or menu_open else 0.0) if ambience_active else -65.0
 		bed.volume_db = move_toward(bed.volume_db,target_gain,delta*14)
@@ -207,9 +209,13 @@ func _process(delta: float) -> void:
 	previous_light = player.flashlight_on
 	previous_health = player.health
 	if occlusion_clock<=0:
-		occlusion_clock = 0.4
-		for sound in voices+beds:
-			if not sound.playing:
+		occlusion_clock = 0.1
+		var sources: Array=voices+beds
+		# Spread work across frames; one round still completes within half a second.
+		for _sample in range(4):
+			var sound: AudioStreamPlayer3D=sources[occlusion_cursor%sources.size()]
+			occlusion_cursor+=1
+			if not sound.playing or sound.stream_paused or sound.global_position.distance_squared_to(player.global_position)>pow(sound.max_distance,2):
 				continue
 			var query := PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*1.5,sound.global_position,1)
 			var blocked: bool = not player.get_world_3d().direct_space_state.intersect_ray(query).is_empty()

@@ -10,6 +10,10 @@ var interaction: Node
 var path_count := 0
 var horror_accepted := false
 var checkpoint_accepted := false
+var benchmark_camera := false
+var benchmark_yaw := 0.0
+var benchmark_pitch := 0.0
+var benchmark_rotation := Vector3.ZERO
 var saved_inventory: Dictionary={}
 var settings_gain := -1.0
 func _ready() -> void:
@@ -65,6 +69,9 @@ func _process(_delta: float) -> void:
 	result.save_error=main.mvp.saves.error
 	result.persistent=main.mvp.saves.persistent
 	result.frames_drawn=Engine.get_frames_drawn()
+	result.cpu_process_ms=Performance.get_monitor(Performance.TIME_PROCESS)*1000
+	result.audio_cache_entries=game.feedback.cache.size()
+	result.room_culling=main.mvp.visibility.enabled
 	result.draw_calls=Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)
 	result.batch_sources=main.mvp.batches.source_count
 	result.batch_count=main.mvp.batches.batches.size()
@@ -104,6 +111,18 @@ func run_command(command: Dictionary) -> void:
 	var game = main.session
 	var player = main.player
 	match str(command.get("action","")):
+		"benchmark_camera":
+			benchmark_camera=bool(command.get("enabled",false))
+			benchmark_yaw=player.rotation.y; benchmark_pitch=player.camera.rotation.x; benchmark_rotation=player.camera.rotation
+		"benchmark_view":
+			resume_for_fixture()
+			var view: String=str(command.get("view","corridor"))
+			player.position=Vector3(0,0.05,8) if view=="reception" else (Vector3(-4.45,0.05,-11) if view=="patient" else Vector3(0,0.05,-10))
+			player.rotation=Vector3.ZERO; player.camera.rotation=Vector3.ZERO
+			if view=="patient":
+				for item in game.objects:
+					if item.item_id=="admission": player.camera.look_at(item.global_position); break
+			benchmark_yaw=0; benchmark_pitch=player.camera.rotation.x; benchmark_rotation=player.camera.rotation; benchmark_camera=true
 		"save_checkpoint":
 			checkpoint_accepted=main.mvp.saves.write_checkpoint()
 			saved_inventory=main.mvp.saves.read_checkpoint().get("inventory",{})
@@ -113,6 +132,8 @@ func run_command(command: Dictionary) -> void:
 			var quality: String=str(command.get("value","Medium"))
 			if quality in ["Low","Medium","High"]:
 				main.mvp.quality=quality; main.mvp.save_preferences()
+		"surface_normals":
+			for material in main.mvp.normal_defaults: material.normal_enabled=main.mvp.normal_defaults[material] and bool(command.get("value",true))
 		"batching":
 			main.mvp.batches.set_enabled(bool(command.get("value",true)))
 		"horror_event":

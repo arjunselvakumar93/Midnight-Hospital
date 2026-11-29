@@ -178,3 +178,34 @@ Batching reduced draw calls by about 26% in this view, but Medium frame rate was
 Phase 5 final branch CI passed: [run 46279305933](https://github.com/arjunselvakumar93/Midnight-Hospital/actions/runs/46279305933), head `39229f6`. It passed 216 native assertions and 24 browser scenarios; deployment was skipped. A preceding software-rendered chase timeout was fixed by allowing more wall time while retaining the actual Chase/movement assertion. The combined candidate includes the same correction.
 
 Microsoft Edge 158.0.4370.45 passed **16 platform scenarios**: production/diagnostic boot, fullscreen, pointer/keyboard, responsive menu/opening, Web Audio/mixer, one-time event, real reload with checkpoint/settings, New Game, simulated storage denial and presets. Critical errors and missing resources: **0**. Edge did not run the later full puzzle/enemy/escape route; that complete route passed in Chrome. Windows native graphical Patient/hospital captures also completed and were inspected; sound quality is not inferred from captures.
+
+
+## Phase 6.1 recovery and release validation
+
+The recovered optimization head was a67637d. Native import/runtime and all **289 assertions** were rerun: 55 environment, 74 progression, 53 stealth, 34 horror/audio, 61 MVP and 12 performance. The latter check portal visibility during opening/closing/inside-room transitions, retained collision bodies, restored presentation, mipmaps/filtering, navigation/sense invariance and pre-game Low comfort settings. Original navigation, puzzle state and checkpoint schema remain unchanged.
+
+Verified changes: room-aware batches hide furniture only behind closed opaque room doors; all current window materials are opaque. Opening targets reveal the room before the leaf moves, and occupied rooms stay visible. Physics bodies, navigation, interactables and enemy simulation remain active. Mipmaps retain full-resolution texture data; only stain albedo is excluded to preserve its alpha-test mask. Audio previously checked all sources every 0.4 seconds, not every frame: it now checks at most four at 0.1-second intervals, pausing ambience outside its audible range. These are architectural/work-submission improvements, not measured FPS guarantees.
+
+### Renderer and launcher corrections
+
+The installed 4.7.2 Compatibility renderer **does** implement bilinear 3D scaling. An instrumented WebGL call trace observed a **1088x612** 3D viewport at Medium with a 1280x720 output canvas; UI retains output resolution. Regression tooling now observes actual WebGL dimensions rather than merely reading the requested property. Low requests 65%, Medium 85%, High 100%; Low disables fine normal maps/shadows, Medium uses a 1024 shadow atlas, High uses 2048 on Web (4096 native).
+
+The launcher selector was displayed but did not pass its value to the engine. This was fixed, including preference persistence and disabling the pre-load selector once the engine is running (in-game Settings remains available). Native data compatibility is unchanged.
+
+### Performance evidence and limits
+
+Historical visible Chrome 158 / Intel Iris Xe observations at 1280x720: Phase 6 first interaction flag 61.56 s, reload 4.79 s, reception 12.70 FPS / 78.73 ms mean / 83.5 ms p99 / 1265 draw calls, patient view 21.44 FPS. An early mipmap/culling sample was 65.76 s cold / 4.88 s reload, reception 12.48 FPS / 80.12 ms mean / 100 ms p99 / 871 draw calls. The draw-call reduction is about **31%**, not an FPS improvement. No positive runtime FPS change is demonstrated by these samples.
+
+A later fixed-view baseline retained 65.96 s cold / 5.12 s reload and a completed 15-second reception sample (10.86 FPS, 92.11 ms mean, 116.7 ms p99, 1265 draw calls), then lost its browser context. Repeated final visible runs also closed during startup. The benchmark now retries capture through real Resume gestures, closes modals through their own buttons, freezes diagnostic camera poses, asserts PA acceptance and writes every completed stage immediately. The final controlled before/after suite could not be completed in this environment; no final visible FPS, 1%-low improvement, peak memory improvement or GPU-bandwidth bottleneck is claimed. Early startup timings end at the active flag, not the strengthened real-movement endpoint in the final harness. Results from different views/durations are not treated as controlled gains. Shader-status waits explain earlier cold-start samples; they do not by themselves explain steady-state FPS.
+
+The cold-start-under-20-second and sustained-30-FPS targets remain unmet/unverified. A future rendering architecture pass could evaluate fewer shader feature combinations and baked static lighting, with visual/fairness review; none of the ineffective global/per-object light-budget trials was repeated. No speculative bandwidth or percentage-FPS claim from temporary recovery notes is promoted to a finding.
+
+Current local production export: **43,551,753 bytes / 41.53 MiB**, compared with Phase 6 **42,750,070 bytes / 40.77 MiB** (about 1.88% larger, principally authored mip levels). Generated builds and machine settings are excluded from Git.
+
+### Toolchain integrity
+
+The official [Godot 4.7.2 release](https://github.com/godotengine/godot-builds/releases/tag/4.7.2-stable) asset SHA-256 digests match local archives: Windows ZIP 731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953; template archive f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011. The installed executable and both Web template ZIPs were separately hashed against the corresponding entries inside those verified archives and matched. CI retains the existing checksum-verified engine/template installation.
+
+Firefox/Safari/macOS remain unavailable for validation. Human audio mix, scare/animation quality, first-play pacing and representative consumer-hardware performance remain review limitations. Publication is authorized as a development checkpoint after functional validation, not a claim of production performance targets.
+
+Final local Chrome 158 HTTP regression passed **29 scenarios** after the launcher correction, with **0 critical errors and 0 missing resources**. Low and Medium assertions now inspect WebGL viewport calls at the canvas-relative 65%/85% dimensions, including the responsive canvas. Existing checks cover production callback isolation, reload persistence, movement/mouse/fullscreen/audio, twelve-event infrastructure, puzzles, pursuit/hiding, death/restart and physical escape. Automated fixtures isolate mechanics; uninterrupted human playtesting is not claimed.

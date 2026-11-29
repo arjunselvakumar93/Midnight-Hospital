@@ -51,8 +51,9 @@ Actual in-engine captures from the Phase 2 graphical validation harness; these a
 | 2 | Hospital environment, props, lighting and doors | Implemented; manual acceptance pending |
 | 3 | Inventory, documents and puzzles | Approved and merged; v0.3.0 |
 | 4 | The Patient enemy AI and hiding | Approved and merged; v0.4.0 |
-| 5 | Horror direction and spatial audio | Planned |
-| 6 | Complete playable MVP, saves and escape/death flow | Planned |
+| 5 | Horror direction and spatial audio | Implemented; release review |
+| 6 | Complete playable MVP, saves and escape/death flow | Implemented; release review |
+| 6.1 | Rendering and spatial-audio optimization | Validating for publication |
 | 7 | Additional departments, story and endings | Planned |
 
 See [ROADMAP.md](ROADMAP.md) for detailed progress and [VALIDATION.md](VALIDATION.md) for evidence. Keep `main` stable; develop later phases in dedicated feature branches, open pull requests and wait for manual gameplay approval before merging. Use conventional commits and run relevant validation. `v0.2.0` identifies a development checkpoint, not a production release.
@@ -268,3 +269,9 @@ The 10-15 minute first-play target requires human timing; no playthrough length 
 ![Phase 6 candidate menu, rendered in Chrome at 960x540](docs/screenshots/phase6-menu.png)
 
 Candidate screenshot from the actual browser build; the public Play Online link still opens Phase 4.
+
+## Phase 6.1 performance checkpoint
+
+Closed opaque room doors now cull furniture presentation while leaving physics, navigation and interactions active. Opening a door reveals its furniture immediately. Shared authored textures carry mipmaps (alpha-tested stain albedo retains its original mask). Spatial audio spreads occlusion queries across frames and pauses inaudible ambience. Low removes fine normal-map detail and shadows; Medium retains surface detail; High retains full resolution and the larger shadow atlas. HUD and menus remain at display resolution. The launcher supports selecting a preset before loading and retains it where browser storage permits.
+
+Reception submissions measured 1,265 to 871 draw calls, about 31% fewer. This is **not a 31% FPS gain**. Cold shader preparation and steady gameplay performance are separate limitations. See VALIDATION.md for actual visible-browser timings and test conditions. The 30 FPS and sub-20-second cold-start targets are not guarantees.

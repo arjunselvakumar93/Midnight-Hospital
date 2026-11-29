@@ -57,3 +57,6 @@ Desktop.ini
 
 # Documentation images are not runtime assets
 /docs/**/*.import
+
+# Local tool settings
+/.claude/
