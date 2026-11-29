@@ -42,9 +42,10 @@ func _ready() -> void:
 	dust_amount=main.hospital.get_node("ReceptionDust").amount
 	quality="Medium" if OS.has_feature("web") else "High"
 	load_preferences()
+	var launcher_override := false
 	if OS.has_feature("web"):
 		var preferred: Variant=JavaScriptBridge.get_interface("window").midnightPreferredQuality
-		if preferred is String and preferred in ["Low","Medium","High"]: quality=preferred
+		if preferred is String and preferred in ["Low","Medium","High"]: quality=preferred; launcher_override=true
 	Difficulty.apply(main.session,difficulty)
 	main.session.inventory.changed.connect(func(): idle_progress=0)
 	main.player.damage_received.connect(func(amount: float): stats.damage+=amount)
@@ -53,6 +54,7 @@ func _ready() -> void:
 	interface=preload("res://scripts/ui/front_end.gd").new()
 	interface.controller=self; add_child(interface)
 	apply_quality()
+	if launcher_override: save_preferences()
 	progress_signature=signature()
 	if not saves.persistent: storage_note="Browser storage is temporary. Keep this tab open to retain progress."
 

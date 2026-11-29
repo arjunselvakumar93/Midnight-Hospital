@@ -81,6 +81,7 @@ play.onclick = async () => {
   play.textContent='Loading hospital';
   status.textContent='Downloading engine and hospital resources…';
   window.midnightMark('click');
+  window.midnightPreferredQuality=qualitySelect.value;
   const engine = new Engine({...config, canvas, canvasResizePolicy:2,
     onProgress(current,total) { if(total>0) {progress.max=total;progress.value=current;status.textContent=current>=total?'Initializing the engine and preparing the ward…':`Loading ${Math.round(current/total*100)}% · ${(current/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB`; } else {progress.removeAttribute('value');status.textContent=`Loading ${(current/1048576).toFixed(1)} MB…`; } },
     onPrint: (...args)=>console.log(...args), onPrintError: (...args)=>console.error(...args)
@@ -96,7 +97,7 @@ play.onclick = async () => {
     await engine.start({args:['--main-pack',`${config.executable}.pck`,...(config.args || [])],
       onExit(code) { if(started) { failed=true; launcher.hidden=false;play.disabled=false;play.textContent='Reload hospital';status.textContent=`The game stopped (code ${code}). Reload to begin again.`; } }
     });
-    started=true;
+    started=true;qualitySelect.disabled=true;
     window.midnightMark('engine_started');
     progress.max=100;progress.value=100;
     launcher.hidden=true;

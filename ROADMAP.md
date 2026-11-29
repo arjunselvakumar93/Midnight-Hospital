@@ -10,6 +10,7 @@
 - [x] Phase 4 implementation: runtime navigation bake, physical room/door traversal, articulated original Patient model, FSM, vision/hearing and memory, chase/search/attacks, four lockers/two under-bed spaces, witnessed hiding, damage/death and full reset. Automated and graphical validation recorded in VALIDATION.md; user manual gameplay approval received; PR #2 retargeted to main, merged regularly and tagged v0.4.0.
 - [x] Phase 5 implementation: twelve-event seeded director, bounded spatial mixer/buses, tension, original props and Patient articulation. Native/browser validation recorded in VALIDATION.md; manual approval and merge remain pending.
 - [x] Phase 6 implementation candidate: opening/menu, three difficulty profiles, validated checkpoints/Continue, accessibility, HUD/outcomes, hints and cell-local instancing. Full validation and manual pacing/mix review are tracked in VALIDATION.md and docs/PLAYTEST.md; merge/publication remain pending.
+- [x] Phase 6.1 implementation: closed-room furniture visibility, mipmaps, bounded audio work and quality presets. Functional/performance evidence and release review are recorded in VALIDATION.md.
 - [ ] Phase 7: surgery, morgue, laboratory, expanded story, multiple endings and desktop release exports.
 
 Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phase 5 is a separate unmerged candidate; public main is preserved.
