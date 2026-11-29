@@ -136,6 +136,10 @@ func build_interface() -> void:
 	comfort.button_pressed = true
 	comfort.toggled.connect(func(value: bool): player.reduced_flashing = value; hospital.get_node("Lighting").reduced_flashing = value; save_settings())
 	column.add_child(comfort)
+	var audio_button := Button.new()
+	audio_button.text = "Audio settings"
+	audio_button.pressed.connect(show_audio_settings)
+	column.add_child(audio_button)
 	var fullscreen := CheckButton.new()
 	fullscreen.text = "Fullscreen"
 	fullscreen.toggled.connect(func(value: bool): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if value else DisplayServer.WINDOW_MODE_WINDOWED))
@@ -210,6 +214,8 @@ func save_settings() -> void:
 	config.set_value("controls","sensitivity",player.sensitivity)
 	config.set_value("comfort","head_bob",player.head_bob)
 	config.set_value("comfort","reduced_flashing",player.reduced_flashing)
+	if session and session.feedback:
+		for bus in session.feedback.volumes: config.set_value("audio",bus,session.feedback.volumes[bus])
 	config.save("user://settings.cfg")
 
 func load_settings() -> void:
@@ -237,3 +243,14 @@ func set_simulation(enabled: bool) -> void:
 			session.hiding.transition.play()
 		else:
 			session.hiding.transition.pause()
+
+func show_audio_settings() -> void:
+	session.ui.clear("AUDIO / NIGHT SHIFT","audio")
+	for bus in session.feedback.BUSES:
+		session.ui.label(bus,16)
+		var slider := HSlider.new()
+		slider.min_value=0; slider.max_value=1; slider.step=0.01
+		slider.value=session.feedback.volumes[bus]
+		slider.value_changed.connect(func(value: float): session.feedback.set_volume(bus,value); save_settings())
+		session.ui.column.add_child(slider)
+	session.ui.button("Back",func(): session.ui.panel.hide(); session.ui.mode=""; pause_game())

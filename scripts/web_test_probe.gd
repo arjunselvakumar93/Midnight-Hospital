@@ -8,6 +8,7 @@ var last_id := 0
 var error := ""
 var interaction: Node
 var path_count := 0
+var horror_accepted := false
 func _ready() -> void:
 	if not OS.has_feature("web_test"):
 		queue_free()
@@ -41,6 +42,11 @@ func _process(_delta: float) -> void:
 	var result := {"last_id":last_id,"error":error,"started":main.started,"active":player.active,"ended":game.ended,"ui_mode":game.ui.mode,"health":player.health,"battery":player.battery,"hidden":player.hidden,"hiding_transition":game.hiding.transitioning,"physics_frame":Engine.get_physics_frames(),"position":[player.position.x,player.position.y,player.position.z],"flags":game.flags,"inventory":game.inventory.contents,"documents":game.inventory.documents_found(),"buttons":buttons,"target_id":str(target.get("item_id")) if is_instance_valid(target) else "","target_name":str(target.get("display_name")) if is_instance_valid(target) else "","target_opened":false,"enemy_state":game.enemy.state,"enemy_position":[game.enemy.position.x,game.enemy.position.y,game.enemy.position.z],"enemy_detection":game.enemy.detection,"enemy_can_see":game.enemy.can_see_player(),"nav_ready":game.navigation.synchronized,"nav_polygons":game.navigation.polygon_total,"keypad_status":game.ui.keypad_status.text if is_instance_valid(game.ui.keypad_status) else ""}
 	if is_instance_valid(target) and target.get_script() == load("res://scripts/gameplay/world_interactable.gd"):
 		result.target_opened = target.opened
+	result.horror_count = game.director.event_count
+	result.horror_accepted = horror_accepted
+	result.horror_time = game.director.time
+	result.audio_muted = AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambience"))
+	result.audio_pool = game.feedback.voices.size()
 	result.flashlight_on = player.flashlight_on
 	result.stamina = player.stamina
 	result.crouched = player.crouched
@@ -68,6 +74,12 @@ func run_command(command: Dictionary) -> void:
 	var game = main.session
 	var player = main.player
 	match str(command.get("action","")):
+		"horror_event":
+			game.director.enabled=false
+			game.director.since_event=100
+			horror_accepted=game.director.trigger(str(command.get("event","broken_announcement")))
+		"audio_volume":
+			game.feedback.set_volume("Ambience",float(command.get("value",0.7)))
 		"navigation":
 			path_count = 0
 			for point in game.enemy.patrol_points:

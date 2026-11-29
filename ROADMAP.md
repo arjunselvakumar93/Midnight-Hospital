@@ -8,11 +8,11 @@
 - [ ] Phase 2 user acceptance: full human walkthrough, door checks from both sides, preferred graphics/display settings and consumer-hardware performance. See README checklist.
 - [x] Phase 3 implementation and automated validation: session inventory, eight records, containers, consumables, keys/card, keypad, fuse/power, contextual objectives and an enemy-free escape route. 74 progression checks plus 55 regression checks pass; UI renders inspected. User manual gameplay approval received; PR #1 merged with regular ancestry and tagged v0.3.0.
 - [x] Phase 4 implementation: runtime navigation bake, physical room/door traversal, articulated original Patient model, FSM, vision/hearing and memory, chase/search/attacks, four lockers/two under-bed spaces, witnessed hiding, damage/death and full reset. Automated and graphical validation recorded in VALIDATION.md; user manual gameplay approval received; PR #2 retargeted to main, merged regularly and tagged v0.4.0.
-- [ ] Phase 5: spatial audio/buses and restrained horror event director.
+- [x] Phase 5 implementation: twelve-event seeded director, bounded spatial mixer/buses, tension, original props and Patient articulation. Native/browser validation recorded in VALIDATION.md; manual approval and merge remain pending.
 - [ ] Phase 6: complete 10-15 minute loop, expanded menus/settings, checkpoints, death/escape, performance and regression testing.
 - [ ] Phase 7: surgery, morgue, laboratory, expanded story, multiple endings and desktop release exports.
 
-Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phase 5 has not started.
+Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phase 5 is a separate unmerged candidate; public main is preserved.
 
 - [x] Web implementation: tracked single-threaded export presets, branded launcher, browser focus/pointer handling, C crouch alias, stream audio override, reduced shadow atlas and pre-baked navigation.
 - [x] Local browser scenarios: release boot/fullscreen and diagnostic controls, UI/puzzles, enemy/hiding, audio, death/restart and escape verified in Chrome. See VALIDATION.md for scope and limits.

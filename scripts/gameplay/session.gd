@@ -21,6 +21,7 @@ var power_lights: Array[OmniLight3D] = []
 var noise: Node
 var enemy: CharacterBody3D
 var hiding: Node3D
+var director: Node
 var navigation: NavigationRegion3D
 
 func _ready() -> void:
@@ -29,6 +30,7 @@ func _ready() -> void:
 	ui.game = self
 	add_child(ui)
 	feedback = preload("res://scripts/gameplay/feedback.gd").new()
+	feedback.game = self
 	add_child(feedback)
 	inventory.changed.connect(func(): main.update_hud())
 	main.player.died.connect(func(): finish(false))
@@ -39,6 +41,7 @@ func _ready() -> void:
 	add_child(noise)
 	main.player.noise = noise
 	main.player.audio_feedback = feedback
+	feedback.connect_world(noise)
 	hiding = preload("res://scripts/enemy/hiding.gd").new()
 	hiding.game = self
 	add_child(hiding)
@@ -52,6 +55,9 @@ func _ready() -> void:
 	add_child(enemy)
 	preload("res://scripts/startup_metrics.gd").mark("enemy_ready")
 	main.player.collision_mask = 5
+	director = preload("res://scripts/horror/director.gd").new()
+	director.game = self
+	add_child(director)
 
 func _process(delta: float) -> void:
 	if main.player.active and not ended:

@@ -54,3 +54,6 @@ Desktop.ini
 *.sln
 *.csproj
 *.user
+
+# Documentation images are not runtime assets
+/docs/**/*.import

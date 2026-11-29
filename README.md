@@ -242,3 +242,9 @@ References: [Godot Web export](https://docs.godotengine.org/en/stable/tutorials/
 ## Licensing
 
 No open-source license has been granted. No third-party attribution notices have been removed. See the asset provenance above.
+
+## Phase 5 development candidate
+
+`feature/phase-5-horror-audio` adds a seeded twelve-event horror director, independently mixed spatial ambience/player/enemy/UI audio, gradual tension, restrained lighting events, original procedural props and a more articulated Patient. One-time state and major-event cooldowns reset on a new run. Scare presentation cannot damage the player, change puzzle flags or feed enemy hearing. Audio settings are available from the menu and persist with the existing settings.
+
+This candidate is **not the published game**. The Play Online link remains the approved Phase 4 deployment until manual review and merge. Phase 6 follows on a separate stacked branch. See [asset provenance](docs/ASSETS.md); whispers/PA are synthesized textures with captions, not recorded speech. A human mix, animation and scare-pacing review is still required.
