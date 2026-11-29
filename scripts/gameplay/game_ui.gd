@@ -56,6 +56,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func clear(title: String, new_mode: String) -> void:
+	if game.feedback: game.feedback.interface_cue()
 	for node in column.get_children():
 		column.remove_child(node)
 		node.queue_free()

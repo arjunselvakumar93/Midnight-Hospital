@@ -8,7 +8,7 @@ func get_material(kind: String) -> StandardMaterial3D:
 	if ResourceLoader.exists("res://materials/"+kind+".res"):
 		cache[kind] = load("res://materials/"+kind+".res")
 		return cache[kind]
-	var colors := {"wall": Color("7a8b83"), "tile": Color("65756e"), "metal": Color("556564"), "rust": Color("685044"), "wood": Color("4a443a"), "fabric": Color("344f4c"), "linen": Color("a4aaa0"), "paper": Color("b9b7a0"), "black": Color("172323"), "red": Color("792e31"), "glass": Color("344955"), "screen": Color("315e59"), "glow": Color("81c9b4"), "stain": Color("29342e")}
+	var colors := {"skin": Color("6c796c"),"wall": Color("7a8b83"), "tile": Color("65756e"), "metal": Color("556564"), "rust": Color("685044"), "wood": Color("4a443a"), "fabric": Color("344f4c"), "linen": Color("a4aaa0"), "paper": Color("b9b7a0"), "black": Color("172323"), "red": Color("792e31"), "glass": Color("344955"), "screen": Color("315e59"), "glow": Color("81c9b4"), "stain": Color("29342e")}
 	var base: Color = colors.get(kind, Color.GRAY)
 	var image := Image.create(128,128,false,Image.FORMAT_RGBA8)
 	var rough := Image.create(128,128,false,Image.FORMAT_RGB8)

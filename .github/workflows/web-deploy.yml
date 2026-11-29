@@ -2,9 +2,9 @@ name: Validate and deploy Web
 
 on:
   push:
-    branches: [main, feature/web-deployment]
+    branches: [main, feature/web-deployment, feature/phase-5-horror-audio, feature/phase-6-playable-mvp]
   pull_request:
-    branches: [main]
+    branches: [main, feature/phase-5-horror-audio]
   workflow_dispatch:
 
 permissions:
@@ -56,7 +56,7 @@ jobs:
           echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  $RUNNER_TEMP/templates.tpz" | sha256sum --check
           unzip -j -q "$RUNNER_TEMP/templates.tpz" templates/web_nothreads_release.zip templates/web_nothreads_debug.zip templates/version.txt -d "$HOME/.local/share/godot/export_templates/4.7.2.stable"
           .tools/bin/godot --version
-      - name: Import, parse, run and validate all 182 gameplay checks
+      - name: Import, parse, run and validate all gameplay checks
         run: node tools/validate_project.cjs .tools/bin/godot
       - name: Bake browser navigation and export production and diagnostic builds
         shell: bash

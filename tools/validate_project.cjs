@@ -10,6 +10,7 @@ const entries = [
   { name: 'phase2', args: ['--script', 'tests/phase2_smoke.gd'], count: 55 },
   { name: 'phase3', args: ['--script', 'tests/phase3_progression.gd'], count: 74 },
   { name: 'phase4', args: ['--script', 'tests/phase4_stealth.gd'], count: 53 },
+  { name: 'phase5', args: ['--script', 'tests/phase5_horror.gd'], count: 34 },
 ];
 fs.mkdirSync(path.join(root, '.tools', 'validation'), { recursive: true });
 const results = [];
@@ -31,4 +32,4 @@ for (const entry of entries) {
   console.log(`PASS ${entry.name}: ${count} assertions, exit 0`);
 }
 fs.writeFileSync(path.join(root, '.tools', 'validation', 'summary.json'), JSON.stringify(results, null, 2));
-console.log('PASS total: 182 gameplay assertions plus import/runtime validation');
+console.log('PASS total: '+results.reduce((sum,r)=>sum+r.checks,0)+' gameplay assertions plus import/runtime validation');

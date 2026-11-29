@@ -127,7 +127,7 @@ func _physics_process(delta: float) -> void:
 			foot_distance = 0
 			noise.emit_noise(global_position,1.8 if crouched else (12.0 if sprint else 5.5),"footstep",self)
 			if audio_feedback:
-				audio_feedback.world_cue(global_position,140,0.045)
+				audio_feedback.play_at("footstep",global_position,"Sound effects",-35 if crouched else (-21 if sprint else -28))
 	if moving:
 		bob_time += delta * (12.0 if sprint else 8.0)
 	var bob := sin(bob_time) * 0.018 if head_bob and moving else 0.0
