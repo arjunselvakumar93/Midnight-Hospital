@@ -41,6 +41,9 @@ func _ready() -> void:
 	set_simulation(false)
 	update_hud()
 
+	var campaign=get_node_or_null("/root/Campaign")
+	if campaign: campaign.bind_game.call_deferred(self)
+
 func configure_inputs() -> void:
 	var bindings := {"forward": KEY_W, "back": KEY_S, "left": KEY_A, "right": KEY_D,
 		"sprint": KEY_SHIFT, "crouch": KEY_CTRL, "flashlight": KEY_F,

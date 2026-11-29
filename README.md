@@ -105,3 +105,7 @@ For browser regression, export the separate `Web Test` preset to `build/web-test
 See [ROADMAP.md](ROADMAP.md), [the playtest route](docs/PLAYTEST.md) and [asset provenance](docs/ASSETS.md). Keep main stable, use feature branches and PRs, and obtain approval before future merges/publication.
 
 All current game art and synthesized audio are original procedural work. Whisper/PA sounds are captioned textures, not recorded intelligible voice acting. Required Godot attribution/licensing notices remain intact. **No project-wide open-source license has been granted.**
+
+## Phase 7 expansion candidate
+
+The feature/phase-7-game-expansion branch is an unpublished campaign candidate. The original demo remains the default, with a separate Campaign menu. Version 2 campaign records and isolated chapter checkpoints preserve the original v0.6.1 demo slot; importing it is explicit and copies progress. See ROADMAP.md for the recoverable subphase checkpoint and pending departments. The Play Online link continues serving the approved v0.6.1 game.

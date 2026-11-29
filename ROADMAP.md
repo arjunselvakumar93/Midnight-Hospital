@@ -23,4 +23,15 @@ Phases 3 and 4 are approved and merged into main. Both historical feature branch
 - [x] Prominent Play Online link/badge added after public deployment verification.
 - [ ] Further ordinary-browser audio-quality, cold-start and sustained-performance review; Firefox/Safari and macOS coverage.
 
-The v0.6.1 production game is published on GitHub Pages after successful integrated validation. Local and CI native coverage is 289 assertions; Chrome has 29 regression scenarios and Edge has 16 platform scenarios. Draw calls fell about 31% in the measured reception view, but no final controlled FPS gain is established. Cold shader preparation, sustained performance, human mix/pacing and unavailable-platform review remain open. Phase 7 has not started.
+The v0.6.1 production game is published on GitHub Pages after successful integrated validation. Local and CI native coverage is 289 assertions; Chrome has 29 regression scenarios and Edge has 16 platform scenarios. Draw calls fell about 31% in the measured reception view, but no final controlled FPS gain is established. Cold shader preparation, sustained performance, human mix/pacing and unavailable-platform review remain open. The public v0.6.1 checkpoint predates Phase 7; expansion progress is tracked below.
+
+## Phase 7 expansion branch
+
+- [x] 7A architecture: single active scene, campaign registry/loading overlay, Chapter 1 inherited scene, independent versioned campaign slot, explicit non-destructive legacy import, unlocked chapter menu and chapter statistics. Focused native coverage recorded in VALIDATION.md.
+- [ ] 7B Surgery environment/puzzles.
+- [ ] 7C Morgue, Listener and puzzles.
+- [ ] 7D Laboratory, narrative and decisions.
+- [ ] 7E Final escape and earned endings.
+- [ ] 7F Whole-campaign/browser/performance/desktop validation.
+
+Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapter 1 inherits the original floor; later unavailable chapters remain visibly locked/in development, never substituted with a fake completed level. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. Implement later chapters through new independently loaded scenes and extend the existing systems. No campaign merge or publication is approved.

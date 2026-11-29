@@ -188,7 +188,9 @@ func finish(victory: bool) -> void:
 		return
 	ended = true
 	main.set_simulation(false)
-	ui.outcome(victory)
+	var campaign=get_node_or_null("/root/Campaign")
+	if victory and campaign and campaign.mode=="campaign": campaign.complete_chapter()
+	else: ui.outcome(victory)
 
 func reset() -> void:
 	flags.clear()

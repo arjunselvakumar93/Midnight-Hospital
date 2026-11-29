@@ -1,5 +1,7 @@
 extends Node
 ## Versioned, checksummed snapshots. Validate before mutating a live session.
+signal snapshot_captured(data: Dictionary)
+var storage_key := "checkpoint"
 const VERSION=1
 const FLAGS=["entrance_checked","security_open","shutdown_known","ward_unlocked","fuse_inserted","power","exit_authorized","enemy_introduced"]
 const Catalog=preload("res://scripts/gameplay/catalog.gd")
@@ -78,10 +80,10 @@ func write_checkpoint() -> bool:
 	var text := JSON.stringify(data)
 	var envelope := JSON.stringify({"schema":VERSION,"payload":text,"sha256":text.sha256_text()})
 	if OS.has_feature("web"):
-		var previous := Store.read("checkpoint")
-		if not decode_envelope(previous).is_empty() and not Store.write("checkpoint-backup",previous):
+		var previous := Store.read(storage_key)
+		if not decode_envelope(previous).is_empty() and not Store.write(storage_key+"-backup",previous):
 			error="Browser storage unavailable; checkpoint kept for this session."; return false
-		if not Store.write("checkpoint",envelope):
+		if not Store.write(storage_key,envelope):
 			error="Browser storage unavailable; checkpoint kept for this session."; return false
 		return true
 	var file := FileAccess.open(save_path+".tmp",FileAccess.WRITE)
@@ -111,7 +113,7 @@ func read_file(path: String) -> Dictionary:
 func read_checkpoint() -> Dictionary:
 	return decode_envelope(Store.read("checkpoint")) if OS.has_feature("web") else read_file(save_path)
 func read_backup() -> Dictionary:
-	return decode_envelope(Store.read("checkpoint-backup")) if OS.has_feature("web") else read_file(save_path+".bak")
+	return decode_envelope(Store.read(storage_key+"-backup")) if OS.has_feature("web") else read_file(save_path+".bak")
 func decode_envelope(text: String) -> Dictionary:
 	if text.is_empty(): return {}
 	var envelope: Variant=decode_json(text)
@@ -194,7 +196,7 @@ func restore() -> bool:
 func clear() -> void:
 	memory.clear()
 	if OS.has_feature("web"):
-		Store.erase("checkpoint"); Store.erase("checkpoint-backup")
+		Store.erase(storage_key); Store.erase(storage_key+"-backup")
 		return
 	for suffix in ["",".tmp",".bak"]:
 		if FileAccess.file_exists(save_path+suffix): DirAccess.remove_absolute(ProjectSettings.globalize_path(save_path+suffix))
