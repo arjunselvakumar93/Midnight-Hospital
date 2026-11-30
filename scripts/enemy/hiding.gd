@@ -11,7 +11,7 @@ var entry_position := Vector3.ZERO
 var p = preload("res://scripts/props.gd").new()
 const Spot = preload("res://scripts/enemy/hiding_spot.gd")
 func _ready() -> void:
-	for data in [[Vector3(-7.8,0,-6),PI/2],[Vector3(8,0,-2.4),-PI/2],[Vector3(3.5,0,-12.5),0.0],[Vector3(-7.8,0,-22),PI/2]]:
+	for data in game.main.hospital.get_meta("hiding_locker_poses",[[Vector3(-7.8,0,-6),PI/2],[Vector3(8,0,-2.4),-PI/2],[Vector3(3.5,0,-12.5),0.0],[Vector3(-7.8,0,-22),PI/2]]):
 		var spot := Node3D.new()
 		spot.set_script(Spot)
 		spot.manager = self
@@ -30,7 +30,7 @@ func _ready() -> void:
 		p.text(spot,"HIDE / LOCKER",Vector3(0,1.9,0.49),0,20)
 		spots.append(spot)
 	# The real spaces beneath beds in 101 and the restricted room are usable.
-	for data in [[Vector3(-6.75,0,-10),1.0,"101"],[Vector3(4.25,0,-21.4),-1.0,"103"]]:
+	for data in game.main.hospital.get_meta("hiding_bed_poses",[[Vector3(-6.75,0,-10),1.0,"101"],[Vector3(4.25,0,-21.4),-1.0,"103"]]):
 		var bed := Node3D.new()
 		bed.set_script(Spot)
 		bed.manager = self

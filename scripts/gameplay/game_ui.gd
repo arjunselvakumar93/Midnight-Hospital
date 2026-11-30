@@ -116,7 +116,7 @@ func inventory() -> void:
 	button("Return [Tab / Esc]",close)
 
 func select_item(id: String) -> void:
-	if Catalog.DOCUMENTS.has(id):
+	if Catalog.is_document(id):
 		document(id,true)
 		return
 	var data := Catalog.definition(id)
@@ -131,11 +131,11 @@ func select_item(id: String) -> void:
 	button("Back to inventory",inventory)
 
 func document(id: String, from_inventory: bool = false) -> void:
-	clear(Catalog.DOCUMENTS[id].name.to_upper(),"document")
+	clear(Catalog.document(id).name.to_upper(),"document")
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(590,350)
 	column.add_child(scroll)
-	var body := label(Catalog.DOCUMENTS[id].text,20,scroll)
+	var body := label(Catalog.document(id).text,20,scroll)
 	body.custom_minimum_size.x = 570
 	button("Back to inventory" if from_inventory else "Close record [Esc]",inventory if from_inventory else close)
 
@@ -171,7 +171,7 @@ func submit_code() -> void:
 func legacy_outcome(victory: bool) -> void:
 	clear("DAWN / YOU LEFT THE WARD" if victory else "THE WARD KEEPS YOU", "outcome")
 	label("Some patients never left." if victory else "A second set of footsteps. Then nothing.",22)
-	label("Time %02d:%02d   /   Records %d of 8\nItems recovered %d" % [int(game.elapsed)/60,int(game.elapsed)%60,game.inventory.documents_found(),game.collected_total])
+	label("Time %02d:%02d   /   Records %d of %d\nItems recovered %d" % [int(game.elapsed)/60,int(game.elapsed)%60,game.inventory.documents_found(),game.document_total(),game.collected_total])
 	button("Restart from reception",func(): panel.hide(); mode=""; game.main.restart())
 	button("Return to menu",func(): panel.hide(); mode=""; game.main.restart(false))
 
@@ -182,7 +182,7 @@ func outcome(victory: bool) -> void:
 	var run=game.main.mvp
 	clear("DAWN / YOU LEFT THE WARD" if victory else "THE WARD KEEPS YOU","outcome")
 	label("There is no one waiting outside." if victory else "Cause: "+game.main.player.last_damage_cause,20)
-	label("Active run %02d:%02d   /   Records %d of 8\nScares encountered %d   /   Damage taken %d\nResources collected %d   /   Difficulty %s" % [int(game.elapsed)/60,int(game.elapsed)%60,game.inventory.documents_found(),game.director.event_count,run.stats.damage,run.stats.resources,run.difficulty],18)
+	label("Active run %02d:%02d   /   Records %d of %d\nScares encountered %d   /   Damage taken %d\nResources collected %d   /   Difficulty %s" % [int(game.elapsed)/60,int(game.elapsed)%60,game.inventory.documents_found(),game.document_total(),game.director.event_count,run.stats.damage,run.stats.resources,run.difficulty],18)
 	var checkpoint=button("Restart checkpoint",func(): panel.hide(); mode=""; run.continue_game())
 	checkpoint.disabled=not run.saves.available()
 	button("Restart game",func(): panel.hide(); mode=""; run.begin_new(run.difficulty,false))

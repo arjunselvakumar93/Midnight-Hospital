@@ -34,7 +34,7 @@ var subtitle_time := 0.0
 
 func _ready() -> void:
 	rng.randomize()
-	visuals = preload("res://scripts/horror/atmosphere.gd").new()
+	visuals = make_visuals()
 	visuals.game = game
 	add_child(visuals)
 
@@ -57,7 +57,7 @@ func eligible(event: Dictionary, zone: String) -> bool:
 func choose(zone: String) -> String:
 	var choices: Array[Dictionary] = []
 	var total := 0.0
-	for event in EVENTS:
+	for event in events():
 		if eligible(event,zone):
 			choices.append(event)
 			total += event.weight
@@ -70,7 +70,7 @@ func choose(zone: String) -> String:
 
 func trigger(id: String, enforce: bool = true) -> bool:
 	var event: Dictionary = {}
-	for candidate in EVENTS:
+	for candidate in events():
 		if candidate.id==id: event=candidate
 	if event.is_empty(): return false
 	if enforce and (since_event<22 or not eligible(event,zone_at(game.main.player.position))): return false
@@ -82,7 +82,8 @@ func trigger(id: String, enforce: bool = true) -> bool:
 	event_count += 1
 	var at: Vector3 = game.main.player.global_position
 	var kind := "creak"
-	match id:
+	var presentation: String=event.get("presentation",id)
+	match presentation:
 		"corridor_flicker","room_light_out","emergency_dip": kind="flicker"
 		"distant_door": kind="close"; at=Vector3(-6,1,-19)
 		"empty_footsteps": kind="recorded_steps"; at=Vector3(0,0,-8)
@@ -93,8 +94,9 @@ func trigger(id: String, enforce: bool = true) -> bool:
 		"report_echo": kind="announcement"; at=Vector3(5,1.5,-20)
 	game.feedback.play_at(kind,at,"Dialogue" if kind in ["whisper","announcement"] else "Ambience",-30 if reduced_intensity else -25)
 	subtitle = {"broken_announcement":"[PA, distorted] Visitors: remain in reception.","help_whisper":"[Distant, breath-like whisper] Helpâ€¦","report_echo":"[Recorded announcement] Patient 013: observation continues.","locked_knocking":"[Three knocks behind a closed door]","empty_footsteps":"[An old recording of footsteps, somewhere beyond the ward]"}.get(id,"[Hospital: "+id.replace("_"," ")+"]")
+	if event.has("caption"): subtitle=event.caption
 	subtitle_time = 5
-	visuals.present(id)
+	visuals.present(presentation)
 	event_started.emit(id)
 	return true
 
@@ -137,3 +139,8 @@ func reset() -> void:
 	subtitle_time=0
 	visuals.reset()
 
+
+func events() -> Array:
+	return EVENTS
+func make_visuals() -> Node3D:
+	return preload("res://scripts/horror/atmosphere.gd").new()

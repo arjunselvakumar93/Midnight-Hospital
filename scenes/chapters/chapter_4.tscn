@@ -1,0 +1,3596 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/campaign/lab_main.gd" id="1_ccwea"]
+[ext_resource type="Material" path="res://materials/tile.res" id="2_2sdlg"]
+[ext_resource type="Material" path="res://materials/wall.res" id="3_uit1r"]
+[ext_resource type="Material" path="res://materials/metal.res" id="4_ljhbk"]
+[ext_resource type="Material" path="res://materials/black.res" id="5_jo73v"]
+[ext_resource type="Material" path="res://materials/screen.res" id="6_a5j8s"]
+[ext_resource type="Material" path="res://materials/paper.res" id="7_0ea1i"]
+[ext_resource type="Material" path="res://materials/wood.res" id="8_wfheh"]
+[ext_resource type="Material" path="res://materials/rust.res" id="9_du074"]
+[ext_resource type="Material" path="res://materials/glow.res" id="10_po52v"]
+[ext_resource type="Material" path="res://materials/linen.res" id="11_e1b5f"]
+[ext_resource type="Material" path="res://materials/fabric.res" id="12_1bsgh"]
+[ext_resource type="Material" path="res://materials/glass.res" id="13_don5w"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="14_dudpj"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="15_csjsw"]
+[ext_resource type="Script" path="res://scripts/atmosphere.gd" id="16_xkxff"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ixk0b"]
+size = Vector3(18, 0.32, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wdqji"]
+size = Vector3(18, 0.32, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jidjr"]
+size = Vector3(18, 0.24, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gu4jg"]
+size = Vector3(18, 0.24, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1mtqg"]
+size = Vector3(0.2, 3.04, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xf4xk"]
+size = Vector3(0.2, 3.04, 48)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xby0e"]
+size = Vector3(0.2, 3.04, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_58uo4"]
+size = Vector3(18, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7g0db"]
+size = Vector3(18, 3.04, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sevl5"]
+size = Vector3(8.5, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_np3qd"]
+size = Vector3(8.5, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3u7ee"]
+size = Vector3(8.5, 3.04, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5mbex"]
+size = Vector3(1.6, 0.58, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p312m"]
+size = Vector3(1.6, 0.58, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_587lq"]
+size = Vector3(0.2, 3.04, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rgm42"]
+size = Vector3(0.2, 3.04, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_usbrl"]
+size = Vector3(0.2, 3.04, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gb2kd"]
+size = Vector3(4, 0.32, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o3o55"]
+size = Vector3(4, 0.32, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_clnvn"]
+size = Vector3(4, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p8h7c"]
+size = Vector3(4, 3.04, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_weist"]
+size = Vector3(4, 0.24, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bk0vd"]
+size = Vector3(4, 0.24, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c2n3j"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6fapd"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_trwtb"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d2asj"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j7lpk"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0edci"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bj21o"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wkag0"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nla45"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b267m"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2o54x"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fnubd"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xwe2w"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4c2pp"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sab2y"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yx4lf"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1tju1"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p0v4d"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xe2qm"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rsh0c"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l2lfv"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ado0x"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0faa"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44jsg"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_35850"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6no8p"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mxwo3"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4l4k2"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oeqwe"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4vemp"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7cwhh"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_le6os"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2f2in"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w1ckw"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_je3j0"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0va00"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_62tuo"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ukiuv"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k0h1r"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_65pp6"]
+size = Vector3(7, 3.04, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wtv36"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bkjdr"]
+size = Vector3(0.2, 3.04, 3.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e10r2"]
+size = Vector3(0.2, 0.72, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1vroy"]
+size = Vector3(2.2, 1.3, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h1xf6"]
+size = Vector3(2.2, 1.3, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yjsjk"]
+size = Vector3(0.4, 0.06, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gq0y7"]
+size = Vector3(0.06, 0.4, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mcb7d"]
+size = Vector3(0.65, 0.43, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mn6tb"]
+size = Vector3(0.57, 0.35, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ogwjs"]
+size = Vector3(0.5, 0.035, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7x35b"]
+size = Vector3(0.035, 0.006, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4843t"]
+size = Vector3(0.21, 0.002, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_myrse"]
+size = Vector3(0.14, 0.002, 0.008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q8lqw"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mnr30"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_se7i8"]
+size = Vector3(0.78, 0.565, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qge7a"]
+size = Vector3(0.23, 0.035, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q7nyf"]
+size = Vector3(2.2, 1.3, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0uq28"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1ggcy"]
+size = Vector3(0.7, 2.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oacx4"]
+size = Vector3(0.7, 2.2, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_of2au"]
+size = Vector3(0.23, 0.12, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4r8v7"]
+size = Vector3(0.7, 2.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0ljoo"]
+size = Vector3(0.7, 2.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3pc8t"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0js2v"]
+size = Vector3(1.3, 0.16, 2.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0wx68"]
+size = Vector3(1.3, 0.16, 2.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6jxtr"]
+size = Vector3(1.22, 0.24, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_alptj"]
+size = Vector3(1.22, 0.24, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8jgr"]
+size = Vector3(1.24, 0.05, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b3emc"]
+size = Vector3(0.8, 0.15, 0.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_do1mq"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xtdc7"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.06
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f7i1r"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f2ukj"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.06
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_jluak"]
+size = Vector3(1.25, 0.055, 0.06)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m1inm"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3exy3"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.06
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_al8tw"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 1.0
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_owwld"]
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.06
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_8yxq3"]
+size = Vector3(0.045, 0.045, 1.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8mlre"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.4
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_588fu"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.4
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qyose"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.4
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jd1ln"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.4
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_loa1x"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.4
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7crig"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.4
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wh2ai"]
+top_radius = 0.024
+bottom_radius = 0.024
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_b7qyl"]
+size = Vector3(0.65, 0.045, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w1pkb"]
+size = Vector3(0.45, 0.03, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6ob3w"]
+size = Vector3(0.15, 0.29, 0.06)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4fmu2"]
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.95
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="BoxMesh_t0bv1"]
+size = Vector3(1.3, 0.15, 0.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fwru1"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.65
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4yyhc"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.65
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0joav"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.65
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fdusv"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wb7tl"]
+size = Vector3(1, 2.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7q8w5"]
+size = Vector3(1, 2.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6y53s"]
+size = Vector3(1, 2.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jkuxx"]
+size = Vector3(1, 2.6, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ed7x0"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8qyiy"]
+size = Vector3(2.2, 1.3, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dk44k"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ph88u"]
+size = Vector3(2.2, 1.3, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jh1j5"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tus26"]
+size = Vector3(0.5, 0.25, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dsj0m"]
+size = Vector3(0.85, 1.8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ju5n0"]
+size = Vector3(1.5, 2.35, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kgbum"]
+size = Vector3(1.5, 2.35, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pg2b6"]
+size = Vector3(1.4, 0.3, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ey00f"]
+size = Vector3(0.48, 0.58, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4ayau"]
+size = Vector3(0.19, 0.04, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r6k1n"]
+size = Vector3(1.3, 0.28, 0.04)
+
+[sub_resource type="Environment" id="Environment_jbrfx"]
+background_mode = 1
+background_color = Color(0.02745098, 0.06666667, 0.09411765, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3764706, 0.48235294, 0.5137255, 1)
+ambient_light_energy = 0.22
+fog_enabled = true
+fog_light_color = Color(0.078431375, 0.13725491, 0.16470589, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jpcnk"]
+radial_segments = 4
+rings = 2
+
+[node name="Chapter4" type="Node3D" unique_id=104583472]
+script = ExtResource("1_ccwea")
+metadata/chapter_id = 4
+metadata/chapter_title = "PROJECT MIDNIGHT"
+
+[node name="HospitalFloor" type="Node3D" parent="." unique_id=980223730]
+metadata/room_doors = {
+"Room0": "Room0",
+"Room1": "Room1",
+"Room2": "Room2",
+"Room3": "Room3",
+"Room4": "Room4",
+"Room5": "Room5",
+"Room6": "Room6",
+"Room7": "Room7"
+}
+metadata/ambience_beds = [[Vector3(0, 2, 7), "vent"], [Vector3(-5.5, 2, -8), "monitor"], [Vector3(5.5, 2, -17), "machinery"], [Vector3(-5.5, 2, -26), "buzz"], [Vector3(0, 2, -34), "vent"]]
+metadata/hiding_locker_poses = [[Vector3(-8, 0, 2), 1.5707963267948966], [Vector3(8, 0, -7), -1.5707963267948966], [Vector3(-8, 0, -16), 1.5707963267948966], [Vector3(8, 0, -25), -1.5707963267948966], [Vector3(-8, 0, -32), 1.5707963267948966]]
+metadata/hiding_bed_poses = []
+
+[node name="Architecture" type="Node3D" parent="HospitalFloor" unique_id=1151799049]
+
+[node name="Floor" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1745529387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, -15)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/Architecture/Floor" unique_id=194006596]
+material_override = ExtResource("2_2sdlg")
+mesh = SubResource("BoxMesh_ixk0b")
+
+[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="HospitalFloor/Architecture/Floor" unique_id=1549907698]
+shape = SubResource("BoxShape3D_wdqji")
+
+[node name="Ceiling" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=812388204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -15)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/Architecture/Ceiling" unique_id=459194345]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_jidjr")
+
+[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="HospitalFloor/Architecture/Ceiling" unique_id=478714872]
+shape = SubResource("BoxShape3D_gu4jg")
+
+[node name="OuterWall" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1438405483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.52, -15)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/Architecture/OuterWall" unique_id=1985607631]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_1mtqg")
+
+[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="HospitalFloor/Architecture/OuterWall" unique_id=1843895390]
+shape = SubResource("BoxShape3D_xf4xk")
+
+[node name="@StaticBody3D@11" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=326762673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.52, -15)
+
+[node name="@MeshInstance3D@12" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@11" unique_id=1133227192]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_1mtqg")
+
+[node name="@CollisionShape3D@13" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@11" unique_id=135250591]
+shape = SubResource("BoxShape3D_xby0e")
+
+[node name="SouthWall" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=298789439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 9)
+
+[node name="@MeshInstance3D@14" type="MeshInstance3D" parent="HospitalFloor/Architecture/SouthWall" unique_id=824521898]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_58uo4")
+
+[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="HospitalFloor/Architecture/SouthWall" unique_id=511681394]
+shape = SubResource("BoxShape3D_7g0db")
+
+[node name="NorthWing" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1018415659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.52, -39)
+
+[node name="@MeshInstance3D@16" type="MeshInstance3D" parent="HospitalFloor/Architecture/NorthWing" unique_id=471916423]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_sevl5")
+
+[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="HospitalFloor/Architecture/NorthWing" unique_id=1210297360]
+shape = SubResource("BoxShape3D_np3qd")
+
+[node name="@StaticBody3D@18" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1082950766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.52, -39)
+
+[node name="@MeshInstance3D@19" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@18" unique_id=317984207]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_sevl5")
+
+[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@18" unique_id=429545965]
+shape = SubResource("BoxShape3D_3u7ee")
+
+[node name="ExitLintel" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=441264437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -39)
+
+[node name="@MeshInstance3D@21" type="MeshInstance3D" parent="HospitalFloor/Architecture/ExitLintel" unique_id=405526516]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_5mbex")
+
+[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="HospitalFloor/Architecture/ExitLintel" unique_id=275326735]
+shape = SubResource("BoxShape3D_p312m")
+
+[node name="LiftSide" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=697266778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -40.5)
+
+[node name="@MeshInstance3D@23" type="MeshInstance3D" parent="HospitalFloor/Architecture/LiftSide" unique_id=1236561315]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_587lq")
+
+[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="HospitalFloor/Architecture/LiftSide" unique_id=1197229880]
+shape = SubResource("BoxShape3D_rgm42")
+
+[node name="@StaticBody3D@25" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1352481793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -40.5)
+
+[node name="@MeshInstance3D@26" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@25" unique_id=1314502198]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_587lq")
+
+[node name="@CollisionShape3D@27" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@25" unique_id=677280854]
+shape = SubResource("BoxShape3D_usbrl")
+
+[node name="LiftFloor" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=799908913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, -40.5)
+
+[node name="@MeshInstance3D@28" type="MeshInstance3D" parent="HospitalFloor/Architecture/LiftFloor" unique_id=788945748]
+material_override = ExtResource("2_2sdlg")
+mesh = SubResource("BoxMesh_gb2kd")
+
+[node name="@CollisionShape3D@29" type="CollisionShape3D" parent="HospitalFloor/Architecture/LiftFloor" unique_id=266163853]
+shape = SubResource("BoxShape3D_o3o55")
+
+[node name="LiftEnd" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1563096661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, -42)
+
+[node name="@MeshInstance3D@30" type="MeshInstance3D" parent="HospitalFloor/Architecture/LiftEnd" unique_id=1156789270]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_clnvn")
+
+[node name="@CollisionShape3D@31" type="CollisionShape3D" parent="HospitalFloor/Architecture/LiftEnd" unique_id=770301345]
+shape = SubResource("BoxShape3D_p8h7c")
+
+[node name="LiftRoof" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=563954086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -40.5)
+
+[node name="@MeshInstance3D@32" type="MeshInstance3D" parent="HospitalFloor/Architecture/LiftRoof" unique_id=1337182869]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_weist")
+
+[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="HospitalFloor/Architecture/LiftRoof" unique_id=1128018829]
+shape = SubResource("BoxShape3D_bk0vd")
+
+[node name="RoomEnd" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1018736617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, -3.5)
+
+[node name="@MeshInstance3D@34" type="MeshInstance3D" parent="HospitalFloor/Architecture/RoomEnd" unique_id=159876607]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="HospitalFloor/Architecture/RoomEnd" unique_id=1461121925]
+shape = SubResource("BoxShape3D_6fapd")
+
+[node name="@StaticBody3D@36" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1417366487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, 5.5)
+
+[node name="@MeshInstance3D@37" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@36" unique_id=1155714958]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@38" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@36" unique_id=1746820910]
+shape = SubResource("BoxShape3D_trwtb")
+
+[node name="Partition" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=21283380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -1.6)
+
+[node name="@MeshInstance3D@39" type="MeshInstance3D" parent="HospitalFloor/Architecture/Partition" unique_id=626218077]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@40" type="CollisionShape3D" parent="HospitalFloor/Architecture/Partition" unique_id=1503461497]
+shape = SubResource("BoxShape3D_j7lpk")
+
+[node name="@StaticBody3D@41" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=370561465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, 3.6)
+
+[node name="@MeshInstance3D@42" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@41" unique_id=1327899351]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@43" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@41" unique_id=76559515]
+shape = SubResource("BoxShape3D_0edci")
+
+[node name="DoorLintel" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1700292309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.68, 1)
+
+[node name="@MeshInstance3D@44" type="MeshInstance3D" parent="HospitalFloor/Architecture/DoorLintel" unique_id=1849309802]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@45" type="CollisionShape3D" parent="HospitalFloor/Architecture/DoorLintel" unique_id=716346131]
+shape = SubResource("BoxShape3D_wkag0")
+
+[node name="@Label3D@46" type="Label3D" parent="HospitalFloor/Architecture" unique_id=2016495496]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.86, 2.31, 1)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "OBSERVATION CONTROL"
+font_size = 18
+
+[node name="@StaticBody3D@108" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=705813124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, -3.5)
+
+[node name="@MeshInstance3D@109" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@108" unique_id=1882908369]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@110" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@108" unique_id=2035659724]
+shape = SubResource("BoxShape3D_nla45")
+
+[node name="@StaticBody3D@111" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1112298804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, 5.5)
+
+[node name="@MeshInstance3D@112" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@111" unique_id=674977957]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@113" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@111" unique_id=778531655]
+shape = SubResource("BoxShape3D_b267m")
+
+[node name="@StaticBody3D@114" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1829001737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -1.6)
+
+[node name="@MeshInstance3D@115" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@114" unique_id=816345437]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@116" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@114" unique_id=285390157]
+shape = SubResource("BoxShape3D_2o54x")
+
+[node name="@StaticBody3D@117" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=2055467688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, 3.6)
+
+[node name="@MeshInstance3D@118" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@117" unique_id=2108913441]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@119" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@117" unique_id=1511699472]
+shape = SubResource("BoxShape3D_fnubd")
+
+[node name="@StaticBody3D@120" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1618371673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.68, 1)
+
+[node name="@MeshInstance3D@121" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@120" unique_id=1890810282]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@122" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@120" unique_id=1636382426]
+shape = SubResource("BoxShape3D_xwe2w")
+
+[node name="@Label3D@123" type="Label3D" parent="HospitalFloor/Architecture" unique_id=1762886611]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.86, 2.31, 1)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "CONSENT ARCHIVE"
+font_size = 18
+
+[node name="@StaticBody3D@184" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1354722026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, -12.5)
+
+[node name="@MeshInstance3D@185" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@184" unique_id=626289142]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@186" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@184" unique_id=256372067]
+shape = SubResource("BoxShape3D_4c2pp")
+
+[node name="@StaticBody3D@187" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=2105171454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, -3.5)
+
+[node name="@MeshInstance3D@188" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@187" unique_id=1313542165]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@189" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@187" unique_id=1278668573]
+shape = SubResource("BoxShape3D_sab2y")
+
+[node name="@StaticBody3D@190" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1650080999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -10.6)
+
+[node name="@MeshInstance3D@191" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@190" unique_id=1811577983]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@192" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@190" unique_id=1405449688]
+shape = SubResource("BoxShape3D_yx4lf")
+
+[node name="@StaticBody3D@193" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=795482012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -5.4)
+
+[node name="@MeshInstance3D@194" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@193" unique_id=1747103526]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@195" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@193" unique_id=1997784243]
+shape = SubResource("BoxShape3D_1tju1")
+
+[node name="@StaticBody3D@196" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1222574694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.68, -8)
+
+[node name="@MeshInstance3D@197" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@196" unique_id=626108219]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@198" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@196" unique_id=1137204732]
+shape = SubResource("BoxShape3D_p0v4d")
+
+[node name="@Label3D@199" type="Label3D" parent="HospitalFloor/Architecture" unique_id=983856475]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.86, 2.31, -8)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "SIGNAL LAB"
+font_size = 18
+
+[node name="@StaticBody3D@238" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1492925765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, -12.5)
+
+[node name="@MeshInstance3D@239" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@238" unique_id=1276350204]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@240" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@238" unique_id=676287387]
+shape = SubResource("BoxShape3D_xe2qm")
+
+[node name="@StaticBody3D@241" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1328657362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, -3.5)
+
+[node name="@MeshInstance3D@242" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@241" unique_id=1152925351]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@243" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@241" unique_id=1722529617]
+shape = SubResource("BoxShape3D_rsh0c")
+
+[node name="@StaticBody3D@244" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1041046833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -10.6)
+
+[node name="@MeshInstance3D@245" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@244" unique_id=1295745465]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@246" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@244" unique_id=1764221431]
+shape = SubResource("BoxShape3D_l2lfv")
+
+[node name="@StaticBody3D@247" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1190807401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -5.4)
+
+[node name="@MeshInstance3D@248" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@247" unique_id=431214329]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@249" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@247" unique_id=576431900]
+shape = SubResource("BoxShape3D_ado0x")
+
+[node name="@StaticBody3D@250" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1968454344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.68, -8)
+
+[node name="@MeshInstance3D@251" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@250" unique_id=1224881304]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@252" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@250" unique_id=62746686]
+shape = SubResource("BoxShape3D_h0faa")
+
+[node name="@Label3D@253" type="Label3D" parent="HospitalFloor/Architecture" unique_id=1948047092]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.86, 2.31, -8)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "NEURAL CRADLE"
+font_size = 18
+
+[node name="@StaticBody3D@327" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=355229415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, -21.5)
+
+[node name="@MeshInstance3D@328" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@327" unique_id=2125059524]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@329" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@327" unique_id=1796813613]
+shape = SubResource("BoxShape3D_44jsg")
+
+[node name="@StaticBody3D@330" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=147307641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, -12.5)
+
+[node name="@MeshInstance3D@331" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@330" unique_id=1126359765]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@332" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@330" unique_id=924514517]
+shape = SubResource("BoxShape3D_35850")
+
+[node name="@StaticBody3D@333" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1054979550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -19.6)
+
+[node name="@MeshInstance3D@334" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@333" unique_id=1627759309]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@335" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@333" unique_id=585144726]
+shape = SubResource("BoxShape3D_6no8p")
+
+[node name="@StaticBody3D@336" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1260895933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -14.4)
+
+[node name="@MeshInstance3D@337" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@336" unique_id=111823351]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@338" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@336" unique_id=492333037]
+shape = SubResource("BoxShape3D_mxwo3")
+
+[node name="@StaticBody3D@339" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=619046286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.68, -17)
+
+[node name="@MeshInstance3D@340" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@339" unique_id=1644105518]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@341" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@339" unique_id=409673663]
+shape = SubResource("BoxShape3D_4l4k2")
+
+[node name="@Label3D@342" type="Label3D" parent="HospitalFloor/Architecture" unique_id=1441174894]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.86, 2.31, -17)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "ISOLATION THEATER"
+font_size = 18
+
+[node name="@StaticBody3D@365" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=850312103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, -21.5)
+
+[node name="@MeshInstance3D@366" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@365" unique_id=1600809905]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@367" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@365" unique_id=2115158187]
+shape = SubResource("BoxShape3D_oeqwe")
+
+[node name="@StaticBody3D@368" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=192523951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, -12.5)
+
+[node name="@MeshInstance3D@369" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@368" unique_id=1344898730]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@370" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@368" unique_id=146731204]
+shape = SubResource("BoxShape3D_4vemp")
+
+[node name="@StaticBody3D@371" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1065513529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -19.6)
+
+[node name="@MeshInstance3D@372" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@371" unique_id=1585797706]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@373" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@371" unique_id=385427962]
+shape = SubResource("BoxShape3D_7cwhh")
+
+[node name="@StaticBody3D@374" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=102732004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -14.4)
+
+[node name="@MeshInstance3D@375" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@374" unique_id=344430817]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@376" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@374" unique_id=517281014]
+shape = SubResource("BoxShape3D_le6os")
+
+[node name="@StaticBody3D@377" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1706876078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.68, -17)
+
+[node name="@MeshInstance3D@378" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@377" unique_id=83830704]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@379" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@377" unique_id=245860252]
+shape = SubResource("BoxShape3D_2f2in")
+
+[node name="@Label3D@380" type="Label3D" parent="HospitalFloor/Architecture" unique_id=90212645]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.86, 2.31, -17)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "ANALYSIS SUITE"
+font_size = 18
+
+[node name="@StaticBody3D@441" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1170445337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, -30.5)
+
+[node name="@MeshInstance3D@442" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@441" unique_id=545120677]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@443" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@441" unique_id=1537900065]
+shape = SubResource("BoxShape3D_w1ckw")
+
+[node name="@StaticBody3D@444" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1982000814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.52, -21.5)
+
+[node name="@MeshInstance3D@445" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@444" unique_id=1362928081]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@446" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@444" unique_id=172222748]
+shape = SubResource("BoxShape3D_je3j0")
+
+[node name="@StaticBody3D@447" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=50154270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -28.6)
+
+[node name="@MeshInstance3D@448" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@447" unique_id=1528513003]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@449" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@447" unique_id=2003983905]
+shape = SubResource("BoxShape3D_0va00")
+
+[node name="@StaticBody3D@450" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=102899862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.52, -23.4)
+
+[node name="@MeshInstance3D@451" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@450" unique_id=1259691794]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@452" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@450" unique_id=466569529]
+shape = SubResource("BoxShape3D_62tuo")
+
+[node name="@StaticBody3D@453" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=351374340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.68, -26)
+
+[node name="@MeshInstance3D@454" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@453" unique_id=1848430290]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@455" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@453" unique_id=1694521443]
+shape = SubResource("BoxShape3D_ukiuv")
+
+[node name="@Label3D@456" type="Label3D" parent="HospitalFloor/Architecture" unique_id=1499982198]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.86, 2.31, -26)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "RESTRICTED RECORDS"
+font_size = 18
+
+[node name="@StaticBody3D@517" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=677115885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, -30.5)
+
+[node name="@MeshInstance3D@518" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@517" unique_id=362283229]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@519" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@517" unique_id=1659188818]
+shape = SubResource("BoxShape3D_k0h1r")
+
+[node name="@StaticBody3D@520" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1563736496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.52, -21.5)
+
+[node name="@MeshInstance3D@521" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@520" unique_id=517180817]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_c2n3j")
+
+[node name="@CollisionShape3D@522" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@520" unique_id=1971798128]
+shape = SubResource("BoxShape3D_65pp6")
+
+[node name="@StaticBody3D@523" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=1689263561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -28.6)
+
+[node name="@MeshInstance3D@524" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@523" unique_id=63704001]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@525" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@523" unique_id=1654774064]
+shape = SubResource("BoxShape3D_wtv36")
+
+[node name="@StaticBody3D@526" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=800730644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.52, -23.4)
+
+[node name="@MeshInstance3D@527" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@526" unique_id=88292731]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_d2asj")
+
+[node name="@CollisionShape3D@528" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@526" unique_id=858756044]
+shape = SubResource("BoxShape3D_bkjdr")
+
+[node name="@StaticBody3D@529" type="StaticBody3D" parent="HospitalFloor/Architecture" unique_id=969312884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.68, -26)
+
+[node name="@MeshInstance3D@530" type="MeshInstance3D" parent="HospitalFloor/Architecture/@StaticBody3D@529" unique_id=1704083727]
+material_override = ExtResource("3_uit1r")
+mesh = SubResource("BoxMesh_bj21o")
+
+[node name="@CollisionShape3D@531" type="CollisionShape3D" parent="HospitalFloor/Architecture/@StaticBody3D@529" unique_id=1038942660]
+shape = SubResource("BoxShape3D_e10r2")
+
+[node name="@Label3D@532" type="Label3D" parent="HospitalFloor/Architecture" unique_id=796690889]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.86, 2.31, -26)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "CONTAINMENT LIFT"
+font_size = 18
+
+[node name="Furniture" type="Node3D" parent="HospitalFloor" unique_id=908786831]
+
+[node name="Room0" type="Node3D" parent="HospitalFloor/Furniture" unique_id=1404761139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 1)
+
+[node name="Console" type="StaticBody3D" parent="HospitalFloor/Furniture/Room0" unique_id=72039976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 1)
+
+[node name="@MeshInstance3D@47" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Console" unique_id=541150300]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_1vroy")
+
+[node name="@CollisionShape3D@48" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room0/Console" unique_id=1617336357]
+shape = SubResource("BoxShape3D_h1xf6")
+
+[node name="Monitor" type="Node3D" parent="HospitalFloor/Furniture/Room0" unique_id=621691506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.45)
+
+[node name="Base" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=498462331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="@MeshInstance3D@49" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/Base" unique_id=849036615]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_yjsjk")
+
+[node name="Stand" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=411162783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="@MeshInstance3D@50" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/Stand" unique_id=688292056]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_gq0y7")
+
+[node name="Case" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=1685767468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="@MeshInstance3D@51" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/Case" unique_id=926794640]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_mcb7d")
+
+[node name="Screen" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=1130593879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.067)
+
+[node name="@MeshInstance3D@52" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/Screen" unique_id=1014400844]
+material_override = ExtResource("6_a5j8s")
+mesh = SubResource("BoxMesh_mn6tb")
+
+[node name="@Label3D@53" type="Label3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=1082029888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.079)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "NO SIGNAL
+MIDNIGHT / 00:00"
+font_size = 12
+
+[node name="Keyboard" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=297774600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.36)
+
+[node name="@MeshInstance3D@54" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/Keyboard" unique_id=205569210]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_ogwjs")
+
+[node name="KeyRow" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=475386873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.08, 0.36)
+
+[node name="@MeshInstance3D@55" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/KeyRow" unique_id=2124743371]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@56" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=1842367169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135, 0.08, 0.36)
+
+[node name="@MeshInstance3D@57" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/@Node3D@56" unique_id=191639669]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@58" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=635419288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.08, 0.36)
+
+[node name="@MeshInstance3D@59" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/@Node3D@58" unique_id=1048099110]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@60" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=139180463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.08, 0.36)
+
+[node name="@MeshInstance3D@61" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/@Node3D@60" unique_id=1003811450]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@62" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=1383519744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.08, 0.36)
+
+[node name="@MeshInstance3D@63" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/@Node3D@62" unique_id=1212290620]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@64" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=1199209135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.08, 0.36)
+
+[node name="@MeshInstance3D@65" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/@Node3D@64" unique_id=987953703]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@66" type="Node3D" parent="HospitalFloor/Furniture/Room0/Monitor" unique_id=1129038578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.08, 0.36)
+
+[node name="@MeshInstance3D@67" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Monitor/@Node3D@66" unique_id=1477528076]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="PatientRecord" type="Node3D" parent="HospitalFloor/Furniture/Room0" unique_id=1587601905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 1.25)
+
+[node name="@MeshInstance3D@68" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/PatientRecord" unique_id=987953924]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room0/PatientRecord" unique_id=1507208621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@69" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/PatientRecord/RedactedLine" unique_id=1524990977]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@70" type="Node3D" parent="HospitalFloor/Furniture/Room0/PatientRecord" unique_id=1673956929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@71" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/PatientRecord/@Node3D@70" unique_id=738406757]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@72" type="Node3D" parent="HospitalFloor/Furniture/Room0/PatientRecord" unique_id=1784348804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@73" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/PatientRecord/@Node3D@72" unique_id=1337207317]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@74" type="Node3D" parent="HospitalFloor/Furniture/Room0/PatientRecord" unique_id=848048645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@75" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/PatientRecord/@Node3D@74" unique_id=1511762531]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@76" type="Node3D" parent="HospitalFloor/Furniture/Room0" unique_id=329643470]
+transform = Transform3D(0.7583619, 0, 0.6518338, 0, 1, 0, -0.6518338, 0, 0.7583619, 0.012474199, 1.3230001, 0.7739819)
+
+[node name="@MeshInstance3D@77" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76" unique_id=1422126323]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76" unique_id=1652678022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@78" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76/RedactedLine" unique_id=1531931603]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@79" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76" unique_id=800048490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@80" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76/@Node3D@79" unique_id=2019628148]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@81" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76" unique_id=260216224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@82" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76/@Node3D@81" unique_id=467608696]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@83" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76" unique_id=1288491791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@84" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@76/@Node3D@83" unique_id=262715657]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@85" type="Node3D" parent="HospitalFloor/Furniture/Room0" unique_id=382995012]
+transform = Transform3D(0.1502255, 0, 0.98865175, 0, 1, 0, -0.98865175, 0, 0.1502255, -0.02492682, 1.3260001, 1.1586732)
+
+[node name="@MeshInstance3D@86" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85" unique_id=307341180]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85" unique_id=1242820902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@87" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85/RedactedLine" unique_id=1547527439]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@88" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85" unique_id=173088040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@89" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85/@Node3D@88" unique_id=54869510]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@90" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85" unique_id=1122827604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@91" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85/@Node3D@90" unique_id=1652531895]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@92" type="Node3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85" unique_id=611307914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@93" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/@Node3D@85/@Node3D@92" unique_id=1334612964]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Label3D@94" type="Label3D" parent="HospitalFloor/Furniture/Room0" unique_id=1758891969]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.35, -3.2)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "OBSERVATION / LIVE FEED"
+font_size = 17
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room0" unique_id=1215924805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room0/Cabinet" unique_id=846914584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@95" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Cabinet/CabinetBody" unique_id=1833744742]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@96" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room0/Cabinet/CabinetBody" unique_id=473294064]
+shape = SubResource("BoxShape3D_mnr30")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room0/Cabinet" unique_id=579597588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@97" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Cabinet/Drawer" unique_id=637517449]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room0/Cabinet" unique_id=1986684315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@98" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Cabinet/Handle" unique_id=249024905]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@99" type="Node3D" parent="HospitalFloor/Furniture/Room0/Cabinet" unique_id=2080212172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@100" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Cabinet/@Node3D@99" unique_id=735488895]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@101" type="Node3D" parent="HospitalFloor/Furniture/Room0/Cabinet" unique_id=1420123535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@102" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Cabinet/@Node3D@101" unique_id=626987120]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@103" type="Node3D" parent="HospitalFloor/Furniture/Room0/Cabinet" unique_id=41473638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@104" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Cabinet/@Node3D@103" unique_id=289355511]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@105" type="Node3D" parent="HospitalFloor/Furniture/Room0/Cabinet" unique_id=41814393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@106" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room0/Cabinet/@Node3D@105" unique_id=1526128870]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="Room1" type="Node3D" parent="HospitalFloor/Furniture" unique_id=923906353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 1)
+
+[node name="Console" type="StaticBody3D" parent="HospitalFloor/Furniture/Room1" unique_id=331077908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 1)
+
+[node name="@MeshInstance3D@124" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Console" unique_id=1114153594]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_1vroy")
+
+[node name="@CollisionShape3D@125" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room1/Console" unique_id=1334372159]
+shape = SubResource("BoxShape3D_q7nyf")
+
+[node name="Monitor" type="Node3D" parent="HospitalFloor/Furniture/Room1" unique_id=1352899764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.45)
+
+[node name="Base" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=659778736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="@MeshInstance3D@126" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/Base" unique_id=1349246707]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_yjsjk")
+
+[node name="Stand" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=928113249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="@MeshInstance3D@127" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/Stand" unique_id=1184552682]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_gq0y7")
+
+[node name="Case" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=2141356409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="@MeshInstance3D@128" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/Case" unique_id=1465371366]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_mcb7d")
+
+[node name="Screen" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1634010855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.067)
+
+[node name="@MeshInstance3D@129" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/Screen" unique_id=826359389]
+material_override = ExtResource("6_a5j8s")
+mesh = SubResource("BoxMesh_mn6tb")
+
+[node name="@Label3D@130" type="Label3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1149117381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.079)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "NO SIGNAL
+MIDNIGHT / 00:00"
+font_size = 12
+
+[node name="Keyboard" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1357367568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.36)
+
+[node name="@MeshInstance3D@131" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/Keyboard" unique_id=689436397]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_ogwjs")
+
+[node name="KeyRow" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1430969829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.08, 0.36)
+
+[node name="@MeshInstance3D@132" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/KeyRow" unique_id=1321823563]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@133" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1438669562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135, 0.08, 0.36)
+
+[node name="@MeshInstance3D@134" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/@Node3D@133" unique_id=1049746320]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@135" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1011603306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.08, 0.36)
+
+[node name="@MeshInstance3D@136" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/@Node3D@135" unique_id=1728622244]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@137" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=229321560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.08, 0.36)
+
+[node name="@MeshInstance3D@138" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/@Node3D@137" unique_id=1613668745]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@139" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=584714989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.08, 0.36)
+
+[node name="@MeshInstance3D@140" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/@Node3D@139" unique_id=511879926]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@141" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1857063113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.08, 0.36)
+
+[node name="@MeshInstance3D@142" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/@Node3D@141" unique_id=1155616587]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@143" type="Node3D" parent="HospitalFloor/Furniture/Room1/Monitor" unique_id=1401785229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.08, 0.36)
+
+[node name="@MeshInstance3D@144" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Monitor/@Node3D@143" unique_id=1972226147]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="PatientRecord" type="Node3D" parent="HospitalFloor/Furniture/Room1" unique_id=1126278190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 1.25)
+
+[node name="@MeshInstance3D@145" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/PatientRecord" unique_id=210910422]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room1/PatientRecord" unique_id=909085602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@146" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/PatientRecord/RedactedLine" unique_id=956612780]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@147" type="Node3D" parent="HospitalFloor/Furniture/Room1/PatientRecord" unique_id=772049824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@148" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/PatientRecord/@Node3D@147" unique_id=1060068917]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@149" type="Node3D" parent="HospitalFloor/Furniture/Room1/PatientRecord" unique_id=1053315968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@150" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/PatientRecord/@Node3D@149" unique_id=1378117435]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@151" type="Node3D" parent="HospitalFloor/Furniture/Room1/PatientRecord" unique_id=716804233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@152" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/PatientRecord/@Node3D@151" unique_id=1898621308]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@153" type="Node3D" parent="HospitalFloor/Furniture/Room1" unique_id=1872506653]
+transform = Transform3D(0.7583619, 0, 0.6518338, 0, 1, 0, -0.6518338, 0, 0.7583619, 0.012474199, 1.3230001, 0.7739819)
+
+[node name="@MeshInstance3D@154" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153" unique_id=2078105141]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153" unique_id=1424581240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@155" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153/RedactedLine" unique_id=1948997157]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@156" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153" unique_id=1264821804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@157" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153/@Node3D@156" unique_id=366447488]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@158" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153" unique_id=1771401173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@159" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153/@Node3D@158" unique_id=1442659349]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@160" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153" unique_id=271550147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@161" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@153/@Node3D@160" unique_id=1616978940]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@162" type="Node3D" parent="HospitalFloor/Furniture/Room1" unique_id=545003154]
+transform = Transform3D(0.1502255, 0, 0.98865175, 0, 1, 0, -0.98865175, 0, 0.1502255, -0.02492682, 1.3260001, 1.1586732)
+
+[node name="@MeshInstance3D@163" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162" unique_id=1761129397]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162" unique_id=1781549879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@164" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162/RedactedLine" unique_id=1287491170]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@165" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162" unique_id=1412744286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@166" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162/@Node3D@165" unique_id=127586873]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@167" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162" unique_id=938307545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@168" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162/@Node3D@167" unique_id=1425607192]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@169" type="Node3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162" unique_id=2000165334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@170" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/@Node3D@162/@Node3D@169" unique_id=2107858698]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room1" unique_id=1033256008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room1/Cabinet" unique_id=752265054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@171" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Cabinet/CabinetBody" unique_id=1140378367]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@172" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room1/Cabinet/CabinetBody" unique_id=379572458]
+shape = SubResource("BoxShape3D_0uq28")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room1/Cabinet" unique_id=1657140830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@173" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Cabinet/Drawer" unique_id=875472198]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room1/Cabinet" unique_id=1362527271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@174" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Cabinet/Handle" unique_id=1714024559]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@175" type="Node3D" parent="HospitalFloor/Furniture/Room1/Cabinet" unique_id=663848433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@176" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Cabinet/@Node3D@175" unique_id=802155099]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@177" type="Node3D" parent="HospitalFloor/Furniture/Room1/Cabinet" unique_id=1657262502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@178" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Cabinet/@Node3D@177" unique_id=1479931742]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@179" type="Node3D" parent="HospitalFloor/Furniture/Room1/Cabinet" unique_id=1463440764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@180" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Cabinet/@Node3D@179" unique_id=1302287386]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@181" type="Node3D" parent="HospitalFloor/Furniture/Room1/Cabinet" unique_id=1258977277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@182" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room1/Cabinet/@Node3D@181" unique_id=1401097894]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="Room2" type="Node3D" parent="HospitalFloor/Furniture" unique_id=1023104584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -8)
+
+[node name="SignalRack" type="StaticBody3D" parent="HospitalFloor/Furniture/Room2" unique_id=238106322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.1, -1.8)
+
+[node name="@MeshInstance3D@200" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/SignalRack" unique_id=1709094958]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_1ggcy")
+
+[node name="@CollisionShape3D@201" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room2/SignalRack" unique_id=584155871]
+shape = SubResource("BoxShape3D_oacx4")
+
+[node name="SignalLamp" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=1763046089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.5, -1.48)
+
+[node name="@MeshInstance3D@202" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/SignalLamp" unique_id=692122895]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@Node3D@203" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=721606584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1, -1.48)
+
+[node name="@MeshInstance3D@204" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@203" unique_id=1880156685]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@Node3D@205" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=995463916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.5, -1.48)
+
+[node name="@MeshInstance3D@206" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@205" unique_id=1838502966]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@StaticBody3D@207" type="StaticBody3D" parent="HospitalFloor/Furniture/Room2" unique_id=795306291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -1.8)
+
+[node name="@MeshInstance3D@208" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@StaticBody3D@207" unique_id=1756062702]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_1ggcy")
+
+[node name="@CollisionShape3D@209" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room2/@StaticBody3D@207" unique_id=1369649961]
+shape = SubResource("BoxShape3D_4r8v7")
+
+[node name="@Node3D@210" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=1078991040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.48)
+
+[node name="@MeshInstance3D@211" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@210" unique_id=310967487]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@Node3D@212" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=564610144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.48)
+
+[node name="@MeshInstance3D@213" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@212" unique_id=133844125]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@Node3D@214" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=133419233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.48)
+
+[node name="@MeshInstance3D@215" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@214" unique_id=280059807]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@StaticBody3D@216" type="StaticBody3D" parent="HospitalFloor/Furniture/Room2" unique_id=1906365821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.1, -1.8)
+
+[node name="@MeshInstance3D@217" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@StaticBody3D@216" unique_id=981197784]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_1ggcy")
+
+[node name="@CollisionShape3D@218" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room2/@StaticBody3D@216" unique_id=1071005746]
+shape = SubResource("BoxShape3D_0ljoo")
+
+[node name="@Node3D@219" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=1556174392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.5, -1.48)
+
+[node name="@MeshInstance3D@220" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@219" unique_id=1725348316]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@Node3D@221" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=2080957580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1, -1.48)
+
+[node name="@MeshInstance3D@222" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@221" unique_id=1560765648]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="@Node3D@223" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=1842742313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.5, -1.48)
+
+[node name="@MeshInstance3D@224" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/@Node3D@223" unique_id=423221864]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_of2au")
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room2" unique_id=91553296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room2/Cabinet" unique_id=498021240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@225" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/Cabinet/CabinetBody" unique_id=374777726]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@226" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room2/Cabinet/CabinetBody" unique_id=1832795923]
+shape = SubResource("BoxShape3D_3pc8t")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room2/Cabinet" unique_id=2064307468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@227" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/Cabinet/Drawer" unique_id=710117755]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room2/Cabinet" unique_id=606618268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@228" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/Cabinet/Handle" unique_id=21796265]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@229" type="Node3D" parent="HospitalFloor/Furniture/Room2/Cabinet" unique_id=242965123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@230" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/Cabinet/@Node3D@229" unique_id=949166987]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@231" type="Node3D" parent="HospitalFloor/Furniture/Room2/Cabinet" unique_id=906434303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@232" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/Cabinet/@Node3D@231" unique_id=1786861794]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@233" type="Node3D" parent="HospitalFloor/Furniture/Room2/Cabinet" unique_id=986337747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@234" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/Cabinet/@Node3D@233" unique_id=1790020658]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@235" type="Node3D" parent="HospitalFloor/Furniture/Room2/Cabinet" unique_id=1028396359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@236" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room2/Cabinet/@Node3D@235" unique_id=2011915910]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="Room3" type="Node3D" parent="HospitalFloor/Furniture" unique_id=855893494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -8)
+
+[node name="HospitalBed" type="Node3D" parent="HospitalFloor/Furniture/Room3" unique_id=1401806066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+
+[node name="Frame" type="StaticBody3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=801068346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="@MeshInstance3D@254" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/Frame" unique_id=520488560]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_0js2v")
+
+[node name="@CollisionShape3D@255" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/Frame" unique_id=253575303]
+shape = SubResource("BoxShape3D_0wx68")
+
+[node name="Mattress" type="StaticBody3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1213008875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+
+[node name="@MeshInstance3D@256" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/Mattress" unique_id=1634734842]
+material_override = ExtResource("11_e1b5f")
+mesh = SubResource("BoxMesh_6jxtr")
+
+[node name="@CollisionShape3D@257" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/Mattress" unique_id=1224944349]
+shape = SubResource("BoxShape3D_alptj")
+
+[node name="Blanket" type="Node3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=855046464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.855, 0.36)
+
+[node name="@MeshInstance3D@258" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/Blanket" unique_id=1080359752]
+material_override = ExtResource("12_1bsgh")
+mesh = SubResource("BoxMesh_d8jgr")
+
+[node name="Pillow" type="Node3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=331098945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, -0.78)
+
+[node name="@MeshInstance3D@259" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/Pillow" unique_id=1884429136]
+material_override = ExtResource("11_e1b5f")
+mesh = SubResource("BoxMesh_b3emc")
+
+[node name="@MeshInstance3D@260" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=507596149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.55, -1.1)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_do1mq")
+
+[node name="@MeshInstance3D@261" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=617136745]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.58, 0.13, -1.1)
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("CylinderMesh_xtdc7")
+
+[node name="@MeshInstance3D@262" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=685623772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.55, -1.1)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_f7i1r")
+
+[node name="@MeshInstance3D@263" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1104285463]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.58, 0.13, -1.1)
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("CylinderMesh_f2ukj")
+
+[node name="EndRail" type="Node3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1268856908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, -1.1)
+
+[node name="@MeshInstance3D@264" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/EndRail" unique_id=1337876039]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_jluak")
+
+[node name="@MeshInstance3D@265" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1283614394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.55, 1.1)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_m1inm")
+
+[node name="@MeshInstance3D@266" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=48853072]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.58, 0.13, 1.1)
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("CylinderMesh_3exy3")
+
+[node name="@MeshInstance3D@267" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=372995621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.55, 1.1)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_al8tw")
+
+[node name="@MeshInstance3D@268" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=282264816]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.58, 0.13, 1.1)
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("CylinderMesh_owwld")
+
+[node name="@Node3D@269" type="Node3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1665902889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 1.1)
+
+[node name="@MeshInstance3D@270" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/@Node3D@269" unique_id=1196046979]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_jluak")
+
+[node name="SafetyRail" type="Node3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=968991715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.97, 0)
+
+[node name="@MeshInstance3D@271" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/SafetyRail" unique_id=1201902769]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_8yxq3")
+
+[node name="@MeshInstance3D@272" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1447571230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.78, -0.65)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_8mlre")
+
+[node name="@MeshInstance3D@273" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=210503785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.78, 0)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_588fu")
+
+[node name="@MeshInstance3D@274" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=2097267749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.78, 0.65)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_qyose")
+
+[node name="@Node3D@275" type="Node3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=537774768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.97, 0)
+
+[node name="@MeshInstance3D@276" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed/@Node3D@275" unique_id=849066175]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_8yxq3")
+
+[node name="@MeshInstance3D@277" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=554121482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.78, -0.65)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_jd1ln")
+
+[node name="@MeshInstance3D@278" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1356292888]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.78, 0)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_loa1x")
+
+[node name="@MeshInstance3D@279" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/HospitalBed" unique_id=1467384073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.78, 0.65)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_7crig")
+
+[node name="IVStand" type="Node3D" parent="HospitalFloor/Furniture/Room3" unique_id=1830226617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2)
+
+[node name="@MeshInstance3D@280" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=1553483796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("CylinderMesh_wh2ai")
+
+[node name="Foot" type="Node3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=979967155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="@MeshInstance3D@281" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand/Foot" unique_id=180184444]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_b7qyl")
+
+[node name="@Node3D@282" type="Node3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=506158038]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0.08, 0)
+
+[node name="@MeshInstance3D@283" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand/@Node3D@282" unique_id=1554812851]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_b7qyl")
+
+[node name="@Node3D@284" type="Node3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=895605899]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.08, 0)
+
+[node name="@MeshInstance3D@285" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand/@Node3D@284" unique_id=1340984890]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_b7qyl")
+
+[node name="@Node3D@286" type="Node3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=1010382244]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 0, 0.08, 0)
+
+[node name="@MeshInstance3D@287" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand/@Node3D@286" unique_id=2083418219]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_b7qyl")
+
+[node name="Hook" type="Node3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=909180816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="@MeshInstance3D@288" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand/Hook" unique_id=42160588]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_w1pkb")
+
+[node name="IVBag" type="Node3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=1484783413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 1.76, 0)
+
+[node name="@MeshInstance3D@289" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand/IVBag" unique_id=1735803668]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_6ob3w")
+
+[node name="@MeshInstance3D@290" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/IVStand" unique_id=49048268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 1.15, 0)
+material_override = ExtResource("11_e1b5f")
+mesh = SubResource("CylinderMesh_4fmu2")
+
+[node name="Monitor" type="Node3D" parent="HospitalFloor/Furniture/Room3" unique_id=925092612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.8, -2)
+
+[node name="Base" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=1440674113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="@MeshInstance3D@291" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/Base" unique_id=920202485]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_yjsjk")
+
+[node name="Stand" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=1386207405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="@MeshInstance3D@292" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/Stand" unique_id=1226755497]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_gq0y7")
+
+[node name="Case" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=2020645908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="@MeshInstance3D@293" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/Case" unique_id=103591109]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_mcb7d")
+
+[node name="Screen" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=680182591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.067)
+
+[node name="@MeshInstance3D@294" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/Screen" unique_id=1597134026]
+material_override = ExtResource("6_a5j8s")
+mesh = SubResource("BoxMesh_mn6tb")
+
+[node name="@Label3D@295" type="Label3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=2014349784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.079)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "NO SIGNAL
+MIDNIGHT / 00:00"
+font_size = 12
+
+[node name="Keyboard" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=807841790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.36)
+
+[node name="@MeshInstance3D@296" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/Keyboard" unique_id=604854079]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_ogwjs")
+
+[node name="KeyRow" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=247894881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.08, 0.36)
+
+[node name="@MeshInstance3D@297" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/KeyRow" unique_id=892420945]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@298" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=1464107914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135, 0.08, 0.36)
+
+[node name="@MeshInstance3D@299" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/@Node3D@298" unique_id=1091424278]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@300" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=499898693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.08, 0.36)
+
+[node name="@MeshInstance3D@301" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/@Node3D@300" unique_id=471724735]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@302" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=1941312623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.08, 0.36)
+
+[node name="@MeshInstance3D@303" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/@Node3D@302" unique_id=1038143237]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@304" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=1170376445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.08, 0.36)
+
+[node name="@MeshInstance3D@305" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/@Node3D@304" unique_id=1106493577]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@306" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=2087963754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.08, 0.36)
+
+[node name="@MeshInstance3D@307" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/@Node3D@306" unique_id=1372066556]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@308" type="Node3D" parent="HospitalFloor/Furniture/Room3/Monitor" unique_id=1061328405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.08, 0.36)
+
+[node name="@MeshInstance3D@309" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Monitor/@Node3D@308" unique_id=1265076809]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="NeuralCrown" type="Node3D" parent="HospitalFloor/Furniture/Room3" unique_id=797763711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -1)
+
+[node name="@MeshInstance3D@310" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/NeuralCrown" unique_id=1145514997]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_t0bv1")
+
+[node name="@MeshInstance3D@311" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3" unique_id=2076253254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.7, -1)
+material_override = ExtResource("10_po52v")
+mesh = SubResource("CylinderMesh_fwru1")
+
+[node name="@MeshInstance3D@312" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3" unique_id=1692617307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -1)
+material_override = ExtResource("10_po52v")
+mesh = SubResource("CylinderMesh_4yyhc")
+
+[node name="@MeshInstance3D@313" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3" unique_id=1555602448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.7, -1)
+material_override = ExtResource("10_po52v")
+mesh = SubResource("CylinderMesh_0joav")
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room3" unique_id=328790494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room3/Cabinet" unique_id=1470788131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@314" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Cabinet/CabinetBody" unique_id=233155784]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@315" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room3/Cabinet/CabinetBody" unique_id=1948967044]
+shape = SubResource("BoxShape3D_fdusv")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room3/Cabinet" unique_id=720661709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@316" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Cabinet/Drawer" unique_id=1206487668]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room3/Cabinet" unique_id=2091157247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@317" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Cabinet/Handle" unique_id=1861940021]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@318" type="Node3D" parent="HospitalFloor/Furniture/Room3/Cabinet" unique_id=935059248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@319" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Cabinet/@Node3D@318" unique_id=1471595288]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@320" type="Node3D" parent="HospitalFloor/Furniture/Room3/Cabinet" unique_id=2133936603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@321" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Cabinet/@Node3D@320" unique_id=1653993232]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@322" type="Node3D" parent="HospitalFloor/Furniture/Room3/Cabinet" unique_id=1032848016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@323" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Cabinet/@Node3D@322" unique_id=289239818]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@324" type="Node3D" parent="HospitalFloor/Furniture/Room3/Cabinet" unique_id=351418033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@325" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room3/Cabinet/@Node3D@324" unique_id=810012009]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="Room4" type="Node3D" parent="HospitalFloor/Furniture" unique_id=1944071132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -17)
+
+[node name="ContainmentPod" type="StaticBody3D" parent="HospitalFloor/Furniture/Room4" unique_id=1656043393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.3, -1.8)
+
+[node name="@MeshInstance3D@343" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/ContainmentPod" unique_id=593957831]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_wb7tl")
+
+[node name="@CollisionShape3D@344" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room4/ContainmentPod" unique_id=1007438249]
+shape = SubResource("BoxShape3D_7q8w5")
+
+[node name="@StaticBody3D@345" type="StaticBody3D" parent="HospitalFloor/Furniture/Room4" unique_id=1283541253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -1.8)
+
+[node name="@MeshInstance3D@346" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/@StaticBody3D@345" unique_id=1428414152]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_wb7tl")
+
+[node name="@CollisionShape3D@347" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room4/@StaticBody3D@345" unique_id=515159206]
+shape = SubResource("BoxShape3D_6y53s")
+
+[node name="@StaticBody3D@348" type="StaticBody3D" parent="HospitalFloor/Furniture/Room4" unique_id=114806313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.3, -1.8)
+
+[node name="@MeshInstance3D@349" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/@StaticBody3D@348" unique_id=203962889]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_wb7tl")
+
+[node name="@CollisionShape3D@350" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room4/@StaticBody3D@348" unique_id=1666933810]
+shape = SubResource("BoxShape3D_jkuxx")
+
+[node name="@Label3D@351" type="Label3D" parent="HospitalFloor/Furniture/Room4" unique_id=717617416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -1.15)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "013 / SAME PATIENT"
+font_size = 16
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room4" unique_id=1571072332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room4/Cabinet" unique_id=932721790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@352" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/Cabinet/CabinetBody" unique_id=196080231]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@353" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room4/Cabinet/CabinetBody" unique_id=269504653]
+shape = SubResource("BoxShape3D_ed7x0")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room4/Cabinet" unique_id=460940408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@354" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/Cabinet/Drawer" unique_id=584644427]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room4/Cabinet" unique_id=1262739524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@355" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/Cabinet/Handle" unique_id=861597659]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@356" type="Node3D" parent="HospitalFloor/Furniture/Room4/Cabinet" unique_id=1297823582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@357" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/Cabinet/@Node3D@356" unique_id=1094280804]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@358" type="Node3D" parent="HospitalFloor/Furniture/Room4/Cabinet" unique_id=489088074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@359" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/Cabinet/@Node3D@358" unique_id=248382660]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@360" type="Node3D" parent="HospitalFloor/Furniture/Room4/Cabinet" unique_id=1065119535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@361" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/Cabinet/@Node3D@360" unique_id=351961970]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@362" type="Node3D" parent="HospitalFloor/Furniture/Room4/Cabinet" unique_id=1315410295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@363" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room4/Cabinet/@Node3D@362" unique_id=358441813]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="Room5" type="Node3D" parent="HospitalFloor/Furniture" unique_id=2120246158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -17)
+
+[node name="Console" type="StaticBody3D" parent="HospitalFloor/Furniture/Room5" unique_id=2042486824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 1)
+
+[node name="@MeshInstance3D@381" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Console" unique_id=676274622]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_1vroy")
+
+[node name="@CollisionShape3D@382" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room5/Console" unique_id=1385298426]
+shape = SubResource("BoxShape3D_8qyiy")
+
+[node name="Monitor" type="Node3D" parent="HospitalFloor/Furniture/Room5" unique_id=1398604893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.45)
+
+[node name="Base" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=1955874427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="@MeshInstance3D@383" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/Base" unique_id=1177434617]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_yjsjk")
+
+[node name="Stand" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=509391025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="@MeshInstance3D@384" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/Stand" unique_id=1279771854]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_gq0y7")
+
+[node name="Case" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=1678717757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="@MeshInstance3D@385" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/Case" unique_id=978583541]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_mcb7d")
+
+[node name="Screen" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=337654540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.067)
+
+[node name="@MeshInstance3D@386" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/Screen" unique_id=948053883]
+material_override = ExtResource("6_a5j8s")
+mesh = SubResource("BoxMesh_mn6tb")
+
+[node name="@Label3D@387" type="Label3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=1369638797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.079)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "NO SIGNAL
+MIDNIGHT / 00:00"
+font_size = 12
+
+[node name="Keyboard" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=1728805687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.36)
+
+[node name="@MeshInstance3D@388" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/Keyboard" unique_id=983405904]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_ogwjs")
+
+[node name="KeyRow" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=7853261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.08, 0.36)
+
+[node name="@MeshInstance3D@389" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/KeyRow" unique_id=1598500535]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@390" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=536660292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135, 0.08, 0.36)
+
+[node name="@MeshInstance3D@391" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/@Node3D@390" unique_id=699158861]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@392" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=1130672434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.08, 0.36)
+
+[node name="@MeshInstance3D@393" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/@Node3D@392" unique_id=1642827162]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@394" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=293200006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.08, 0.36)
+
+[node name="@MeshInstance3D@395" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/@Node3D@394" unique_id=140153756]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@396" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=1966956053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.08, 0.36)
+
+[node name="@MeshInstance3D@397" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/@Node3D@396" unique_id=313785889]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@398" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=1316890909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.08, 0.36)
+
+[node name="@MeshInstance3D@399" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/@Node3D@398" unique_id=1859223513]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@400" type="Node3D" parent="HospitalFloor/Furniture/Room5/Monitor" unique_id=27265506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.08, 0.36)
+
+[node name="@MeshInstance3D@401" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Monitor/@Node3D@400" unique_id=1001774478]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="PatientRecord" type="Node3D" parent="HospitalFloor/Furniture/Room5" unique_id=1152993078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 1.25)
+
+[node name="@MeshInstance3D@402" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/PatientRecord" unique_id=414795324]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room5/PatientRecord" unique_id=701041133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@403" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/PatientRecord/RedactedLine" unique_id=1998940789]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@404" type="Node3D" parent="HospitalFloor/Furniture/Room5/PatientRecord" unique_id=123216315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@405" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/PatientRecord/@Node3D@404" unique_id=1005620223]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@406" type="Node3D" parent="HospitalFloor/Furniture/Room5/PatientRecord" unique_id=1703240776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@407" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/PatientRecord/@Node3D@406" unique_id=1148751768]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@408" type="Node3D" parent="HospitalFloor/Furniture/Room5/PatientRecord" unique_id=2011527906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@409" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/PatientRecord/@Node3D@408" unique_id=1961337056]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@410" type="Node3D" parent="HospitalFloor/Furniture/Room5" unique_id=571446749]
+transform = Transform3D(0.7583619, 0, 0.6518338, 0, 1, 0, -0.6518338, 0, 0.7583619, 0.012474199, 1.3230001, 0.7739819)
+
+[node name="@MeshInstance3D@411" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410" unique_id=1230798249]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410" unique_id=962364856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@412" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410/RedactedLine" unique_id=1530326766]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@413" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410" unique_id=1810398735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@414" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410/@Node3D@413" unique_id=1241484941]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@415" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410" unique_id=2084996742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@416" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410/@Node3D@415" unique_id=745707352]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@417" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410" unique_id=1481559695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@418" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@410/@Node3D@417" unique_id=941354296]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@419" type="Node3D" parent="HospitalFloor/Furniture/Room5" unique_id=716940123]
+transform = Transform3D(0.1502255, 0, 0.98865175, 0, 1, 0, -0.98865175, 0, 0.1502255, -0.02492682, 1.3260001, 1.1586732)
+
+[node name="@MeshInstance3D@420" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419" unique_id=1594880274]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419" unique_id=901088185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@421" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419/RedactedLine" unique_id=446958673]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@422" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419" unique_id=1638236775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@423" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419/@Node3D@422" unique_id=1157407014]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@424" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419" unique_id=1322822578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@425" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419/@Node3D@424" unique_id=264177212]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@426" type="Node3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419" unique_id=1927311623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@427" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/@Node3D@419/@Node3D@426" unique_id=2029297047]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room5" unique_id=967565712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room5/Cabinet" unique_id=96146979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@428" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Cabinet/CabinetBody" unique_id=375222265]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@429" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room5/Cabinet/CabinetBody" unique_id=1633794535]
+shape = SubResource("BoxShape3D_dk44k")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room5/Cabinet" unique_id=1756716281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@430" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Cabinet/Drawer" unique_id=1622745995]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room5/Cabinet" unique_id=806978797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@431" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Cabinet/Handle" unique_id=1009365975]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@432" type="Node3D" parent="HospitalFloor/Furniture/Room5/Cabinet" unique_id=286506432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@433" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Cabinet/@Node3D@432" unique_id=1847332383]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@434" type="Node3D" parent="HospitalFloor/Furniture/Room5/Cabinet" unique_id=851840216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@435" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Cabinet/@Node3D@434" unique_id=1730771448]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@436" type="Node3D" parent="HospitalFloor/Furniture/Room5/Cabinet" unique_id=1745554431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@437" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Cabinet/@Node3D@436" unique_id=1914924261]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@438" type="Node3D" parent="HospitalFloor/Furniture/Room5/Cabinet" unique_id=1959402236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@439" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room5/Cabinet/@Node3D@438" unique_id=221994198]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="Room6" type="Node3D" parent="HospitalFloor/Furniture" unique_id=12495402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -26)
+
+[node name="Console" type="StaticBody3D" parent="HospitalFloor/Furniture/Room6" unique_id=1952810464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 1)
+
+[node name="@MeshInstance3D@457" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Console" unique_id=1932855711]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_1vroy")
+
+[node name="@CollisionShape3D@458" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room6/Console" unique_id=651142550]
+shape = SubResource("BoxShape3D_ph88u")
+
+[node name="Monitor" type="Node3D" parent="HospitalFloor/Furniture/Room6" unique_id=1101043120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.45)
+
+[node name="Base" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=1674955277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="@MeshInstance3D@459" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/Base" unique_id=455240922]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_yjsjk")
+
+[node name="Stand" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=1259247272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="@MeshInstance3D@460" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/Stand" unique_id=1645974049]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_gq0y7")
+
+[node name="Case" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=770726880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+
+[node name="@MeshInstance3D@461" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/Case" unique_id=2119439631]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_mcb7d")
+
+[node name="Screen" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=1405997921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.067)
+
+[node name="@MeshInstance3D@462" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/Screen" unique_id=356398488]
+material_override = ExtResource("6_a5j8s")
+mesh = SubResource("BoxMesh_mn6tb")
+
+[node name="@Label3D@463" type="Label3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=747258806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.079)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "NO SIGNAL
+MIDNIGHT / 00:00"
+font_size = 12
+
+[node name="Keyboard" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=1782882913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.36)
+
+[node name="@MeshInstance3D@464" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/Keyboard" unique_id=92493085]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_ogwjs")
+
+[node name="KeyRow" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=341733933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.08, 0.36)
+
+[node name="@MeshInstance3D@465" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/KeyRow" unique_id=1984488218]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@466" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=535628442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135, 0.08, 0.36)
+
+[node name="@MeshInstance3D@467" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/@Node3D@466" unique_id=1263536135]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@468" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=1676493692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.08, 0.36)
+
+[node name="@MeshInstance3D@469" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/@Node3D@468" unique_id=1059996426]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@470" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=403428943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.08, 0.36)
+
+[node name="@MeshInstance3D@471" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/@Node3D@470" unique_id=1134571565]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@472" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=160367087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.08, 0.36)
+
+[node name="@MeshInstance3D@473" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/@Node3D@472" unique_id=1115148332]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@474" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=1303484254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.08, 0.36)
+
+[node name="@MeshInstance3D@475" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/@Node3D@474" unique_id=293659906]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="@Node3D@476" type="Node3D" parent="HospitalFloor/Furniture/Room6/Monitor" unique_id=1619507966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.08, 0.36)
+
+[node name="@MeshInstance3D@477" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Monitor/@Node3D@476" unique_id=140129455]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_7x35b")
+
+[node name="PatientRecord" type="Node3D" parent="HospitalFloor/Furniture/Room6" unique_id=929997812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 1.25)
+
+[node name="@MeshInstance3D@478" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/PatientRecord" unique_id=1992263247]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room6/PatientRecord" unique_id=2016856557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@479" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/PatientRecord/RedactedLine" unique_id=1328071783]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@480" type="Node3D" parent="HospitalFloor/Furniture/Room6/PatientRecord" unique_id=1948929400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@481" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/PatientRecord/@Node3D@480" unique_id=1394895446]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@482" type="Node3D" parent="HospitalFloor/Furniture/Room6/PatientRecord" unique_id=1405125289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@483" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/PatientRecord/@Node3D@482" unique_id=514396401]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@484" type="Node3D" parent="HospitalFloor/Furniture/Room6/PatientRecord" unique_id=995082361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@485" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/PatientRecord/@Node3D@484" unique_id=2105130528]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@486" type="Node3D" parent="HospitalFloor/Furniture/Room6" unique_id=25441905]
+transform = Transform3D(0.7583619, 0, 0.6518338, 0, 1, 0, -0.6518338, 0, 0.7583619, 0.012474199, 1.3230001, 0.7739819)
+
+[node name="@MeshInstance3D@487" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486" unique_id=1353390845]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486" unique_id=2120680140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@488" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486/RedactedLine" unique_id=648966362]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@489" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486" unique_id=427904562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@490" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486/@Node3D@489" unique_id=166133163]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@491" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486" unique_id=802642765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@492" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486/@Node3D@491" unique_id=1381780789]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@493" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486" unique_id=1407284421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@494" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@486/@Node3D@493" unique_id=308368242]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@495" type="Node3D" parent="HospitalFloor/Furniture/Room6" unique_id=2113660556]
+transform = Transform3D(0.1502255, 0, 0.98865175, 0, 1, 0, -0.98865175, 0, 0.1502255, -0.02492682, 1.3260001, 1.1586732)
+
+[node name="@MeshInstance3D@496" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495" unique_id=1646981495]
+material_override = ExtResource("7_0ea1i")
+mesh = SubResource("BoxMesh_4843t")
+
+[node name="RedactedLine" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495" unique_id=1104435968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.08)
+
+[node name="@MeshInstance3D@497" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495/RedactedLine" unique_id=1561469888]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@498" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495" unique_id=760457945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, -0.035)
+
+[node name="@MeshInstance3D@499" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495/@Node3D@498" unique_id=1035063948]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@500" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495" unique_id=1419470369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.01)
+
+[node name="@MeshInstance3D@501" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495/@Node3D@500" unique_id=1873179664]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="@Node3D@502" type="Node3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495" unique_id=1996459920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0.055)
+
+[node name="@MeshInstance3D@503" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/@Node3D@495/@Node3D@502" unique_id=513148961]
+material_override = ExtResource("5_jo73v")
+mesh = SubResource("BoxMesh_myrse")
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room6" unique_id=302144291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room6/Cabinet" unique_id=239625215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@504" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Cabinet/CabinetBody" unique_id=1183106384]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@505" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room6/Cabinet/CabinetBody" unique_id=1282445347]
+shape = SubResource("BoxShape3D_jh1j5")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room6/Cabinet" unique_id=2002031789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@506" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Cabinet/Drawer" unique_id=1118049765]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room6/Cabinet" unique_id=914921755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@507" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Cabinet/Handle" unique_id=401718634]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@508" type="Node3D" parent="HospitalFloor/Furniture/Room6/Cabinet" unique_id=1920426501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@509" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Cabinet/@Node3D@508" unique_id=1132809521]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@510" type="Node3D" parent="HospitalFloor/Furniture/Room6/Cabinet" unique_id=369735139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@511" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Cabinet/@Node3D@510" unique_id=1696425214]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@512" type="Node3D" parent="HospitalFloor/Furniture/Room6/Cabinet" unique_id=1584007729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@513" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Cabinet/@Node3D@512" unique_id=990036749]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@514" type="Node3D" parent="HospitalFloor/Furniture/Room6/Cabinet" unique_id=1414345635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@515" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room6/Cabinet/@Node3D@514" unique_id=249162946]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="Room7" type="Node3D" parent="HospitalFloor/Furniture" unique_id=539647452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -26)
+
+[node name="LiftIndicator" type="Node3D" parent="HospitalFloor/Furniture/Room7" unique_id=1311531157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 2.3, -2.8)
+
+[node name="@MeshInstance3D@533" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/LiftIndicator" unique_id=164055961]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_tus26")
+
+[node name="@Node3D@534" type="Node3D" parent="HospitalFloor/Furniture/Room7" unique_id=325974940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -2.8)
+
+[node name="@MeshInstance3D@535" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/@Node3D@534" unique_id=1613287358]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_tus26")
+
+[node name="@Node3D@536" type="Node3D" parent="HospitalFloor/Furniture/Room7" unique_id=1590475949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 2.3, -2.8)
+
+[node name="@MeshInstance3D@537" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/@Node3D@536" unique_id=1145471733]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_tus26")
+
+[node name="Cabinet" type="Node3D" parent="HospitalFloor/Furniture/Room7" unique_id=2068355081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2.8)
+
+[node name="CabinetBody" type="StaticBody3D" parent="HospitalFloor/Furniture/Room7/Cabinet" unique_id=1340287391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="@MeshInstance3D@538" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/Cabinet/CabinetBody" unique_id=2039138686]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_q8lqw")
+
+[node name="@CollisionShape3D@539" type="CollisionShape3D" parent="HospitalFloor/Furniture/Room7/Cabinet/CabinetBody" unique_id=176526526]
+shape = SubResource("BoxShape3D_dsj0m")
+
+[node name="Drawer" type="Node3D" parent="HospitalFloor/Furniture/Room7/Cabinet" unique_id=2008946515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.315)
+
+[node name="@MeshInstance3D@540" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/Cabinet/Drawer" unique_id=1750951358]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/Furniture/Room7/Cabinet" unique_id=1700473461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.36)
+
+[node name="@MeshInstance3D@541" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/Cabinet/Handle" unique_id=495403725]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@542" type="Node3D" parent="HospitalFloor/Furniture/Room7/Cabinet" unique_id=212393501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.315)
+
+[node name="@MeshInstance3D@543" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/Cabinet/@Node3D@542" unique_id=755659277]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@544" type="Node3D" parent="HospitalFloor/Furniture/Room7/Cabinet" unique_id=1668241581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.36)
+
+[node name="@MeshInstance3D@545" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/Cabinet/@Node3D@544" unique_id=627430881]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="@Node3D@546" type="Node3D" parent="HospitalFloor/Furniture/Room7/Cabinet" unique_id=747714337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.315)
+
+[node name="@MeshInstance3D@547" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/Cabinet/@Node3D@546" unique_id=1301961128]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_se7i8")
+
+[node name="@Node3D@548" type="Node3D" parent="HospitalFloor/Furniture/Room7/Cabinet" unique_id=1576636497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0.36)
+
+[node name="@MeshInstance3D@549" type="MeshInstance3D" parent="HospitalFloor/Furniture/Room7/Cabinet/@Node3D@548" unique_id=2011063780]
+material_override = ExtResource("9_du074")
+mesh = SubResource("BoxMesh_qge7a")
+
+[node name="InteractiveDoors" type="Node3D" parent="HospitalFloor" unique_id=1583813623]
+
+[node name="Mainentrance" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=867575918 instance=ExtResource("14_dudpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 8.8)
+script = ExtResource("15_csjsw")
+display_name = "SEALED NEURAL WING"
+open_angle = 90.0
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Mainentrance" unique_id=1643149889]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=1542155253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=75267925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf/DoorSlab" unique_id=1623510769]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=1381247420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf/KickPlate" unique_id=1771519133]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=1818604026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf/GlassPane" unique_id=2110602292]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=594805924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf/Handle" unique_id=898995527]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=195224432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf/@Node3D@6" unique_id=304563582]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=1229520614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf/@Node3D@8" unique_id=407599310]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf" unique_id=2028552637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Mainentrance/Leaf/@Node3D@10" unique_id=540932054]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Emergencyexit" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=1994701563 instance=ExtResource("14_dudpj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -39)
+script = ExtResource("15_csjsw")
+display_name = "CONTAINMENT LIFT"
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit" unique_id=91868679]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=200933995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=520248258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf/DoorSlab" unique_id=166945017]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=1063487138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf/KickPlate" unique_id=151077259]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=1934396627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf/GlassPane" unique_id=2064373034]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=2056871751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf/Handle" unique_id=951199232]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=1212453808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf/@Node3D@6" unique_id=1356126085]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=1574511984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf/@Node3D@8" unique_id=528298483]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf" unique_id=253580583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Emergencyexit/Leaf/@Node3D@10" unique_id=932565685]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room0" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=1222069479 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, 1.75)
+script = ExtResource("15_csjsw")
+display_name = "Observation control"
+open_angle = 90.0
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room0" unique_id=2007245349]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=1824490213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=371558788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf/DoorSlab" unique_id=769203813]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=1073006611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf/KickPlate" unique_id=1933185063]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=845813528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf/GlassPane" unique_id=1084281376]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=133587997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf/Handle" unique_id=1017344931]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=718701063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf/@Node3D@6" unique_id=1343589781]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=1066030647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf/@Node3D@8" unique_id=2030065982]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf" unique_id=816940872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room0/Leaf/@Node3D@10" unique_id=814440272]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room1" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=1107161994 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, 1.75)
+script = ExtResource("15_csjsw")
+display_name = "Consent archive"
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room1" unique_id=1465998115]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=356459992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=248025588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf/DoorSlab" unique_id=842471178]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=173190502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf/KickPlate" unique_id=1131280184]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=2080224685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf/GlassPane" unique_id=42118646]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=1785918727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf/Handle" unique_id=172393970]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=565774793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf/@Node3D@6" unique_id=1812480148]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=2132214795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf/@Node3D@8" unique_id=1887785069]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf" unique_id=2091605293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room1/Leaf/@Node3D@10" unique_id=1308241184]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room2" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=1380073219 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -7.25)
+script = ExtResource("15_csjsw")
+display_name = "Signal lab"
+open_angle = 90.0
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room2" unique_id=587896355]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=713067046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=650706155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf/DoorSlab" unique_id=1622914449]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=1758713233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf/KickPlate" unique_id=1312847010]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=754594147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf/GlassPane" unique_id=367884343]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=834680991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf/Handle" unique_id=654241676]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=1054779478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf/@Node3D@6" unique_id=1125915503]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=240875242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf/@Node3D@8" unique_id=1253871147]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf" unique_id=1956727253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room2/Leaf/@Node3D@10" unique_id=28027822]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room3" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=1854255513 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -7.25)
+script = ExtResource("15_csjsw")
+display_name = "Neural cradle"
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room3" unique_id=82928229]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=1521640069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=1709886385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf/DoorSlab" unique_id=1412403141]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=893285591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf/KickPlate" unique_id=588740744]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=467280259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf/GlassPane" unique_id=972422494]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=958566575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf/Handle" unique_id=1862735739]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=296463674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf/@Node3D@6" unique_id=1632756275]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=669196752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf/@Node3D@8" unique_id=1300575389]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf" unique_id=328724994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room3/Leaf/@Node3D@10" unique_id=374208657]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room4" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=1523262039 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -16.25)
+script = ExtResource("15_csjsw")
+display_name = "Isolation theater"
+open_angle = 90.0
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room4" unique_id=1286152700]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=1246312907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=49047556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf/DoorSlab" unique_id=389036122]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=603916191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf/KickPlate" unique_id=1229369396]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=1457208445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf/GlassPane" unique_id=1958892696]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=299826691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf/Handle" unique_id=793494975]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=966035420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf/@Node3D@6" unique_id=1631388959]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=827853815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf/@Node3D@8" unique_id=1556861619]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf" unique_id=1898189081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room4/Leaf/@Node3D@10" unique_id=411105257]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room5" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=39649028 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -16.25)
+script = ExtResource("15_csjsw")
+display_name = "Analysis suite"
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room5" unique_id=1318350907]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=954614839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=1342179964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf/DoorSlab" unique_id=1557071991]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=1570195943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf/KickPlate" unique_id=310231201]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=611745298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf/GlassPane" unique_id=663307454]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=1842255683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf/Handle" unique_id=307795536]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=365115149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf/@Node3D@6" unique_id=1060683033]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=250617494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf/@Node3D@8" unique_id=1404088063]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf" unique_id=861163749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room5/Leaf/@Node3D@10" unique_id=2042922579]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room6" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=631973083 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2, 0, -25.25)
+script = ExtResource("15_csjsw")
+display_name = "Restricted records"
+open_angle = 90.0
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room6" unique_id=865292903]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=1254277715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=56793849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf/DoorSlab" unique_id=283445745]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=410580831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf/KickPlate" unique_id=2117940601]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=148680393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf/GlassPane" unique_id=1181478826]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=1285386520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf/Handle" unique_id=402331804]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=2005123585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf/@Node3D@6" unique_id=585263285]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=2125571335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf/@Node3D@8" unique_id=446507961]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf" unique_id=1189310648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room6/Leaf/@Node3D@10" unique_id=1434192365]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Room7" type="Node3D" parent="HospitalFloor/InteractiveDoors" unique_id=2000023215 instance=ExtResource("14_dudpj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -25.25)
+script = ExtResource("15_csjsw")
+display_name = "Containment lift"
+
+[node name="Leaf" type="AnimatableBody3D" parent="HospitalFloor/InteractiveDoors/Room7" unique_id=1807358647]
+sync_to_physics = false
+
+[node name="Collision" type="CollisionShape3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=1075775157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+shape = SubResource("BoxShape3D_ju5n0")
+
+[node name="DoorSlab" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=1260277690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.175, 0)
+
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf/DoorSlab" unique_id=2127778584]
+material_override = ExtResource("8_wfheh")
+mesh = SubResource("BoxMesh_kgbum")
+
+[node name="KickPlate" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=14464730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, -0.051)
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf/KickPlate" unique_id=726755974]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="GlassPane" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=1797529504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, -0.052)
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf/GlassPane" unique_id=597644724]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="Handle" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=574395811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, -0.1)
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf/Handle" unique_id=430272317]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="@Node3D@6" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=1878380927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.2, 0.051)
+
+[node name="@MeshInstance3D@7" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf/@Node3D@6" unique_id=1670301178]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_pg2b6")
+
+[node name="@Node3D@8" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=1318815379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1.7, 0.052)
+
+[node name="@MeshInstance3D@9" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf/@Node3D@8" unique_id=1587555741]
+material_override = ExtResource("13_don5w")
+mesh = SubResource("BoxMesh_ey00f")
+
+[node name="@Node3D@10" type="Node3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf" unique_id=572571428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.05, 0.1)
+
+[node name="@MeshInstance3D@11" type="MeshInstance3D" parent="HospitalFloor/InteractiveDoors/Room7/Leaf/@Node3D@10" unique_id=1607195577]
+material_override = ExtResource("4_ljhbk")
+mesh = SubResource("BoxMesh_4ayau")
+
+[node name="Lighting" type="Node3D" parent="HospitalFloor" unique_id=1425615608]
+script = ExtResource("16_xkxff")
+
+[node name="@OmniLight3D@107" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1050141324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.65, 1)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@183" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=848189643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.65, 1)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@237" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1216920626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.65, -8)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@326" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1749207178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.65, -8)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@364" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1105363882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.65, -17)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@440" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=132299669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.65, -17)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@516" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=73404233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 2.65, -26)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@550" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1224318310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.65, -26)
+light_color = Color(0.5568628, 0.7254902, 0.7647059, 1)
+light_energy = 0.5
+omni_range = 4.4
+
+[node name="@OmniLight3D@551" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1108990382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 7)
+light_color = Color(0.5411765, 0.7058824, 0.7529412, 1)
+light_energy = 0.62
+
+[node name="@OmniLight3D@552" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1433453723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+light_color = Color(0.5411765, 0.7058824, 0.7529412, 1)
+light_energy = 0.62
+
+[node name="@OmniLight3D@553" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1925266957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -8)
+light_color = Color(0.5411765, 0.7058824, 0.7529412, 1)
+light_energy = 0.62
+
+[node name="@OmniLight3D@554" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=2013565703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -17)
+light_color = Color(0.5411765, 0.7058824, 0.7529412, 1)
+light_energy = 0.62
+
+[node name="@OmniLight3D@555" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1138847679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -26)
+light_color = Color(0.5411765, 0.7058824, 0.7529412, 1)
+light_energy = 0.62
+
+[node name="@OmniLight3D@556" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=1563585323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -34)
+light_color = Color(0.5411765, 0.7058824, 0.7529412, 1)
+light_energy = 0.62
+
+[node name="@OmniLight3D@557" type="OmniLight3D" parent="HospitalFloor/Lighting" unique_id=804599707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -39)
+light_color = Color(0.5411765, 0.7058824, 0.7529412, 1)
+light_energy = 0.62
+
+[node name="ExitSign" type="Node3D" parent="HospitalFloor/Lighting" unique_id=223761176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, -38.7)
+visible = false
+
+[node name="@MeshInstance3D@558" type="MeshInstance3D" parent="HospitalFloor/Lighting/ExitSign" unique_id=2046757833]
+material_override = ExtResource("10_po52v")
+mesh = SubResource("BoxMesh_r6k1n")
+
+[node name="@Label3D@559" type="Label3D" parent="HospitalFloor/Lighting/ExitSign" unique_id=1758438747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+modulate = Color(0.81960785, 0.87058824, 0.8235294, 1)
+text = "LIFT / SURFACE"
+font_size = 14
+
+[node name="PlayerSpawn" type="Node3D" parent="HospitalFloor" unique_id=2047289962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)
+
+[node name="HospitalAtmosphere" type="WorldEnvironment" parent="HospitalFloor" unique_id=1061144536]
+environment = SubResource("Environment_jbrfx")
+
+[node name="ReceptionDust" type="CPUParticles3D" parent="HospitalFloor" unique_id=2012158872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, -16)
+amount = 28
+lifetime = 9.0
+mesh = SubResource("SphereMesh_jpcnk")
+emission_shape = 3
+emission_box_extents = Vector3(7, 0.7, 20)
+gravity = Vector3(0, -0.01, 0)
+scale_amount_min = 0.007
+scale_amount_max = 0.016

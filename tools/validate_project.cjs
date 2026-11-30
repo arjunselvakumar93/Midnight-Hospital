@@ -13,6 +13,12 @@ const entries = [
   { name: 'phase5', args: ['--script', 'tests/phase5_horror.gd'], count: 34 },
   { name: 'phase6', args: ['--script', 'tests/phase6_mvp.gd'], count: 61 },
   { name: 'phase61', args: ['--script', 'tests/phase61_performance.gd'], count: 12 },
+  { name: 'phase7a', args: ['--script', 'tests/phase7a_campaign.gd'], count: 27 },
+  { name: 'phase7b', args: ['--script', 'tests/phase7b_surgery.gd'], count: 24 },
+  { name: 'phase7c', args: ['--script', 'tests/phase7c_morgue.gd'], count: 34 },
+  { name: 'phase7d', args: ['--script', 'tests/phase7d_lab.gd'], count: 18 },
+  { name: 'phase7e', args: ['--script', 'tests/phase7e_finale.gd'], count: 17 },
+  { name: 'phase7f', args: ['--script', 'tests/phase7f_campaign.gd'], count: 13 },
 ];
 fs.mkdirSync(path.join(root, '.tools', 'validation'), { recursive: true });
 const results = [];

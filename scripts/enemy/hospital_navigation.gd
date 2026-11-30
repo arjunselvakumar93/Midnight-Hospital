@@ -1,5 +1,7 @@
 extends NavigationRegion3D
 ## Bake static collision once per session; swinging doors remain physical obstacles.
+var cache_path := "res://resources/web_navigation.res"
+var prefer_cache := false
 var polygon_total := 0
 var synchronized := false
 
@@ -10,15 +12,20 @@ func _physics_process(_delta: float) -> void:
 			synchronized = NavigationServer3D.map_get_closest_point_owner(map,Vector3(0,0,-12)).is_valid()
 func build(main: Node3D) -> void:
 	name = "HospitalNavigation"
-	if OS.has_feature("web"):
-		var cached := load("res://resources/web_navigation.res") as NavigationMesh
-		if not cached:
+	if (OS.has_feature("web") or prefer_cache) and ResourceLoader.exists(cache_path):
+		var cached := load(cache_path) as NavigationMesh
+		if cached:
+			NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map,cached.cell_size)
+			NavigationServer3D.map_set_cell_height(get_world_3d().navigation_map,cached.cell_height)
+			navigation_mesh = cached
+			polygon_total = cached.get_polygon_count()
+			NavigationServer3D.map_force_update(get_world_3d().navigation_map)
+			return
+		if OS.has_feature("web"):
 			push_error("Missing browser navigation. Run tools/bake_web_navigation.gd before export.")
 			return
-		NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map,cached.cell_size)
-		NavigationServer3D.map_set_cell_height(get_world_3d().navigation_map,cached.cell_height)
-		navigation_mesh = cached
-		polygon_total = cached.get_polygon_count()
+	if OS.has_feature("web"):
+		push_error("Missing browser navigation. Run tools/bake_web_navigation.gd before export.")
 		return
 	var mesh := NavigationMesh.new()
 	mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS

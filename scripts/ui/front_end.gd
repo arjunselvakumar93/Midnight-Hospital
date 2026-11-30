@@ -81,6 +81,8 @@ func button(text: String, callback: Callable, available: bool = true) -> Button:
 func home() -> void:
 	clear("00:00 / RECEPTION", "home")
 	if controller.main.started and not controller.main.session.ended: button("Resume",controller.main.resume)
+	var campaign=get_node_or_null("/root/Campaign")
+	if campaign: button("Campaign",func():campaign.menu(self))
 	button("New Game",new_game)
 	button("Continue",controller.continue_game,controller.saves.available())
 	if controller.main.started: button("Restart checkpoint",controller.continue_game,controller.saves.available())

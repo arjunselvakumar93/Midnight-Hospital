@@ -25,7 +25,7 @@ func _ready() -> void:
 	player.status_changed.connect(update_hud)
 	build_interface()
 	load_settings()
-	session = preload("res://scripts/gameplay/session.gd").new()
+	session = make_session()
 	Startup.mark("procedural_begin")
 	session.main = self
 	add_child(session)
@@ -40,6 +40,9 @@ func _ready() -> void:
 		add_child(platform)
 	set_simulation(false)
 	update_hud()
+
+	var campaign=get_node_or_null("/root/Campaign")
+	if campaign: campaign.bind_game.call_deferred(self)
 
 func configure_inputs() -> void:
 	var bindings := {"forward": KEY_W, "back": KEY_S, "left": KEY_A, "right": KEY_D,
@@ -202,3 +205,6 @@ func show_audio_settings() -> void:
 		slider.value_changed.connect(func(value: float): session.feedback.set_volume(bus,value); save_settings())
 		session.ui.column.add_child(slider)
 	session.ui.button("Back",func(): session.ui.panel.hide(); session.ui.mode=""; pause_game())
+
+func make_session() -> Node:
+	return preload("res://scripts/gameplay/session.gd").new()
