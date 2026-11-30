@@ -41,7 +41,7 @@ func play_intro() -> void:
 		"Find out what happened. And whatever you do, don't let it find you."
 	]
 
-	# Display narrative subtitles
+	# Display narrative subtitles with narration
 	for text in subtitles:
 		if not (is_instance_valid(mvp) and mvp.intro_active):
 			return
@@ -51,6 +51,11 @@ func play_intro() -> void:
 
 		# Calculate duration based on text length
 		var duration = maxf(2.5, text.length() / 30.0)
+
+		# Queue narration if available
+		if main and main.session and main.session.narration:
+			main.session.narration.queue_narration(text, "narrator", duration)
+
 		await get_tree().create_timer(duration).timeout
 
 	# Final subtitle
