@@ -53,7 +53,8 @@ func _process(_delta: float) -> void:
 					if ancestor is ScrollContainer: clip=clip.intersection(ancestor.get_global_rect())
 					ancestor=ancestor.get_parent()
 				buttons.append({"text":button.text,"x":rect.position.x,"y":rect.position.y,"width":rect.size.x,"height":rect.size.y,"clip":{"x":clip.position.x,"y":clip.position.y,"width":clip.size.x,"height":clip.size.y}})
-	var result := {"last_id":last_id,"error":error,"started":main.started,"active":player.active,"ended":game.ended,"ui_mode":game.ui.mode,"health":player.health,"battery":player.battery,"hidden":player.hidden,"hiding_transition":game.hiding.transitioning,"physics_frame":Engine.get_physics_frames(),"position":[player.position.x,player.position.y,player.position.z],"flags":game.flags,"inventory":game.inventory.contents,"documents":game.inventory.documents_found(),"buttons":buttons,"target_id":str(target.get("item_id")) if is_instance_valid(target) else "","target_name":str(target.get("display_name")) if is_instance_valid(target) else "","target_opened":false,"enemy_state":game.enemy.state,"enemy_position":[game.enemy.position.x,game.enemy.position.y,game.enemy.position.z],"enemy_detection":game.enemy.detection,"enemy_can_see":game.enemy.can_see_player(),"nav_ready":game.navigation.synchronized,"nav_polygons":game.navigation.polygon_total,"keypad_status":game.ui.keypad_status.text if is_instance_valid(game.ui.keypad_status) else ""}
+	var campaign_state = Campaign.state if Campaign else {}
+	var result := {"last_id":last_id,"error":error,"started":main.started,"active":player.active,"ended":game.ended,"ui_mode":game.ui.mode,"health":player.health,"battery":player.battery,"hidden":player.hidden,"hiding_transition":game.hiding.transitioning,"physics_frame":Engine.get_physics_frames(),"position":[player.position.x,player.position.y,player.position.z],"flags":game.flags,"inventory":game.inventory.contents,"documents":game.inventory.documents_found(),"buttons":buttons,"target_id":str(target.get("item_id")) if is_instance_valid(target) else "","target_name":str(target.get("display_name")) if is_instance_valid(target) else "","target_opened":false,"enemy_state":game.enemy.state,"enemy_position":[game.enemy.position.x,game.enemy.position.y,game.enemy.position.z],"enemy_detection":game.enemy.detection,"enemy_can_see":game.enemy.can_see_player(),"nav_ready":game.navigation.synchronized,"nav_polygons":game.navigation.polygon_total,"keypad_status":game.ui.keypad_status.text if is_instance_valid(game.ui.keypad_status) else "","campaign_mode":str(Campaign.mode if Campaign else ""),"campaign_current":int(campaign_state.get("current",0))}
 	if is_instance_valid(target) and target.get_script() == load("res://scripts/gameplay/world_interactable.gd"):
 		result.target_opened = target.opened
 	result.viewport=[main.get_viewport().get_visible_rect().size.x,main.get_viewport().get_visible_rect().size.y]
@@ -216,6 +217,20 @@ func run_command(command: Dictionary) -> void:
 			player.position = Vector3(0,0.05,-24.7)
 			player.rotation = Vector3.ZERO
 			player.camera.look_at(Vector3(0,1.1,-25.83))
+		"campaign_new":
+			if Campaign and Campaign.mode != "campaign":
+				var difficulty: String = str(command.get("difficulty","Normal"))
+				Campaign.new_campaign(difficulty)
+		"campaign_continue":
+			if Campaign:
+				Campaign.continue_campaign()
+		"campaign_load_chapter":
+			if Campaign:
+				var chapter: int = int(command.get("chapter",1))
+				Campaign.load_chapter(chapter,"new")
+		"end_chapter":
+			resume_for_fixture()
+			game.end_chapter()
 		"snapshot":
 			pass
 		_:
