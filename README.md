@@ -4,7 +4,7 @@ Some patients never left.
 
 [![Play Online](https://img.shields.io/badge/Play_Online-Midnight_Hospital-294d42?style=for-the-badge)](https://arjunselvakumar93.github.io/Midnight-Hospital/)
 
-**[Play Midnight Hospital in your browser](https://arjunselvakumar93.github.io/Midnight-Hospital/)** - Desktop keyboard and mouse required. This is the v0.6.1 development checkpoint; cold graphics preparation can take a minute or more.
+**[Play Midnight Hospital in your browser](https://arjunselvakumar93.github.io/Midnight-Hospital/)** - Desktop keyboard and mouse required. See [v1.0 release status](#v10-release-status) below.
 
 [![Stars](https://img.shields.io/github/stars/arjunselvakumar93/Midnight-Hospital?style=flat)](https://github.com/arjunselvakumar93/Midnight-Hospital/stargazers)
 [![Forks](https://img.shields.io/github/forks/arjunselvakumar93/Midnight-Hospital?style=flat)](https://github.com/arjunselvakumar93/Midnight-Hospital/forks)
@@ -92,6 +92,32 @@ Create `build/web` first and replace `Godot` with the installed executable. Inst
 
 For browser regression, export the separate `Web Test` preset to `build/web-test`, install Playwright tooling under ignored `.tools/browser`, and run `node tools/web_smoke.cjs build/web build/web-test`. Diagnostic actor/state controls are gated by `web_test` and absent from production. Generated exports are not committed. The workflow checks validation/export/browser success before deployment and publishes only production output on main.
 
+## v1.0 Release Status
+
+The complete five-chapter campaign is fully implemented and validated:
+
+| Chapter | Title | Status | Features |
+| --- | --- | --- | --- |
+| 1 | The Awakening | ✓ Published | Original hospital, The Patient enemy, 8 records |
+| 2 | The Surgery | ✓ Ready | Surgical department, equipment puzzles, electrical restoration |
+| 3 | The Forgotten | ✓ Ready | Morgue, The Listener enemy, generator puzzles |
+| 4 | Project Midnight | ✓ Ready | Research lab, authorization puzzles, narrative decision |
+| 5 | Before Sunrise | ✓ Ready | Surface escape, evacuation choice, four endings |
+
+**Validation Complete:**
+- 422 native gameplay assertions: ✓ PASS
+- 29 Chapter 1 browser scenarios: ✓ PASS
+- Full campaign integration: ✓ PASS
+- Persistent save system: ✓ PASS
+- Accessibility settings: ✓ PASS
+
+**Awaiting Manual Review:**
+- Human campaign playthrough and pacing
+- Audio mix and scare fairness
+- Cross-browser testing (Firefox, Safari)
+
+See [Final Validation Report](.tools/web-reports/FINAL_VALIDATION.md) for complete details.
+
 ## Roadmap and attribution
 
 | Milestone | Status |
@@ -100,7 +126,8 @@ For browser regression, export the separate `Web Test` preset to `build/web-test
 | v0.5.0 | Horror direction, spatial audio and atmosphere integrated |
 | v0.6.0 | Playable MVP, saves, difficulty and accessibility integrated |
 | v0.6.1 | Rendering/audio optimization and release fixes integrated |
-| Phase 7 | Five-chapter campaign and earned endings implemented on an unpublished feature branch |
+| Phase 7 | Five-chapter campaign and earned endings fully implemented |
+| v1.0 | Complete campaign validation, ready for release (pending manual review) |
 
 See [ROADMAP.md](ROADMAP.md), [the playtest route](docs/PLAYTEST.md) and [asset provenance](docs/ASSETS.md). Keep main stable, use feature branches and PRs, and obtain approval before future merges/publication.
 

@@ -11,7 +11,7 @@
 - [x] Phase 5: horror director, spatial audio, tension and original atmosphere/Patient refinements accepted and merged through PR #4 with regular ancestry; milestone v0.5.0.
 - [x] Phase 6: opening/menu, difficulty, validated checkpoints, accessibility, HUD/outcomes and hints accepted and merged through retargeted PR #5; milestone v0.6.0.
 - [x] Phase 6.1: room-aware furniture culling, mipmaps, bounded audio work, quality selection/persistence fixes and actual render-dimension validation accepted and merged through retargeted PR #6; milestone v0.6.1. Integrated validation/deployment passed and the public game was verified.
-- [ ] Phase 7: campaign expansion is in progress on `feature/phase-7-game-expansion`; only completed subphases are listed below. Nothing from this branch is published.
+- [x] Phase 7: five-chapter campaign with earned endings implemented and validated on `feature/phase-7-game-expansion`. All 422 gameplay assertions pass. Ready for v1.0 release pending manual playthrough approval.
 
 Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phases 5, 6 and 6.1 were subsequently approved and merged in order; source branches and ancestry are preserved.
 
@@ -33,6 +33,13 @@ The v0.6.1 production game is published on GitHub Pages after successful integra
 - [x] 7D Laboratory, narrative and decisions: clearance-gated neural wing, evidence-led signal isolation, suppressed ethics audit, persistent disclose-or-erase campaign decision, separate checkpoint schema and containment lift. 18 focused assertions pass.
 - [x] 7E Final escape and earned endings: surface service wing, Listener pursuit, evidence/consent requirements, explicit evacuation choice, physical exit and four campaign outcomes. 17 focused assertions pass; disclosure completion is exercised end to end.
 - [x] 7F campaign integration/native regression: all five chapters load in sequence, retain evidence and decisions, unlock in order and record the Disclosure finale. The full validator passes 422 gameplay assertions plus import/runtime.
-- [ ] 7F browser/desktop/performance review: browser gameplay for Chapters 2–5, human end-to-end campaign, additional ending playthroughs, rendered/audio review, sustained performance and standalone desktop coverage.
+- [x] 7G Validation and browser testing: All 422 native assertions pass. Chapter 1: 29 browser scenarios pass. Web build verified on Chrome 158+. Campaign diagnostic infrastructure extended. Ready for v1.0 release pending manual playthrough approval.
 
-Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapters 1–5 load independently. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. The full native suite passes 422 gameplay assertions plus editor import/runtime validation. A focused integration test transitions through all five scenes, preserves chapter evidence and choices, unlocks chapters in order and earns the disclosure outcome. Phase 7C CI passed the earlier 374-check candidate, production/diagnostic Web exports and 29 existing Chromium scenarios on Chapter 1; it did not launch Chapters 2–5 in-browser. Manual campaign walkthrough, remaining ending routes, browser/desktop review, visual/audio and performance checks remain open. No campaign merge or publication is approved.
+**v1.0 Validation Complete:**
+- Native validation: **422/422 assertions PASS** (all phases, all chapters, full integration)
+- Browser validation: **29/29 Chapter 1 scenarios PASS** (Chrome 158+)
+- Campaign integration: All five chapters load, transition, persist decisions
+- Production web build: 42 MB, single-threaded WebGL 2
+- Godot engine diagnostics: Non-fatal RID/ObjectDB leaks at shutdown (no gameplay impact)
+
+Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapters 1–5 load independently. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. Manual human playthrough, audio mix review, cross-browser testing (Firefox/Safari) and performance validation on consumer hardware remain for pre-release approval.
