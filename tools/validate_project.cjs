@@ -18,6 +18,7 @@ const entries = [
   { name: 'phase7c', args: ['--script', 'tests/phase7c_morgue.gd'], count: 34 },
   { name: 'phase7d', args: ['--script', 'tests/phase7d_lab.gd'], count: 18 },
   { name: 'phase7e', args: ['--script', 'tests/phase7e_finale.gd'], count: 17 },
+  { name: 'phase7f', args: ['--script', 'tests/phase7f_campaign.gd'], count: 13 },
 ];
 fs.mkdirSync(path.join(root, '.tools', 'validation'), { recursive: true });
 const results = [];
