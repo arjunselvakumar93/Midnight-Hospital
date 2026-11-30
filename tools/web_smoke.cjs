@@ -99,7 +99,7 @@ async function loadGame(context, dir, diagnostic) {
     }
     await clickRect(button);
   };
-  const resumeIfPaused = async () => { const state=await snapshot(); if(!state.active && !state.ended && !state.ui_mode) { await clickButton('Enter / Resume'); await waitState(s=>s.active,'resume'); } };
+  const resumeIfPaused = async () => { const state=await snapshot(); if(state.menu_page==='home'&&!state.active&&!state.ended&&!state.ui_mode) { await clickButton('Enter / Resume'); await waitState(s=>s.active,'resume'); } };
   const closeModal = async () => { if((await snapshot()).ui_mode) { await page.keyboard.press('Escape'); await waitState(s=>!s.ui_mode,'close modal'); } await resumeIfPaused(); };
   const approach = async (id, kind) => { await resumeIfPaused(); await command('approach',{ item:id, ...(kind?{kind}:{}) }); await waitState(s=>s.target_id===id && s.active,'ray target '+id); };
   const collect = async (id, kind) => { const before=(await snapshot()).inventory?.[id] || 0; await approach(id,kind); if(['drawer','cabinet'].includes(kind)) { await page.keyboard.press('KeyE'); await waitState(s=>s.target_opened,'container opening'); await page.waitForTimeout(350); } await page.keyboard.press('KeyE'); await waitState(s=>(s.inventory?.[id] || 0)>before,'collect '+id); await closeModal(); };
@@ -189,7 +189,7 @@ async function loadGame(context, dir, diagnostic) {
   await page.screenshot({path:path.join(reportDir,'escape.png')}); pass('Fuse installation, emergency lighting, card authorization and physical exit completion work');
   const audio = await page.evaluate(()=>window.__observedAudio.map(ctx=>ctx.state)); report.audioContexts=audio; assert(audio.includes('running'),'Web Audio context running after interaction'); pass('Web Audio initializes and runs after user input');
   report.finalState=await snapshot();
-  await clickButton('Return to menu'); await waitState(s=>!s.active&&!s.ended,'return to menu'); await page.waitForFunction(()=>!document.pointerLockElement); await page.waitForTimeout(400); await clickButton('Back to browser'); await page.locator('#launcher').waitFor({state:'visible',timeout:10000}); await page.locator('#play').click(); await resumeIfPaused(); await waitState(s=>s.active,'return from browser launcher'); pass('Return to menu and browser launcher resume without terminating the engine');
+  await clickButton('Return to menu'); await waitState(s=>!s.active&&!s.ended,'return to menu'); await page.waitForFunction(()=>!document.pointerLockElement); await page.waitForTimeout(400); await clickButton('Back to browser'); await page.locator('#launcher').waitFor({state:'visible',timeout:10000}); await page.locator('#play').click(); await page.waitForFunction(()=>window.midnightEngineStarted&&window.midnightRuntimeReady,null,{timeout:180000}); await waitState(s=>s.nav_ready,'browser return loads gameplay scene',90000); await resumeIfPaused(); await waitState(s=>s.active,'return from browser launcher'); pass('Return to menu and browser launcher resume without terminating the engine');
   await command('campaign_unlock_all'); let campaignState=await waitState(s=>s.campaign_mode==='campaign','campaign diagnostics enabled');
   for(const [chapter,expected] of [[2,'SURGICAL DEPARTMENT'],[3,'UNDERGROUND MORGUE'],[4,'PROJECT MIDNIGHT'],[5,'BEFORE SUNRISE']]) {
     // Loading a chapter replaces the main scene and its diagnostic bridge. Do
