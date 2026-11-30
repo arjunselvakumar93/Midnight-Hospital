@@ -5,11 +5,13 @@ const Inventory = preload("res://scripts/gameplay/inventory.gd")
 const WorldItem = preload("res://scripts/gameplay/world_interactable.gd")
 const GameUI = preload("res://scripts/gameplay/game_ui.gd")
 const ObjectiveGuide = preload("res://scripts/ui/objective_guide.gd")
+const CinematicIntro = preload("res://scripts/ui/cinematic_intro.gd")
 var main: Node
 var inventory = Inventory.new()
 var ui: CanvasLayer
 var feedback: Node
 var objective_guide: Node
+var cinematic_intro: Node
 var flags: Dictionary = {}
 var elapsed := 0.0
 var ended := false
@@ -66,6 +68,12 @@ func _ready() -> void:
 	objective_guide.name = "ObjectiveGuide"
 	add_child(objective_guide)
 	objective_guide.hint_given.connect(func(): main.update_hud())
+	cinematic_intro = CinematicIntro.new()
+	cinematic_intro.name = "CinematicIntro"
+	add_child(cinematic_intro)
+	# Set chapter for objective guide
+	var chapter_id = int(main.get_meta("chapter_id", 1))
+	objective_guide.set_chapter(chapter_id)
 	add_hollow_nurse()
 
 func _process(delta: float) -> void:
