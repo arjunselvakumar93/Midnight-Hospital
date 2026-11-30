@@ -97,6 +97,11 @@ func build_interface() -> void:
 	# The lifecycle installs the single professional menu after session construction.
 	menu = PanelContainer.new()
 	root.add_child(menu)
+
+	# Add journal menu
+	var journal_menu = preload("res://scripts/ui/journal_menu.gd").new()
+	root.add_child(journal_menu)
+
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _unhandled_input(event: InputEvent) -> void:
