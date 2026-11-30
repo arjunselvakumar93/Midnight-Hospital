@@ -60,7 +60,9 @@ func validate(data: Variant) -> bool:
 			if event.id==id: found=true
 		if not found or not data.horror.triggered[id] is bool: return false
 	for zone in data.horror.visits:
-		if zone not in ["reception","corridor","patient","nurse","security","utility"] or not number(data.horror.visits[zone],0,864000): return false
+		var zones=["reception","corridor","patient","nurse","security","utility"]
+		if game.has_method("allowed_horror_zones"): zones.append_array(game.allowed_horror_zones())
+		if zone not in zones or not number(data.horror.visits[zone],0,864000): return false
 	if not number(data.horror.get("count"),0,100000) or not str(data.horror.get("seed","")).is_valid_int() or not str(data.horror.get("state","")).is_valid_int(): return false
 	for key in ["damage","resources"]:
 		if not number(data.stats.get(key),0,1000000): return false
@@ -165,7 +167,8 @@ func restore() -> bool:
 	for door in get_tree().get_nodes_in_group("doors"):
 		if not door.locked and data.doors[str(door.name)]: door.target_angle=deg_to_rad(door.open_angle); door.leaf.rotation.y=door.target_angle
 	game.apply_power()
-	game.get_node("PowerPanel/FuseIndicator").visible=game.flags.get("fuse_inserted",false)
+	var fuse_indicator=game.get_node_or_null("PowerPanel/FuseIndicator")
+	if fuse_indicator: fuse_indicator.visible=game.flags.get("fuse_inserted",false)
 	var player=game.main.player
 	var desired := Vector3(data.position[0],data.position[1],data.position[2])
 	var closest := NavigationServer3D.map_get_closest_point(game.main.get_world_3d().navigation_map,desired)

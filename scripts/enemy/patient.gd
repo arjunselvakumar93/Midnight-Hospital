@@ -11,6 +11,9 @@ extends CharacterBody3D
 @export var attack_cooldown := 2.6
 @export var attack_distance := 1.35
 @export var debug_enabled := false
+@export var activation_message := "A second set of footsteps. Stay quiet. Hiding places can conceal you."
+@export var activation_frequency := 95.0
+@export var step_frequency := 115.0
 var game: Node
 var state := "Dormant"
 var state_time := 0.0
@@ -40,8 +43,11 @@ var rng := RandomNumberGenerator.new()
 var history: Array[String] = ["Dormant"]
 var patrol_points: Array[Vector3] = [Vector3(0,0,-22),Vector3(0,0,-12),Vector3(0,0,-2),Vector3(-4,0,0),Vector3(5.5,0,0),Vector3(-5.4,0,-9),Vector3(-5.3,0,-19),Vector3(5.4,0,-19),Vector3(5.4,0,-9)]
 
-func _ready() -> void:
+func _init() -> void:
 	name = "ThePatient"
+
+func _ready() -> void:
+	if name.is_empty() or name.begins_with("@CharacterBody3D@"):name = "ThePatient"
 	collision_layer = 0
 	collision_mask = 3
 	var capsule := CapsuleShape3D.new()
@@ -60,7 +66,8 @@ func _ready() -> void:
 	model = preload("res://scripts/enemy/patient_model.gd").new()
 	add_child(model)
 	rng.randomize()
-	game.noise.emitted.connect(hear)
+	if game and game.noise:
+		game.noise.emitted.connect(hear)
 	debug_enabled = OS.get_cmdline_user_args().has("--enemy-debug")
 	reset()
 
@@ -96,19 +103,21 @@ func activate() -> void:
 	grace = 3.5
 	change_state("Idle")
 	game.flags.enemy_introduced = true
-	game.notify("A second set of footsteps. Stay quiet. Hiding places can conceal you.")
-	game.feedback.world_cue(global_position,95,0.6)
+	game.notify(activation_message)
+	game.feedback.world_cue(global_position,activation_frequency,0.6)
 	if not game.main.player.reduced_flashing:
-		var light: OmniLight3D = game.main.hospital.get_node("Lighting/FaultyFluorescent")
-		var tween := create_tween()
-		tween.tween_property(light,"light_energy",0.15,0.3)
-		tween.tween_property(light,"light_energy",0.7,0.8)
+		var light: OmniLight3D = game.main.hospital.get_node_or_null("Lighting/FaultyFluorescent")
+		if light:
+			var tween := create_tween()
+			tween.tween_property(light,"light_energy",0.15,0.3)
+			tween.tween_property(light,"light_energy",0.7,0.8)
 
 func change_state(next: String) -> void:
 	if state == next:
 		return
 	state = next
 	history.append(next)
+	on_state_changed(next)
 	if history.size()>64:
 		history.pop_front()
 	state_time = 0
@@ -120,6 +129,9 @@ func change_state(next: String) -> void:
 	if next == "Return":
 		choose_patrol()
 
+func on_state_changed(_next: String) -> void:
+	pass
+
 func set_destination(at: Vector3) -> void:
 	if not game.navigation.synchronized:
 		target = at
@@ -129,10 +141,14 @@ func set_destination(at: Vector3) -> void:
 	repath_time = 0.4
 
 func choose_patrol() -> void:
+	if game == null:
+		return
 	var chosen: Vector3 = patrol_points[rng.randi_range(0,patrol_points.size()-1)]
-	if chosen.x < -2 and chosen.z > -4 and game.get_door("Securityoffice").locked:
+	var security_door = game.get_door("Securityoffice")
+	if security_door and chosen.x < -2 and chosen.z > -4 and security_door.locked:
 		chosen = Vector3(0,0,-2)
-	if chosen.x > 2 and chosen.z < -14 and game.get_door("Patient103").locked:
+	var ward_door = game.get_door("Patient103")
+	if ward_door and chosen.x > 2 and chosen.z < -14 and ward_door.locked:
 		chosen = Vector3(0,0,-19)
 	set_destination(chosen)
 
@@ -292,8 +308,11 @@ func _physics_process(delta: float) -> void:
 	foot_distance += distance_moved
 	if foot_distance>(0.9 if distance_moved/maxf(delta,0.001)<2 else 1.5):
 		foot_distance = 0
-		game.feedback.world_cue(global_position,115,0.06)
+		step_sound()
 	model.animate(delta,state,distance_moved/maxf(delta,0.001),state_time/0.85)
+
+func step_sound() -> void:
+	game.feedback.world_cue(global_position,step_frequency,0.06)
 
 func rng_idle_duration() -> float:
 	return 1.8

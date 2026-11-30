@@ -18,4 +18,7 @@ func bake() -> void:
 	DirAccess.make_dir_recursive_absolute("res://resources")
 	var result := ResourceSaver.save(mesh,output)
 	print("Baked browser navigation polygons: ",mesh.get_polygon_count(),"; save result ",result)
+	main.queue_free()
+	await process_frame
+	await physics_frame
 	quit(result)

@@ -8,7 +8,10 @@ static func apply(game: Node, id: String) -> void:
 	var data: Dictionary=PROFILES.get(id,PROFILES.Normal)
 	game.enemy.detection_sensitivity=data.detection
 	game.enemy.attack_damage=data.damage
-	game.enemy.hearing_multiplier=data.hearing
+	if game.enemy.has_method("apply_difficulty_hearing"):
+		game.enemy.apply_difficulty_hearing(data.hearing)
+	else:
+		game.enemy.hearing_multiplier=data.hearing
 	game.enemy.chase_speed=data.chase
 	game.main.player.battery_drain_multiplier=data.drain
 static func supplies(game: Node, id: String) -> void:

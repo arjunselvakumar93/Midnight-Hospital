@@ -24,8 +24,10 @@ var hiding: Node3D
 var director: Node
 var navigation: NavigationRegion3D
 
-func _ready() -> void:
+func _init() -> void:
 	name = "GameSession"
+
+func _ready() -> void:
 	ui = GameUI.new()
 	ui.game = self
 	add_child(ui)
@@ -168,20 +170,26 @@ func authorize_exit() -> String:
 	return "Exit released. Open the emergency door and leave."
 
 func get_door(id: String) -> Node:
-	return main.hospital.get_node("InteractiveDoors/"+id)
+	return main.hospital.get_node_or_null("InteractiveDoors/"+id)
 
 func configure_doors() -> void:
 	for d in get_tree().get_nodes_in_group("doors"):
 		d.game = self
-	get_door("Securityoffice").required_key = "security_key"
-	get_door("Securityoffice").locked = true
-	get_door("Securityoffice").lock_reason = "Spare key: reception admissions drawer."
-	get_door("Patient103").required_flag = "ward_unlocked"
-	get_door("Patient103").locked = true
-	get_door("Patient103").lock_reason = "Use the wall keypad. Transfer record: room 101."
-	get_door("Emergencyexit").required_flag = "exit_authorized"
-	get_door("Emergencyexit").locked = true
-	get_door("Emergencyexit").lock_reason = "Restore power, then use the exit authorization switch."
+	var security := get_door("Securityoffice")
+	if security:
+		security.required_key = "security_key"
+		security.locked = true
+		security.lock_reason = "Spare key: reception admissions drawer."
+	var ward := get_door("Patient103")
+	if ward:
+		ward.required_flag = "ward_unlocked"
+		ward.locked = true
+		ward.lock_reason = "Use the wall keypad. Transfer record: room 101."
+	var exit := get_door("Emergencyexit")
+	if exit:
+		exit.required_flag = "exit_authorized"
+		exit.locked = true
+		exit.lock_reason = "Restore power, then use the exit authorization switch."
 
 func finish(victory: bool) -> void:
 	if ended:
@@ -211,7 +219,9 @@ func reset() -> void:
 		item.collision_layer = 1
 	configure_doors()
 	apply_power()
-	get_node("PowerPanel/FuseIndicator").hide()
+	var fuse_indicator := get_node_or_null("PowerPanel/FuseIndicator")
+	if fuse_indicator:
+		fuse_indicator.hide()
 
 func apply_power() -> void:
 	for light in power_lights:
@@ -324,7 +334,9 @@ func build_world() -> void:
 func make_navigation() -> NavigationRegion3D:
 	return preload("res://scripts/enemy/hospital_navigation.gd").new()
 func make_enemy() -> CharacterBody3D:
-	return preload("res://scripts/enemy/patient.gd").new()
+	var patient = preload("res://scripts/enemy/patient.gd").new()
+	patient.game = self
+	return patient
 func make_director() -> Node:
 	return preload("res://scripts/horror/director.gd").new()
 func document_total() -> int:

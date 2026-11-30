@@ -1,6 +1,13 @@
 extends Node
 ## Only one current gameplay scene. Inactive chapter paths are strings, not preloads.
 const TITLES=['The Awakening','The Surgery','The Forgotten','Project Midnight','Before Sunrise']
+const REVELATIONS=[
+ 'The exit leads inward. Surgical isolation is sealed. Your wristband reads 013; this evacuation route was built to return you to the experiment.',
+ 'The emergency stairs descend instead of reaching the street. Below them, refrigeration units still hold a night-shift intake for subject 013.',
+ 'The maintenance tunnel ends at a restricted elevator. Its destination is marked PROJECT MIDNIGHT / NEURAL OBSERVATION.',
+ 'The containment lift opens toward the surface. Dawn is visible through a cracked service exit; the research decision will follow you out.',
+ 'The service route reaches the hospital roof as the first light breaks.'
+]
 const Store=preload('res://scripts/campaign/campaign_store.gd')
 var storage=Store.new()
 var state: Dictionary={}
@@ -94,7 +101,7 @@ func complete_chapter() -> void:
  if int(state.current)<5 and int(state.current)+1 not in state.unlocked:state.unlocked.append(int(state.current)+1)
  storage.save(state)
  game.session.ui.clear('CHAPTER COMPLETE / '+TITLES[int(state.current)-1],'chapter_complete')
- game.session.ui.label('The exit leads inward. Surgical isolation is still sealed. Your wristband reads 013: this evacuation route was built to return you to the experiment.',20)
+ game.session.ui.label(REVELATIONS[int(id)-1],20)
  game.session.ui.label('Active time %02d:%02d / Records %d / Scares %d' % [int(game.session.elapsed)/60,int(game.session.elapsed)%60,game.session.inventory.documents_found(),game.session.director.event_count])
  var next=int(state.current)+1
  game.session.ui.button('Enter '+TITLES[next-1],func():load_chapter(next)) if next<=5 and available(next) else game.session.ui.label('The next department is not implemented in this checkpoint. Campaign progress is retained.')
