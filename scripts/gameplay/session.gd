@@ -74,6 +74,7 @@ func _ready() -> void:
 	objective_guide.hint_given.connect(func(): main.update_hud())
 	cinematic_intro = CinematicIntro.new()
 	cinematic_intro.name = "CinematicIntro"
+	cinematic_intro.main = main
 	add_child(cinematic_intro)
 	# Set chapter for objective guide
 	var chapter_id = int(main.get_meta("chapter_id", 1))
@@ -82,9 +83,17 @@ func _ready() -> void:
 	narration.main = main
 	narration.feedback = feedback
 	add_child(narration)
+	narration.subtitle_changed.connect(func(text: String):
+		if is_instance_valid(main.mvp) and is_instance_valid(main.mvp.interface.subtitle):
+			main.mvp.interface.subtitle.text = text if main.mvp.subtitles else ""
+	)
 	journal = StoryJournal.new()
 	add_child(journal)
 	journal.set_chapter(chapter_id)
+	var journal_menu = main.find_child("JournalMenu", true, false)
+	if journal_menu:
+		journal_menu.game = main
+		journal_menu.journal = journal
 	# Set difficulty on objective guide if available
 	var difficulty_name = main.mvp.difficulty if main and main.mvp and "difficulty" in main.mvp else "Normal"
 	objective_guide.difficulty = difficulty_name
@@ -128,6 +137,11 @@ func objective() -> String:
 func collect(id: String) -> bool:
 	if not inventory.add(id):
 		return false
+	if Catalog.is_document(id):
+		var document_summaries = preload("res://scripts/ui/document_summaries.gd").new()
+		document_summaries.add_to_journal(journal, id)
+		document_summaries.queue_narration(narration, id)
+		journal.add_evidence(Catalog.document(id).get("name", id))
 	collected_total += 1
 	if main.mvp and id in ["battery","medkit","fuse"]: main.mvp.stats.resources+=1
 	notify("Collected: "+Catalog.definition(id).name)
@@ -371,6 +385,7 @@ func make_director() -> Node:
 func add_hollow_nurse() -> void:
 	var ghost = preload("res://scripts/enemy/hollow_nurse.gd").new()
 	ghost.name = "HollowNurse"
+	ghost.main = main
 	ghost.position = Vector3(0, 1.5, -15)
 	add_child(ghost)
 func document_total() -> int:

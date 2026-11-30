@@ -19,6 +19,7 @@ var chapter_id := 1
 # Encounter tracking
 var encounters_seen := []
 var last_encounter_time := 0.0
+var whisper_index := 0
 
 # Ghost appearance states
 var is_visible := false
@@ -50,16 +51,13 @@ var encounter_designs = {
 
 func _ready() -> void:
 	name = "HollowNurse"
-
-	# Get main node safely
-	var root = get_tree()
-	if not root or not root.root or root.root.get_child_count() == 0:
-		push_error("HollowNurse: Unable to access main node")
-		return
-
-	main = root.root.get_child(0)
-	player = main.player if main and "player" in main else null
 	session = get_parent()
+	if not is_instance_valid(main) and is_instance_valid(session):
+		main = session.get("main")
+	player = main.player if is_instance_valid(main) and "player" in main else null
+	if not is_instance_valid(main) or not is_instance_valid(player):
+		push_error("HollowNurse: Session did not provide a game and player")
+		return
 
 	# Get chapter ID
 	chapter_id = int(main.get_meta("chapter_id", 1))
@@ -220,23 +218,16 @@ func whisper_to_player() -> void:
 		"I tried to stop it...",
 	]
 
-	var whisper = whispers[randi() % whispers.size()]
-	emit_whisper(whisper)
+	var selected := randi() % whispers.size()
+	var whisper: String = whispers[selected]
+	emit_whisper(whisper, "ghost_%d" % (selected + 1))
 
 	await get_tree().create_timer(randf_range(5.0, 10.0)).timeout
 	current_state = "observing"
 
-func emit_whisper(text: String) -> void:
-	# Create audio and subtitle for whisper
-	var audio = AudioStreamPlayer3D.new()
-	audio.bus = "Enemy"  # Use existing enemy audio bus
-	add_child(audio)
-
-	# Subtitle
-	print("[Ghost whispers: %s]" % text)
-
-	await get_tree().create_timer(2.0).timeout
-	audio.queue_free()
+func emit_whisper(text: String, clip_id: String = "") -> void:
+	if is_instance_valid(session) and is_instance_valid(session.narration):
+		session.narration.queue_narration(text, "ghost", 2.5, clip_id, self)
 
 func trigger_hallucination() -> void:
 	# Psychological effect - visual distortion

@@ -18,8 +18,10 @@ You wake in an abandoned hospital at midnight with fragmented memories and no wa
 
 **Midnight Hospital** is a first-person psychological survival horror game built with Godot and GDScript. Navigate a hostile environment, solve environmental puzzles, evade intelligent enemies and uncover the hospital's secrets through five interconnected chapters. Your choices determine which of four distinct endings you experience.
 
-**Currently Available:** v0.6.1 (Original Hospital Chapter)  
-**Coming in v1.0:** Complete Five-Chapter Campaign with Multiple Endings
+**Currently Available:** v1.0.0 (Five-Chapter Campaign)
+**In Development:** v1.1.0 — *The Haunting* (unpublished candidate on `feature/v1.1-the-haunting`)
+
+The Play Online link serves the published v1.0.0 campaign. The screenshots below are archived captures from the earlier v0.6.1 build. The v1.1.0 storytelling additions remain under integration and release testing and are not part of the public build.
 
 ---
 
@@ -282,20 +284,21 @@ Then open `http://127.0.0.1:8060/Midnight-Hospital/`
 
 ## Testing & Validation
 
-Midnight Hospital undergoes rigorous automated and manual testing:
+Midnight Hospital uses automated engine and browser checks. Manual acceptance testing is tracked separately in [VALIDATION.md](VALIDATION.md):
 
 ### Automated Validation
-- **422 Native Gameplay Assertions** covering all systems (environment, enemies, puzzles, audio, saves, accessibility)
-- **29 Browser Scenarios** for Chapter 1 on Chrome 158+
+- **422 Existing Native Gameplay Assertions** covering established gameplay systems
+- **29 Historical Browser Scenarios** for the public v0.6.1 Chapter 1 build on Chrome 158+
+- **62 v1.1 Regression Assertions** for guidance, summaries, narration resources, journal integration and Hollow Nurse scene behavior
 - **Parser & Runtime Validation** for GDScript compilation
 - **Resource Integrity Checks** for missing/broken assets
 
-### Manual Testing
-- Full campaign playthrough across all chapters
-- Audio mix and psychological pacing review
-- Cross-browser compatibility testing
-- Accessibility settings validation
-- Performance profiling on consumer hardware
+### Manual Acceptance Still Required
+- Full campaign playthrough across all chapters and endings
+- Verify narration is audible, intelligible, properly licensed and skippable
+- Verify supernatural encounters and chapter introductions in game
+- Cross-browser compatibility and accessibility review
+- Current-candidate performance profiling on consumer hardware
 
 ### Continuous Integration
 GitHub Actions automatically validates on every commit:
@@ -405,8 +408,9 @@ The game and its source code are provided for:
 
 ## Roadmap
 
-**v0.6.1** ✅ — Original hospital chapter with The Patient enemy and core mechanics  
-**v1.0** 🎯 — Complete five-chapter campaign with multiple endings (pending final approval)  
+**v0.6.1** ✅ — Original hospital chapter checkpoint
+**v1.0.0** ✅ — Public five-chapter campaign with multiple endings
+**v1.1.0 The Haunting** ⏳ — Storytelling and supernatural polish candidate; validation and audio provenance remain open
 **Future** — Additional chapters, expanded story, desktop releases, additional platforms
 
 ---

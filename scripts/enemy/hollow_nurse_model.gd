@@ -105,9 +105,16 @@ func reset_pose() -> void:
 
 func vanish() -> void:
 	var tween = create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 1.0)
+	tween.tween_method(_set_ghost_alpha, material_ghost.albedo_color.a, 0.0, 1.0)
 
 func manifest() -> void:
-	modulate.a = 0.0
+	_set_ghost_alpha(0.0)
 	var tween = create_tween()
-	tween.tween_property(self, "modulate:a", 1.0, 0.5)
+	tween.tween_method(_set_ghost_alpha, 0.0, 0.75, 0.5)
+
+func _set_ghost_alpha(alpha: float) -> void:
+	if not is_instance_valid(material_ghost):
+		return
+	var color := material_ghost.albedo_color
+	color.a = clampf(alpha, 0.0, 1.0)
+	material_ghost.albedo_color = color

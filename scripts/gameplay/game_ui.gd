@@ -131,11 +131,13 @@ func select_item(id: String) -> void:
 	button("Back to inventory",inventory)
 
 func document(id: String, from_inventory: bool = false) -> void:
-	clear(Catalog.document(id).name.to_upper(),"document")
+	var source := Catalog.document(id)
+	var summary := preload("res://scripts/ui/document_summaries.gd").new().get_summary(id)
+	clear(source.name.to_upper(),"document")
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(590,350)
 	column.add_child(scroll)
-	var body := label(Catalog.document(id).text,20,scroll)
+	var body := label("SUMMARY\n" + summary.summary + "\n\nFULL RECORD\n" + source.text,18,scroll)
 	body.custom_minimum_size.x = 570
 	button("Back to inventory" if from_inventory else "Close record [Esc]",inventory if from_inventory else close)
 

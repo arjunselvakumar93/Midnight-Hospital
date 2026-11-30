@@ -12,8 +12,10 @@ var played := false
 var intro_skipped := false
 
 func _ready() -> void:
-	main = get_tree().root.get_child(0)
-	if main and main.mvp:
+	call_deferred("_initialize_intro")
+
+func _initialize_intro() -> void:
+	if is_instance_valid(main) and "mvp" in main:
 		mvp = main.mvp
 		controller = mvp
 
@@ -42,7 +44,8 @@ func play_intro() -> void:
 	]
 
 	# Display narrative subtitles with narration
-	for text in subtitles:
+	for index in range(subtitles.size()):
+		var text: String = subtitles[index]
 		if not (is_instance_valid(mvp) and mvp.intro_active):
 			return
 
@@ -54,7 +57,7 @@ func play_intro() -> void:
 
 		# Queue narration if available
 		if main and main.session and main.session.narration:
-			main.session.narration.queue_narration(text, "narrator", duration)
+			main.session.narration.queue_narration(text, "narrator", duration, "intro_%d" % (index + 1))
 
 		await get_tree().create_timer(duration).timeout
 

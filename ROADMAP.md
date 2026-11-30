@@ -11,7 +11,7 @@
 - [x] Phase 5: horror director, spatial audio, tension and original atmosphere/Patient refinements accepted and merged through PR #4 with regular ancestry; milestone v0.5.0.
 - [x] Phase 6: opening/menu, difficulty, validated checkpoints, accessibility, HUD/outcomes and hints accepted and merged through retargeted PR #5; milestone v0.6.0.
 - [x] Phase 6.1: room-aware furniture culling, mipmaps, bounded audio work, quality selection/persistence fixes and actual render-dimension validation accepted and merged through retargeted PR #6; milestone v0.6.1. Integrated validation/deployment passed and the public game was verified.
-- [x] Phase 7: five-chapter campaign with earned endings implemented and validated on `feature/phase-7-game-expansion`. All 422 gameplay assertions pass. Ready for v1.0 release pending manual playthrough approval.
+- [x] Phase 7: five-chapter campaign with earned endings implemented and validated on `feature/phase-7-game-expansion`. All 422 gameplay assertions pass. Released as v1.0.0 and deployed to GitHub Pages.
 
 Phases 3 and 4 are approved and merged into main. Both historical feature branches are preserved. All 182 checks were rerun on integrated main. Phases 5, 6 and 6.1 were subsequently approved and merged in order; source branches and ancestry are preserved.
 
@@ -23,7 +23,7 @@ Phases 3 and 4 are approved and merged into main. Both historical feature branch
 - [x] Prominent Play Online link/badge added after public deployment verification.
 - [ ] Further ordinary-browser audio-quality, cold-start and sustained-performance review; Firefox/Safari and macOS coverage.
 
-The v0.6.1 production game is published on GitHub Pages after successful integrated validation. Local and CI native coverage is 289 assertions; Chrome has 29 regression scenarios and Edge has 16 platform scenarios. Draw calls fell about 31% in the measured reception view, but no final controlled FPS gain is established. Cold shader preparation, sustained performance, human mix/pacing and unavailable-platform review remain open. The public v0.6.1 checkpoint predates Phase 7; expansion progress is tracked below.
+The v1.0.0 campaign is published on GitHub Pages. The v0.6.1 checkpoint had 289 native assertions; Chrome had 29 regression scenarios and Edge had 16 platform scenarios. Draw calls fell about 31% in the measured reception view, but no final controlled FPS gain is established. Cold shader preparation, sustained performance, human mix/pacing and unavailable-platform review remain open.
 
 ## Phase 7 expansion branch
 
@@ -43,3 +43,19 @@ The v0.6.1 production game is published on GitHub Pages after successful integra
 - Godot engine diagnostics: Non-fatal RID/ObjectDB leaks at shutdown (no gameplay impact)
 
 Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapters 1–5 load independently. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. Manual human playthrough, audio mix review, cross-browser testing (Firefox/Safari) and performance validation on consumer hardware remain for pre-release approval.
+
+## v1.1.0 The Haunting recovery candidate
+
+- [x] Recover the existing `feature/v1.1-the-haunting` work without restarting the implementation.
+- [x] Fix the opening cinematic's root-node lookup and defer initialization until the run controller exists.
+- [x] Fix Hollow Nurse ownership so it binds to its chapter's game and player instead of the Campaign autoload.
+- [x] Fix the ghost fade to animate its alpha material instead of a nonexistent `Node3D.modulate` property.
+- [x] Remove two mislabeled WAV files that had `.ogg` extensions and failed Godot import.
+- [x] Add 62 v1.1 regression assertions for hints, journal summaries, narration resource mapping, journal integration and Hollow Nurse scene/encounter behavior.
+- [ ] Generate and license-clear the remaining opening, chapter, document, ghost and ending speech clips; verify audible playback and volume/skip behavior.
+- [ ] Verify first encounter timing, all ten supernatural encounters, chapter-specific cinematics, four ending presentations and v1.0 save migration in full playthroughs.
+- [ ] Run Web exports and browser scenarios for Chapters 2–5, including narration, ghost rendering, transitions, persistence and all endings.
+- [ ] Capture and inspect current candidate gameplay screenshots; measure startup/FPS/build size on the documented reference hardware.
+- [ ] Complete manual campaign review and obtain approval before merging or releasing v1.1.0.
+
+The recovery run passed all 422 existing gameplay assertions plus 62 focused v1.1 assertions using Godot 4.7.2. Import and headless runtime validation passed with the writable test profile. The branch still has only two existing narration WAVs; their redistribution rights and audible quality have not been verified. See the latest entry in VALIDATION.md. Public main and release tags are unchanged by this candidate.

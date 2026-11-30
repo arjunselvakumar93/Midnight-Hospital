@@ -17,6 +17,7 @@ var close_button: Button
 func _ready() -> void:
 	name = "JournalMenu"
 	layer = 50
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	# Create UI structure
 	root = Control.new()
@@ -69,9 +70,12 @@ func _ready() -> void:
 		nav_hbox.add_child(btn)
 
 	# Content area
+	var content_scroll := ScrollContainer.new()
+	content_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vbox.add_child(content_scroll)
 	content = VBoxContainer.new()
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vbox.add_child(content)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content_scroll.add_child(content)
 
 	# Close button
 	close_button = Button.new()
@@ -183,14 +187,13 @@ func show_evidence() -> void:
 func open_journal() -> void:
 	if not is_visible:
 		is_visible = true
+		refresh_content()
 		show()
-		get_tree().paused = true
 
 func close_journal() -> void:
 	if is_visible:
 		is_visible = false
 		hide()
-		get_tree().paused = false
 
 func get_chapter_name(chapter: int) -> String:
 	var names = {

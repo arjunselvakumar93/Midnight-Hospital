@@ -86,6 +86,8 @@ func begin_new(id: String, opening: bool = true) -> void:
 		main.resume()
 
 func finish_intro() -> void:
+	if is_instance_valid(main) and is_instance_valid(main.session) and is_instance_valid(main.session.narration):
+		main.session.narration.skip_current_narration()
 	intro_active=false; interface.opening.hide(); main.session.ui.mode=""
 	main.session.feedback.voice.bus="Sound effects"
 	main.resume()

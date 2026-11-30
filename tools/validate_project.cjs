@@ -19,10 +19,17 @@ const entries = [
   { name: 'phase7d', args: ['--script', 'tests/phase7d_lab.gd'], count: 18 },
   { name: 'phase7e', args: ['--script', 'tests/phase7e_finale.gd'], count: 17 },
   { name: 'phase7f', args: ['--script', 'tests/phase7f_campaign.gd'], count: 13 },
+  { name: 'v11-regression', args: ['--script', 'tests/v11_regression.gd'], count: 62 },
 ];
+const selected = process.env.VALIDATION_FILTER;
+const runEntries = selected ? entries.filter(entry => selected.split(',').includes(entry.name)) : entries;
+if (selected && runEntries.length !== selected.split(',').length) {
+  console.error('VALIDATION_FILTER includes an unknown suite name');
+  process.exit(2);
+}
 fs.mkdirSync(path.join(root, '.tools', 'validation'), { recursive: true });
 const results = [];
-for (const entry of entries) {
+for (const entry of runEntries) {
   const result = spawnSync(godot, ['--headless', '--path', root, ...entry.args], {
     cwd: root, encoding: 'utf8', timeout: 150000,
     env: { ...process.env, GODOT_SILENCE_ROOT_WARNING: '1' }, maxBuffer: 8 * 1024 * 1024,
