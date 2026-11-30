@@ -4,7 +4,8 @@ const ITEMS={
  'surgical_card':{'name':'Sterile access badge','icon':'ID','description':'Surgical storage authorization.','unique':true,'chapter':2},
  'sterile_key':{'name':'Stairwell isolation key','icon':'KEY','description':'Release the emergency stair after restoring surgical power.','unique':true,'chapter':2},
 	'morgue_service_key':{'name':'Morgue service key','icon':'KEY','description':'Unlock the generator and maintenance access.','unique':true,'chapter':3},
-	'neural_clearance':{'name':'Neural lab clearance','icon':'ID','description':'Authorize access to the lower observation wing.','unique':true,'chapter':4}}
+	'neural_clearance':{'name':'Neural lab clearance','icon':'ID','description':'Authorize access to the lower observation wing.','unique':true,'chapter':4},
+	'surface_key':{'name':'Surface lift key','icon':'KEY','description':'Unlock the last elevator to the surface.','unique':true,'chapter':5}}
 
 const DOCUMENTS={
  'surgery_order':{'name':'Surgical preparation order','chapter':2,'text':'SURGICAL PREPARATION / STERILE TRANSFER\nRead this before taking the sterile badge from reception. Prime VENTILATION in Theatre A before starting PERFUSION in Theatre B. Never reverse the order.\nRecovery has lost its last patient. Its monitor still counts a pulse.'},
@@ -15,7 +16,10 @@ const DOCUMENTS={
 	'morgue_audio_log':{'name':'Acoustic observation log','chapter':3,'text':'PROJECT MIDNIGHT / AUDITORY RESPONSE\nSubject 013 has an inconsistent visual response. Low speech is missed; running, metal impacts and operating machinery produce immediate orientation.\nThe signal decays behind the insulated chamber doors. Crouched movement fell below the observed threshold. The Listener searched the last noise location, then returned to its route.'},
 	'lab_protocol':{'name':'Neural isolation protocol','chapter':4,'text':'PROJECT MIDNIGHT / CONTAINMENT PROCEDURE\nGround the patient cradle first, route the carrier signal second, close containment last. A reversed phase causes feedback in the observation corridor. Do not use the staff code from the evacuation memo.'},
 	'lab_transcript':{'name':'Observation transcript 013','chapter':4,'text':'NIGHT 41 / SUBJECT 013\nThe waking patient and the unresponsive body share one autobiographical memory. They are not copies and not separate subjects. The two states alternate around the same neural signal. The Listener was an early observer; it follows disturbances but cannot identify a quiet person.'},
-	'lab_audit':{'name':'Ethics review / suppressed','chapter':4,'text':'RESEARCH ETHICS BOARD / WITHHELD\nThe board did not authorize a second induced state. The director continued after the first adverse event and ordered the original intake ledger sealed. If the archive is preserved, include the consent ledger and the complete adverse-event timeline.'}}
+	'lab_audit':{'name':'Ethics review / suppressed','chapter':4,'text':'RESEARCH ETHICS BOARD / WITHHELD\nThe board did not authorize a second induced state. The director continued after the first adverse event and ordered the original intake ledger sealed. If the archive is preserved, include the consent ledger and the complete adverse-event timeline.'},
+	'final_protocol':{'name':'Surface evacuation protocol','chapter':5,'text':'NORTH SERVICE LIFT / MANUAL OVERRIDE\nThe elevator needs its lower service key and a local power reset. The old intercom still reaches the street relay, but the transmission channel is one-way.'},
+	'final_evidence':{'name':'Project Midnight master record','chapter':5,'text':'PROJECT MIDNIGHT / FINAL NIGHT\nThe subject never left the hospital. The procedure created alternating states within one patient; every department treated a consequence as a new case. Whatever leaves this building must include the original consent ledger.'},
+	'consent_ledger':{'name':'Original consent ledger','chapter':5,'text':'INTAKE / SUBJECT 013\nNo consent for induced-state testing appears under either name. The director signed the midnight transfer after the ethics board suspended the study. This was the first document they tried to erase.'}}
 static func definition(id: String) -> Dictionary:
  if DOCUMENTS.has(id):return {'name':DOCUMENTS[id].name,'icon':'FILE','description':'Collected department record. Select to read.','unique':true,'document':true,'chapter':DOCUMENTS[id].chapter}
  return ITEMS.get(id,{})

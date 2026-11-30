@@ -100,6 +100,15 @@ func complete_chapter() -> void:
   if game.session.inventory.count(item)>0:state.supplies[item]=game.session.inventory.count(item)
  if int(state.current)<5 and int(state.current)+1 not in state.unlocked:state.unlocked.append(int(state.current)+1)
  storage.save(state)
+ if int(state.current)==5:
+  var ending=game.session.resolve_ending(state.decisions.get('research',''),state.decisions.get('evacuation','leave'))
+  if ending not in state.endings:state.endings.append(ending)
+  storage.save(state)
+  game.session.ui.clear('BEFORE SUNRISE / '+ending.to_upper(),'chapter_complete')
+  game.session.ui.label({'Disclosure':'The complete record reaches the public relay. Sirens turn toward the hospital as dawn breaks.','Containment':'The service wing seals behind you. The experiment ends here, but no one outside will know why.','Quiet escape':'You leave without carrying the record. The hospital keeps its account of the night.','Unanswered truth':'You escape with fragments. The original truth remains buried in the hospital archive.'}.get(ending,''),20)
+  game.session.ui.label('Records %d / Scares %d' % [game.session.inventory.documents_found(),game.session.director.event_count])
+  game.session.ui.button('Campaign menu',func():game.mvp.return_menu())
+  return
  game.session.ui.clear('CHAPTER COMPLETE / '+TITLES[int(state.current)-1],'chapter_complete')
  game.session.ui.label(REVELATIONS[int(id)-1],20)
  game.session.ui.label('Active time %02d:%02d / Records %d / Scares %d' % [int(game.session.elapsed)/60,int(game.session.elapsed)%60,game.session.inventory.documents_found(),game.session.director.event_count])

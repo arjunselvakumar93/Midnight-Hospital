@@ -50,7 +50,9 @@ func perform(item:Node) -> String:
 		if inventory.count("lab_transcript")==0 or inventory.count("lab_audit")==0:return "The review is incomplete without the observation transcript and audit."
 		flags.decision_made=true;flags.archive_preserved=id=="archive";flags.exit_authorized=true
 		var campaign=get_node_or_null("/root/Campaign")
-		if campaign and campaign.mode=="campaign":campaign.state.decisions["research"]="expose" if id=="archive" else "destroy"
+		if campaign and campaign.mode=="campaign":
+			campaign.state.decisions["research"]="expose" if id=="archive" else "destroy"
+			campaign.storage.save(campaign.state)
 		get_door("Room7").set_locked(false);get_door("Emergencyexit").set_locked(false)
 		notify("The record is preserved for disclosure." if id=="archive" else "The record is erased. The patient signal remains contained.")
 		return ""

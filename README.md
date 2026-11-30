@@ -100,7 +100,7 @@ For browser regression, export the separate `Web Test` preset to `build/web-test
 | v0.5.0 | Horror direction, spatial audio and atmosphere integrated |
 | v0.6.0 | Playable MVP, saves, difficulty and accessibility integrated |
 | v0.6.1 | Rendering/audio optimization and release fixes integrated |
-| Phase 7 | Campaign architecture and Chapters 2–4 implemented on an unpublished feature branch |
+| Phase 7 | Five-chapter campaign and earned endings implemented on an unpublished feature branch |
 
 See [ROADMAP.md](ROADMAP.md), [the playtest route](docs/PLAYTEST.md) and [asset provenance](docs/ASSETS.md). Keep main stable, use feature branches and PRs, and obtain approval before future merges/publication.
 
@@ -108,4 +108,4 @@ All current game art and synthesized audio are original procedural work. Whisper
 
 ## Phase 7 expansion candidate
 
-The feature/phase-7-game-expansion branch is an unpublished campaign candidate. Its architecture preserves the original v0.6.1 demo slot, and separate Surgery, Morgue and Project Midnight chapters have their own scenes, objectives, puzzles, evidence and checkpoint rules. The Morgue introduces The Listener; the laboratory advances the evidence story to a documented disclosure-or-erasure decision. Chapters 1–4 pass 392 native gameplay assertions plus import/runtime validation. Phase 7C’s branch CI also passed the existing Chapter 1 Chromium regression and Web export. Later-chapter browser review, Chapter 5, whole-campaign playthrough and manual gameplay approval remain pending. The Play Online link continues serving the approved v0.6.1 game.
+The feature/phase-7-game-expansion branch is an unpublished campaign candidate. It adds the Surgery, Morgue, Project Midnight laboratory and final surface route, with chapter-specific evidence, puzzles and checkpoint rules. The campaign concludes with earned disclosure, containment, quiet escape or unanswered-truth outcomes based on the saved research and evacuation choices. Chapters 1–5 pass 409 native gameplay assertions plus import/runtime validation. Phase 7C’s branch CI passed the earlier 374-check build and existing Chapter 1 Chromium regression; later chapters and the 7D/7E candidate have not yet passed branch CI or browser gameplay testing. Whole-campaign playthrough and manual gameplay approval remain pending. The Play Online link continues serving the approved v0.6.1 game.
