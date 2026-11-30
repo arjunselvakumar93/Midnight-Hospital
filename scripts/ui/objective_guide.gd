@@ -1,6 +1,7 @@
 extends Node
 ## Improved objective system for v1.1.0
 ## Provides clear, progressive guidance without spoiling puzzles
+## Difficulty-aware hint timing for Story, Normal, Nightmare
 
 signal objective_changed
 signal hint_given
@@ -10,6 +11,15 @@ var objective_history := []
 var hint_level := 0  # 0=no hint, 1=general, 2=specific, 3=solution
 var time_since_progress := 0.0
 var chapter := 1
+var difficulty := "Normal"
+var paused_at := 0.0
+
+# Difficulty-specific hint thresholds (in seconds)
+var hint_thresholds = {
+	"Story": [30, 60, 120],      # Gentle hints quickly
+	"Normal": [90, 180, 300],    # Standard difficulty
+	"Nightmare": [300, 600, 1000] # Minimal auto-hints
+}
 
 var objectives = {
 	1: [
@@ -121,17 +131,24 @@ var hints = {
 func _ready() -> void:
 	add_to_group("ui")
 
-func _process(_delta: float) -> void:
-	time_since_progress += _delta
+func _process(delta: float) -> void:
+	# Don't count time when paused
+	if get_tree().paused or paused_at > 0:
+		return
 
-	# Auto-hint progression
-	if time_since_progress > 180.0 and hint_level == 0:  # 3 minutes
+	time_since_progress += delta
+
+	# Get thresholds for current difficulty
+	var thresholds = hint_thresholds.get(difficulty, hint_thresholds["Normal"])
+
+	# Auto-hint progression based on difficulty
+	if hint_level == 0 and time_since_progress > thresholds[0]:
 		hint_level = 1
 		hint_given.emit()
-	elif time_since_progress > 360.0 and hint_level == 1:  # 6 minutes
+	elif hint_level == 1 and time_since_progress > thresholds[1]:
 		hint_level = 2
 		hint_given.emit()
-	elif time_since_progress > 600.0 and hint_level == 2:  # 10 minutes
+	elif hint_level == 2 and time_since_progress > thresholds[2]:
 		hint_level = 3
 		hint_given.emit()
 
@@ -181,3 +198,12 @@ func set_chapter(new_chapter: int) -> void:
 	var chapter_objectives = objectives.get(chapter, [])
 	if not chapter_objectives.is_empty():
 		set_objective(chapter_objectives[0])
+
+func set_difficulty(diff: String) -> void:
+	if diff in hint_thresholds:
+		difficulty = diff
+	else:
+		difficulty = "Normal"
+	# Reset hint progress when difficulty changes
+	hint_level = 0
+	time_since_progress = 0.0

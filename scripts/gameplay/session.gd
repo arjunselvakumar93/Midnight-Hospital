@@ -7,6 +7,7 @@ const GameUI = preload("res://scripts/gameplay/game_ui.gd")
 const ObjectiveGuide = preload("res://scripts/ui/objective_guide.gd")
 const CinematicIntro = preload("res://scripts/ui/cinematic_intro.gd")
 const NarrationSystem = preload("res://scripts/ui/narration_system.gd")
+const StoryJournal = preload("res://scripts/ui/story_journal.gd")
 var main: Node
 var inventory = Inventory.new()
 var ui: CanvasLayer
@@ -14,6 +15,7 @@ var feedback: Node
 var objective_guide: Node
 var cinematic_intro: Node
 var narration: Node
+var journal: Node
 var flags: Dictionary = {}
 var elapsed := 0.0
 var ended := false
@@ -80,6 +82,12 @@ func _ready() -> void:
 	narration.main = main
 	narration.feedback = feedback
 	add_child(narration)
+	journal = StoryJournal.new()
+	add_child(journal)
+	journal.set_chapter(chapter_id)
+	# Set difficulty on objective guide if available
+	var difficulty_name = main.mvp.difficulty if main and main.mvp and "difficulty" in main.mvp else "Normal"
+	objective_guide.difficulty = difficulty_name
 	add_hollow_nurse()
 
 func _process(delta: float) -> void:
