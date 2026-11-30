@@ -156,6 +156,8 @@ func update_hud() -> void:
 	hud.text="HEALTH %03d   /   STAMINA %03d   /   TORCH %03d%%" % [player.health,player.stamina,player.battery]
 	if session:
 		hud.text += "\n"+session.objective()
+		if mvp and mvp.hints and session.objective_guide and session.objective_guide.hint_level > 0:
+			hud.text += "\n[Hint: " + session.objective_guide.get_hint() + "]"
 		if session.notification_time>0: hud.text += "\n"+session.notice
 	hud.modulate=Color(1,0.7,0.65) if player.health<35 else Color(0.82,0.9,0.86)
 

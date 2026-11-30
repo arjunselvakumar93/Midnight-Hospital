@@ -4,10 +4,12 @@ const Catalog = preload("res://scripts/gameplay/catalog.gd")
 const Inventory = preload("res://scripts/gameplay/inventory.gd")
 const WorldItem = preload("res://scripts/gameplay/world_interactable.gd")
 const GameUI = preload("res://scripts/gameplay/game_ui.gd")
+const ObjectiveGuide = preload("res://scripts/ui/objective_guide.gd")
 var main: Node
 var inventory = Inventory.new()
 var ui: CanvasLayer
 var feedback: Node
+var objective_guide: Node
 var flags: Dictionary = {}
 var elapsed := 0.0
 var ended := false
@@ -60,6 +62,11 @@ func _ready() -> void:
 	director = make_director()
 	director.game = self
 	add_child(director)
+	objective_guide = ObjectiveGuide.new()
+	objective_guide.name = "ObjectiveGuide"
+	add_child(objective_guide)
+	objective_guide.hint_given.connect(func(): main.update_hud())
+	add_hollow_nurse()
 
 func _process(delta: float) -> void:
 	if main.player.active and not ended:
@@ -339,5 +346,10 @@ func make_enemy() -> CharacterBody3D:
 	return patient
 func make_director() -> Node:
 	return preload("res://scripts/horror/director.gd").new()
+func add_hollow_nurse() -> void:
+	var ghost = preload("res://scripts/enemy/hollow_nurse.gd").new()
+	ghost.name = "HollowNurse"
+	ghost.position = Vector3(0, 1.5, -15)
+	add_child(ghost)
 func document_total() -> int:
 	return 8
