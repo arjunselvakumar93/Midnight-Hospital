@@ -1,21 +1,52 @@
 extends Node3D
 ## The Hollow Nurse - Supernatural ghost entity for v1.1.0
 ## Different from physical enemies: observes, manifests, whispers, misleads
+## Supports 10 chapter-specific encounter designs
 
 const HollowNurseModel = preload("res://scripts/enemy/hollow_nurse_model.gd")
 var main: Node
 var player: Node3D
+var session: Node
 var can_manifest := true
 var manifestation_cooldown := 15.0
 var current_state := "dormant"
 var manifestations := 0
-var max_manifestations_per_session := 7
+var max_manifestations_per_session := 10
 var model: Node3D
 var time_alive := 0.0
+var chapter_id := 1
+
+# Encounter tracking
+var encounters_seen := []
+var last_encounter_time := 0.0
 
 # Ghost appearance states
 var is_visible := false
 var appears_in_viewport := false
+
+# Encounter designs per chapter
+var encounter_designs = {
+	1: [
+		{"type": "corridor_end", "location": Vector3(5, 1.5, -15), "duration": 2.0, "trigger_distance": 20.0},
+		{"type": "window_watcher", "location": Vector3(-6, 2.0, -18), "duration": 2.5, "trigger_distance": 15.0},
+		{"type": "room_observer", "location": Vector3(2, 1.5, -14), "duration": 2.0, "trigger_distance": 12.0},
+	],
+	2: [
+		{"type": "surgical_light", "location": Vector3(0, 2.5, -5), "duration": 3.0, "trigger_distance": 18.0},
+		{"type": "equipment_malfunction", "location": Vector3(1, 1.8, -6), "duration": 2.5, "trigger_distance": 16.0},
+	],
+	3: [
+		{"type": "corridor_crossing", "location": Vector3(5, 1.5, -12), "duration": 2.0, "trigger_distance": 20.0},
+		{"type": "cold_storage_whisper", "location": Vector3(-4, 1.5, -8), "duration": 2.5, "trigger_distance": 10.0},
+	],
+	4: [
+		{"type": "observation_chamber", "location": Vector3(0, 2.0, -10), "duration": 3.0, "trigger_distance": 15.0},
+		{"type": "memory_reveal", "location": Vector3(2, 1.5, -9), "duration": 2.5, "trigger_distance": 12.0},
+	],
+	5: [
+		{"type": "final_encounter", "location": Vector3(0, 1.5, -20), "duration": 4.0, "trigger_distance": 25.0},
+	],
+}
 
 func _ready() -> void:
 	name = "HollowNurse"
@@ -28,6 +59,10 @@ func _ready() -> void:
 
 	main = root.root.get_child(0)
 	player = main.player if main and "player" in main else null
+	session = get_parent()
+
+	# Get chapter ID
+	chapter_id = int(main.get_meta("chapter_id", 1))
 
 	# Create visual model
 	model = Node3D.new()
@@ -69,20 +104,52 @@ func _physics_process(delta: float) -> void:
 			whisper_to_player()
 
 func check_activation(distance: float) -> void:
-	# Ghost activates when player enters horror-appropriate context
-	if distance < 20.0 and can_manifest and manifestations < max_manifestations_per_session:
-		if randf() < 0.3:  # 30% chance per frame when in range
-			manifest()
+	# Ghost activates based on encounter designs for the current chapter
+	if not can_manifest or manifestations >= max_manifestations_per_session:
+		return
+
+	var chapter_encounters = encounter_designs.get(chapter_id, [])
+	if chapter_encounters.is_empty():
+		return
+
+	# Pick a random encounter design that hasn't been used yet
+	var available_encounters = []
+	for i in range(chapter_encounters.size()):
+		if i not in encounters_seen:
+			available_encounters.append(i)
+
+	if available_encounters.is_empty():
+		return
+
+	# Check if any available encounter should trigger
+	for encounter_idx in available_encounters:
+		var design = chapter_encounters[encounter_idx]
+		var trigger_distance = design.get("trigger_distance", 20.0)
+
+		if distance < trigger_distance and randf() < 0.1:
+			encounters_seen.append(encounter_idx)
+			last_encounter_time = time_alive
+			manifest_encounter(design)
 
 func manifest() -> void:
+	# Default manifestation without specific encounter design
+	var target_pos = calculate_manifest_position()
+	manifest_at(target_pos, 2.0, {})
+
+func manifest_encounter(design: Dictionary) -> void:
+	# Manifestation with specific encounter design
+	var location = design.get("location", Vector3.ZERO)
+	var duration = design.get("duration", 2.0)
+	manifest_at(location, duration, design)
+
+func manifest_at(position: Vector3, duration: float, design: Dictionary) -> void:
 	current_state = "manifesting"
 	manifestations += 1
 	is_visible = true
 	can_manifest = false
 
-	# Appear suddenly at calculated position
-	var target_pos = calculate_manifest_position()
-	global_position = target_pos
+	# Position the ghost
+	global_position = position
 
 	if model and is_instance_valid(model):
 		model.visible = true
@@ -91,10 +158,10 @@ func manifest() -> void:
 			if visual and visual.has_method("manifest"):
 				visual.manifest()
 
-	# Brief appearance
-	await get_tree().create_timer(2.0).timeout
+	# Brief appearance with encounter-specific duration
+	await get_tree().create_timer(duration).timeout
 
-	# Vanish if player approaches
+	# Vanish if player approaches within 5m
 	if is_instance_valid(player) and player.global_position.distance_to(global_position) > 5.0:
 		disappear()
 
