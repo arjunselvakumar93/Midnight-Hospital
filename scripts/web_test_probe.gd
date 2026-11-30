@@ -15,6 +15,7 @@ var benchmark_yaw := 0.0
 var benchmark_pitch := 0.0
 var benchmark_rotation := Vector3.ZERO
 var saved_inventory: Dictionary={}
+var ending_presentations: Array[Dictionary]=[]
 var settings_gain := -1.0
 func _ready() -> void:
 	if not OS.has_feature("web_test"):
@@ -58,6 +59,21 @@ func _process(_delta: float) -> void:
 	if is_instance_valid(target) and target.get_script() == load("res://scripts/gameplay/world_interactable.gd"):
 		result.target_opened = target.opened
 	result.viewport=[main.get_viewport().get_visible_rect().size.x,main.get_viewport().get_visible_rect().size.y]
+	result.chapter_id=int(main.get_meta("chapter_id",1))
+	result.opening_caption=main.mvp.interface.opening_caption.text if is_instance_valid(main.mvp.interface.opening_caption) else ""
+	result.objective_text=main.hud.text if is_instance_valid(main.hud) else ""
+	var journal_menu=main.find_child("JournalMenu",true,false)
+	result.journal_visible=journal_menu.is_visible if is_instance_valid(journal_menu) else false
+	result.journal_documents=game.journal.get_discovered_count() if is_instance_valid(game.journal) else 0
+	if is_instance_valid(journal_menu) and is_instance_valid(journal_menu.panel) and journal_menu.is_visible:
+		var journal_rect: Rect2=journal_menu.panel.get_global_rect()
+		result.journal_rect={"x":journal_rect.position.x,"y":journal_rect.position.y,"width":journal_rect.size.x,"height":journal_rect.size.y}
+	var ghost=game.get_node_or_null("HollowNurse")
+	result.ghost_present=is_instance_valid(ghost)
+	result.ghost_visible=ghost.is_visible if is_instance_valid(ghost) else false
+	result.ghost_manifestations=ghost.manifestations if is_instance_valid(ghost) else 0
+	result.ghost_alpha=ghost.model.get_child(0).material_ghost.albedo_color.a if is_instance_valid(ghost) and is_instance_valid(ghost.model) and ghost.model.get_child_count()>0 else 0.0
+	result.ending_presentations=ending_presentations
 	result.intro_active=main.mvp.intro_active
 	result.menu_page=main.mvp.interface.page
 	result.difficulty=main.mvp.difficulty
@@ -228,6 +244,43 @@ func run_command(command: Dictionary) -> void:
 			if Campaign:
 				var chapter: int = int(command.get("chapter",1))
 				Campaign.load_chapter(chapter,"new")
+		"campaign_unlock_all":
+			if Campaign:
+				if Campaign.state.is_empty(): Campaign.state=Campaign.storage.fresh("Normal")
+				Campaign.mode="campaign"
+				Campaign.state.unlocked=[1,2,3,4,5]
+				Campaign.state.current=1
+				Campaign.storage.save(Campaign.state)
+		"campaign_ending_screens":
+			ending_presentations.clear()
+			Campaign.game = main
+			var endings=[
+				{"research":"expose","evacuation":"route","name":"Disclosure"},
+				{"research":"expose","evacuation":"contain","name":"Containment"},
+				{"research":"destroy","evacuation":"leave","name":"Quiet escape"},
+				{"research":"expose","evacuation":"leave","name":"Unanswered truth"}
+			]
+			for ending in endings:
+				Campaign.mode="campaign"
+				Campaign.state=Campaign.storage.fresh("Story")
+				Campaign.state.unlocked=[1,2,3,4,5]
+				Campaign.state.current=5
+				Campaign.state.decisions={"research":ending.research,"evacuation":ending.evacuation}
+				var resolved: String=game.resolve_ending(ending.research,ending.evacuation)
+				game.ending_id=resolved
+				Campaign.complete_chapter()
+				var presentation: String=game.ui.column.get_child(0).text
+				ending_presentations.append({"expected":ending.name,"resolved":resolved,"shown":resolved==ending.name and presentation.contains(resolved.to_upper()),"page":game.ui.mode})
+		"ghost_manifest":
+			var ghost=game.get_node_or_null("HollowNurse")
+			if is_instance_valid(ghost):
+				ghost.reset_generation += 1
+				var target=player.global_position-player.camera.global_transform.basis.z*4.5
+				target.y=player.global_position.y
+				ghost.look_at(player.global_position+Vector3.UP)
+				ghost.manifest_encounter({"type":"web_visual_fixture","location":target,"duration":8.0})
+			else:
+				error="Hollow Nurse node is unavailable"
 		"end_chapter":
 			resume_for_fixture()
 			game.end_chapter()

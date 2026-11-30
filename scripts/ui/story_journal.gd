@@ -55,6 +55,15 @@ func set_chapter(chapter: int) -> void:
 	# Auto-add chapter entry
 	add_entry("chapter_%d" % chapter, "Chapter %d" % chapter, chapter_summaries.get(chapter, ""))
 
+func reset(chapter: int = -1) -> void:
+	entries.clear()
+	discovered_documents.clear()
+	character_notes.clear()
+	evidence_collected.clear()
+	if chapter > 0:
+		current_chapter = chapter
+	set_chapter(current_chapter)
+
 func get_summary_for_document(doc_id: String) -> String:
 	var doc = discovered_documents.get(doc_id)
 	return doc["summary"] if doc else ""

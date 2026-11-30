@@ -51,11 +51,12 @@ Recovery checkpoint: original main.tscn remains the standalone demo/default star
 - [x] Fix Hollow Nurse ownership so it binds to its chapter's game and player instead of the Campaign autoload.
 - [x] Fix the ghost fade to animate its alpha material instead of a nonexistent `Node3D.modulate` property.
 - [x] Remove two mislabeled WAV files that had `.ogg` extensions and failed Godot import.
-- [x] Add 62 v1.1 regression assertions for hints, journal summaries, narration resource mapping, journal integration and Hollow Nurse scene/encounter behavior.
-- [ ] Generate and license-clear the remaining opening, chapter, document, ghost and ending speech clips; verify audible playback and volume/skip behavior.
-- [ ] Verify first encounter timing, all ten supernatural encounters, chapter-specific cinematics, four ending presentations and v1.0 save migration in full playthroughs.
-- [ ] Run Web exports and browser scenarios for Chapters 2–5, including narration, ghost rendering, transitions, persistence and all endings.
-- [ ] Capture and inspect current candidate gameplay screenshots; measure startup/FPS/build size on the documented reference hardware.
-- [ ] Complete manual campaign review and obtain approval before merging or releasing v1.1.0.
+- [x] Add 79 v1.1 regression assertions for hints, journal summaries, narration fallback, journal/reset integration, v1.0 save-fixture compatibility and Hollow Nurse behavior.
+- [ ] Author and clear subtitle-matched narration clips; the candidate intentionally ships no speech audio while voice provenance/licensing is unresolved.
+- [ ] Complete a natural human full-campaign review, including first-encounter pacing and save migration with a separately preserved v1.0 user save.
+- [x] Export production and diagnostic Web builds and exercise Chapters 2–5, transitions, inventory, puzzles, hiding, enemy behavior and all ending presentations in 39 local Chromium scenarios.
+- [x] Default fresh browser sessions to the performance-oriented Low preset; saved quality choices and desktop defaults remain available.
+- [x] Capture and inspect current candidate opening and ghost-fixture views; measure startup, short-view FPS and artifact size locally. Performance remains a release concern; results are recorded in VALIDATION.md.
+- [ ] Complete manual campaign/audio/accessibility review and obtain approval before merging or releasing v1.1.0.
 
-The recovery run passed all 422 existing gameplay assertions plus 62 focused v1.1 assertions using Godot 4.7.2. Import and headless runtime validation passed with the writable test profile. The branch still has only two existing narration WAVs; their redistribution rights and audible quality have not been verified. See the latest entry in VALIDATION.md. Public main and release tags are unchanged by this candidate.
+The latest local run passed **502 native gameplay assertions** plus editor import and headless runtime startup using Godot 4.7.2. Local Chromium validation passed 39 scenarios. The branch contains no speech audio, and narration clearance, human review and acceptable performance on target hardware remain outstanding. PR, CI, merge and release tag are still pending; public main and release tags remain unchanged. See the latest entry in VALIDATION.md.

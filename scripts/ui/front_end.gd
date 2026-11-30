@@ -84,8 +84,8 @@ func home() -> void:
 	var campaign=get_node_or_null("/root/Campaign")
 	if campaign: button("Campaign",func():campaign.menu(self))
 	# Story journal button during gameplay
-	if controller.main.started and not controller.main.session.ended and controller.main.find_child("JournalMenu"):
-		var journal_menu = controller.main.find_child("JournalMenu")
+	if controller.main.started and not controller.main.session.ended and controller.main.find_child("JournalMenu", true, false):
+		var journal_menu = controller.main.find_child("JournalMenu", true, false)
 		if journal_menu:
 			button("Story So Far", func(): journal_menu.open_journal())
 	button("New Game",new_game)

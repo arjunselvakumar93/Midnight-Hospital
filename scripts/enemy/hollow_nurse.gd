@@ -20,6 +20,8 @@ var chapter_id := 1
 var encounters_seen := []
 var last_encounter_time := 0.0
 var whisper_index := 0
+var reset_generation := 0
+var initial_transform := Transform3D.IDENTITY
 
 # Ghost appearance states
 var is_visible := false
@@ -61,6 +63,7 @@ func _ready() -> void:
 
 	# Get chapter ID
 	chapter_id = int(main.get_meta("chapter_id", 1))
+	initial_transform = transform
 
 	# Create visual model
 	model = Node3D.new()
@@ -105,6 +108,7 @@ func check_activation(distance: float) -> void:
 	# Ghost activates based on encounter designs for the current chapter
 	if not can_manifest or manifestations >= max_manifestations_per_session:
 		return
+	var intensity := manifestation_probability()
 
 	var chapter_encounters = encounter_designs.get(chapter_id, [])
 	if chapter_encounters.is_empty():
@@ -124,7 +128,7 @@ func check_activation(distance: float) -> void:
 		var design = chapter_encounters[encounter_idx]
 		var trigger_distance = design.get("trigger_distance", 20.0)
 
-		if distance < trigger_distance and randf() < 0.1:
+		if distance < trigger_distance and randf() < intensity:
 			encounters_seen.append(encounter_idx)
 			last_encounter_time = time_alive
 			manifest_encounter(design)
@@ -136,11 +140,29 @@ func manifest() -> void:
 
 func manifest_encounter(design: Dictionary) -> void:
 	# Manifestation with specific encounter design
-	var location = design.get("location", Vector3.ZERO)
+	var location: Vector3 = design.get("location", Vector3.ZERO)
+	if is_instance_valid(player):
+		var forward := -player.global_transform.basis.z
+		forward.y = 0.0
+		forward = forward.normalized()
+		var relative := location - player.global_position
+		var ahead := relative.dot(forward)
+		var lateral := (relative - forward * ahead).length()
+		if ahead < 2.0 or ahead > 16.0 or lateral > maxf(3.0, ahead * 0.6):
+			location = player.global_position + forward * 8.0
+			location.y = player.global_position.y
 	var duration = design.get("duration", 2.0)
+	if is_instance_valid(main) and is_instance_valid(main.mvp) and bool(main.mvp.get_meta("reduced_scares", false)):
+		duration = float(duration) * 0.5
 	manifest_at(location, duration, design)
 
+func manifestation_probability() -> float:
+	if is_instance_valid(main) and is_instance_valid(main.mvp) and bool(main.mvp.get_meta("reduced_scares", false)):
+		return 0.025
+	return 0.1
+
 func manifest_at(position: Vector3, duration: float, design: Dictionary) -> void:
+	var generation := reset_generation
 	current_state = "manifesting"
 	manifestations += 1
 	is_visible = true
@@ -158,6 +180,8 @@ func manifest_at(position: Vector3, duration: float, design: Dictionary) -> void
 
 	# Brief appearance with encounter-specific duration
 	await get_tree().create_timer(duration).timeout
+	if generation != reset_generation:
+		return
 
 	# Vanish if player approaches within 5m
 	if is_instance_valid(player) and player.global_position.distance_to(global_position) > 5.0:
@@ -165,6 +189,8 @@ func manifest_at(position: Vector3, duration: float, design: Dictionary) -> void
 
 	current_state = "dormant"
 	await get_tree().create_timer(manifestation_cooldown).timeout
+	if generation != reset_generation:
+		return
 	can_manifest = true
 
 func manage_manifestation(_delta: float) -> void:
@@ -182,14 +208,34 @@ func calculate_manifest_position() -> Vector3:
 	return spawn_points[randi() % spawn_points.size()]
 
 func disappear() -> void:
+	var generation := reset_generation
 	is_visible = false
 	if model and is_instance_valid(model) and model.get_child_count() > 0:
 		var visual = model.get_child(0)
 		if visual and visual.has_method("vanish"):
 			visual.vanish()
 			await get_tree().create_timer(1.0).timeout
+		if generation != reset_generation:
+			return
 	if model and is_instance_valid(model):
 		model.visible = false
+
+func reset() -> void:
+	reset_generation += 1
+	transform = initial_transform
+	time_alive = 0.0
+	current_state = "dormant"
+	manifestations = 0
+	encounters_seen.clear()
+	last_encounter_time = 0.0
+	whisper_index = 0
+	can_manifest = true
+	is_visible = false
+	appears_in_viewport = false
+	if is_instance_valid(model):
+		model.visible = false
+		if model.get_child_count() > 0 and model.get_child(0).has_method("_set_ghost_alpha"):
+			model.get_child(0)._set_ghost_alpha(0.75)
 
 func observe_player(_distance: float) -> void:
 	# Ghost watches the player silently
@@ -207,6 +253,7 @@ func follow_player(distance: float) -> void:
 		global_position = global_position.lerp(player.global_position + Vector3(5, 0, 5), 0.01)
 
 func whisper_to_player() -> void:
+	var generation := reset_generation
 	# Whisper story clues or psychological messages
 	var whispers = [
 		"They... they hurt us...",
@@ -223,6 +270,8 @@ func whisper_to_player() -> void:
 	emit_whisper(whisper, "ghost_%d" % (selected + 1))
 
 	await get_tree().create_timer(randf_range(5.0, 10.0)).timeout
+	if generation != reset_generation:
+		return
 	current_state = "observing"
 
 func emit_whisper(text: String, clip_id: String = "") -> void:

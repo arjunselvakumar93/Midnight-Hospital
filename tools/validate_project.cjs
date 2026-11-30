@@ -17,9 +17,9 @@ const entries = [
   { name: 'phase7b', args: ['--script', 'tests/phase7b_surgery.gd'], count: 24 },
   { name: 'phase7c', args: ['--script', 'tests/phase7c_morgue.gd'], count: 34 },
   { name: 'phase7d', args: ['--script', 'tests/phase7d_lab.gd'], count: 18 },
-  { name: 'phase7e', args: ['--script', 'tests/phase7e_finale.gd'], count: 17 },
+  { name: 'phase7e', args: ['--script', 'tests/phase7e_finale.gd'], count: 18 },
   { name: 'phase7f', args: ['--script', 'tests/phase7f_campaign.gd'], count: 13 },
-  { name: 'v11-regression', args: ['--script', 'tests/v11_regression.gd'], count: 62 },
+  { name: 'v11-regression', args: ['--script', 'tests/v11_regression.gd'], count: 79 },
 ];
 const selected = process.env.VALIDATION_FILTER;
 const runEntries = selected ? entries.filter(entry => selected.split(',').includes(entry.name)) : entries;

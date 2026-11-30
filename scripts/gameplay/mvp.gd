@@ -40,7 +40,7 @@ func _ready() -> void:
 	for light in main.hospital.get_node("Lighting").get_children()+main.session.power_lights:
 		if light is OmniLight3D: shadow_defaults[light]=light.shadow_enabled
 	dust_amount=main.hospital.get_node("ReceptionDust").amount
-	quality="Medium" if OS.has_feature("web") else "High"
+	quality="Low" if OS.has_feature("web") else "High"
 	load_preferences()
 	var launcher_override := false
 	if OS.has_feature("web"):
@@ -82,12 +82,16 @@ func begin_new(id: String, opening: bool = true) -> void:
 		main.session.feedback.voice.bus="Dialogue"
 		main.session.feedback.interface_cue("announcement","Dialogue")
 		main.session.feedback.play_at("breath",main.player.global_position,"Sound effects",-34)
+		if is_instance_valid(main.session.cinematic_intro):
+			main.session.cinematic_intro.play_intro()
 	else:
 		main.resume()
 
 func finish_intro() -> void:
 	if is_instance_valid(main) and is_instance_valid(main.session) and is_instance_valid(main.session.narration):
 		main.session.narration.skip_current_narration()
+	if is_instance_valid(main) and is_instance_valid(main.session) and is_instance_valid(main.session.cinematic_intro):
+		main.session.cinematic_intro.cancel_intro()
 	intro_active=false; interface.opening.hide(); main.session.ui.mode=""
 	main.session.feedback.voice.bus="Sound effects"
 	main.resume()
@@ -114,7 +118,6 @@ func _process(delta: float) -> void:
 	if intro_active:
 		intro_time+=delta
 		interface.fade.color.a=clampf(1.0-(intro_time-0.7)/3.2,0,1)
-		interface.opening_caption.text="A breath. A machine. A voice that has forgotten the time.\nYou are still in reception." if subtitles else ""
 		if intro_time>=4.5: interface.skip_button.text="Enter hospital"
 		return
 	if not main.player.active or main.session.ended: return

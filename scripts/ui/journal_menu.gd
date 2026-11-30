@@ -33,11 +33,17 @@ func _ready() -> void:
 	root.add_child(background)
 
 	# Main panel
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(center)
+
 	panel = PanelContainer.new()
-	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	panel.size = Vector2(900, 600)
+	panel.custom_minimum_size = Vector2(900, 600)
 	panel.theme = create_theme()
-	root.add_child(panel)
+	center.add_child(panel)
+	get_viewport().size_changed.connect(_fit_panel)
+	_fit_panel()
 
 	# Content
 	var vbox = VBoxContainer.new()
@@ -84,6 +90,15 @@ func _ready() -> void:
 	vbox.add_child(close_button)
 
 	hide()
+
+func _fit_panel() -> void:
+	if not is_instance_valid(panel):
+		return
+	var viewport_size := get_viewport().get_visible_rect().size
+	panel.custom_minimum_size = Vector2(
+		maxf(280.0, minf(900.0, viewport_size.x - 48.0)),
+		maxf(240.0, minf(600.0, viewport_size.y - 48.0))
+	)
 
 func create_theme() -> Theme:
 	var theme = Theme.new()

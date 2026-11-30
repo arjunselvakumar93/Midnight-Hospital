@@ -244,6 +244,15 @@ func finish(victory: bool) -> void:
 	else: ui.outcome(victory)
 
 func reset() -> void:
+	if is_instance_valid(narration):
+		narration.skip_current_narration()
+	if is_instance_valid(cinematic_intro):
+		cinematic_intro.cancel_intro()
+	if is_instance_valid(journal):
+		journal.reset(int(main.get_meta("chapter_id", 1)))
+	var hollow_nurse = get_node_or_null("HollowNurse")
+	if is_instance_valid(hollow_nurse) and hollow_nurse.has_method("reset"):
+		hollow_nurse.reset()
 	flags.clear()
 	if director: director.reset()
 	inventory.reset()

@@ -21,7 +21,7 @@ You wake in an abandoned hospital at midnight with fragmented memories and no wa
 **Currently Available:** v1.0.0 (Five-Chapter Campaign)
 **In Development:** v1.1.0 — *The Haunting* (unpublished candidate on `feature/v1.1-the-haunting`)
 
-The Play Online link serves the published v1.0.0 campaign. The screenshots below are archived captures from the earlier v0.6.1 build. The v1.1.0 storytelling additions remain under integration and release testing and are not part of the public build.
+The Play Online link serves the published v1.0.0 campaign. The two Hospital Environments screenshots below are archived from v0.6.1; the separately labeled v1.1.0 preview images are local release-candidate captures and are not part of the public build. The v1.1.0 storytelling additions remain under integration and release testing.
 
 ---
 
@@ -85,6 +85,15 @@ Player decisions across the campaign determine which ending is earned:
 ![Hospital Gameplay](docs/screenshots/browser-gameplay.png)
 
 The game features atmospheric procedurally-generated environments with original 3D art and lighting design.
+
+### v1.1.0 Development Preview
+The following captures are from the locally tested release candidate and are **not** part of the public Play Online build. The ghost image uses a diagnostic scene fixture to inspect its rendered material and silhouette.
+
+![v1.1 opening cinematic](docs/screenshots/v11-candidate-opening.png)
+![v1.1 guided objective HUD](docs/screenshots/v11-candidate-objective-hud.png)
+![v1.1 naturally triggered early ghost encounter](docs/screenshots/v11-candidate-early-ghost.png)
+![v1.1 Story So Far journal](docs/screenshots/v11-candidate-journal.png)
+![v1.1 diagnostic Hollow Nurse render fixture](docs/screenshots/v11-candidate-ghost-fixture.png)
 
 ---
 

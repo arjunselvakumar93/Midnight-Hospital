@@ -30,6 +30,7 @@ func run() -> void:
 	check(path.size()>3,"The service corridor connects the start to the surface lift")
 	check(item(game,"final_protocol")!=null and item(game,"final_evidence")!=null and item(game,"consent_ledger")!=null,"Evacuation protocol, master record and consent ledger are placed")
 	check(session.resolve_ending("expose","route")=="Disclosure" and session.resolve_ending("destroy","leave")=="Quiet escape" and session.resolve_ending("expose","contain")=="Containment","Disclosure, silence and containment are distinct earned endings")
+	check(session.resolve_ending("expose","leave")=="Unanswered truth","Leaving with preserved evidence records the fourth ending")
 	check(session.perform(item(game,"restore")).contains("protocol"),"Lift power cannot be restored before the evacuation protocol")
 	check(session.collect("final_protocol") and session.collect("surface_key"),"The route protocol and physical lift key are recoverable")
 	check(session.perform(item(game,"restore")).is_empty() and session.flags.power and session.flags.enemy_introduced,"Restoring the lift activates The Listener")
