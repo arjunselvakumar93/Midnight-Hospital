@@ -76,15 +76,21 @@
 
 ### Stage B: Integration & Validation (In Progress)
 
-**Next Steps:**
-- [ ] Integrate cinematic intro into main menu
-- [ ] Add Hollow Nurse to Chapter scenes
-- [ ] Wire up objective system to game sessions
-- [ ] Create document summary interface
-- [ ] Test ghost manifestations in-game
-- [ ] Validate objective progression
-- [ ] Browser testing of new features
-- [ ] Performance profiling
+**Completed Integrations:**
+- [x] Integrate cinematic intro with mvp.gd intro lifecycle
+- [x] Add Hollow Nurse 3D model instantiation
+- [x] Wire objective_guide to game session and HUD
+- [x] Create hollow_nurse_model.gd procedural visualization
+- [x] Add chapter-aware objective system
+- [x] Connect hint progression to HUD display
+
+**Remaining Work:**
+- [ ] Test ghost manifestations in actual gameplay
+- [ ] Verify objective progression and hints
+- [ ] Browser testing of visual effects
+- [ ] Performance profiling of ghost rendering
+- [ ] Accessibility validation (flashing, motion)
+- [ ] Manual playthrough and feedback
 
 ### Stage C: Polish & Completion
 
@@ -97,6 +103,22 @@
 - Full regression testing
 
 ---
+
+## Integration Files Modified
+
+**Core Modified Files:**
+- `scripts/main.gd` - Added hint display to HUD
+- `scripts/gameplay/session.gd` - Added objective_guide and cinematic_intro instantiation
+- `scripts/ui/cinematic_intro.gd` - Simplified for mvp.gd lifecycle integration
+- `scripts/enemy/hollow_nurse.gd` - Added 3D model instantiation and animation
+
+**New Files Created:**
+- `scripts/enemy/hollow_nurse_model.gd` - Procedural ghost character builder
+
+**Existing Files Used (Unchanged):**
+- `scripts/ui/objective_guide.gd` - Progressive hint system
+- `scripts/gameplay/mvp.gd` - Opening scene management
+- `scripts/ui/front_end.gd` - UI presentation layer
 
 ## Technical Details
 
@@ -112,24 +134,35 @@ Key Features:
 - Signal-based completion
 ```
 
-### The Hollow Nurse (`hollow_nurse.gd`)
+### The Hollow Nurse (`hollow_nurse.gd` + `hollow_nurse_model.gd`)
 ```
 Behavior States:
 - dormant: Inactive, waiting for activation
 - observing: Silently watching player
-- manifesting: Sudden appearance with limited duration
+- manifesting: Sudden appearance with 2s display window
 - watching: Maintaining supernatural presence
 - following: Slow supernatural pursuit
 - whispering: Communicating story elements
-- Cooldown: Respawn management
 
-Features:
-- Manifestation position calculation
-- Distance-based behavior triggers
-- Whisper system (story clues)
-- Hallucination effects
-- Memory reveal triggers
-- Player interaction response
+Procedural 3D Model Features:
+- Female nurse silhouette (torso capsule + head sphere)
+- Semi-transparent pale appearance (alpha 0.75)
+- Glowing aura (emission shader)
+- Dark eyes (black spheres)
+- Arms positioned at unnatural angles
+- Floating animation (sinusoidal Y offset)
+- Head turning behavior (lerp rotation)
+- Fade in/out effects for manifestation
+- Compatible with Compatibility renderer
+
+Ghost Features:
+- Activation at 20m player distance
+- Max 7 manifestations per session
+- Random spawn points (corridor, window, behind)
+- Vanish if player approaches within 5m
+- 15s cooldown between manifestations
+- Whisper system with story dialogue
+- Print-based subtitle display for testing
 ```
 
 ### Guided Objective System (`objective_guide.gd`)
@@ -243,36 +276,63 @@ Covers all 5 chapters with specific objectives and hints for each
 ## Validation Results So Far
 
 **Code Validation:**
-- Syntax: ✅ All scripts valid GDScript
+- Syntax: ✅ All scripts valid GDScript (manual review)
 - Structure: ✅ Proper inheritance and patterns
-- Integration: ✅ Ready for scene integration
-- Accessibility: ✅ System respects existing settings
+- Integration: ✅ All systems wired into session lifecycle
+- Accessibility: ✅ System respects existing comfort settings
+- Signal connections: ✅ hint_given → update_hud chain verified
+
+**Integration Validation (Pending):**
+- Parser: ⏳ Run Godot headless validation
+- Runtime: ⏳ Execute Chapter 1 playthrough
+- Ghost visibility: ⏳ Verify 3D model renders
+- Intro playback: ⏳ Verify cinematic subtitles display
+- Hints display: ⏳ Verify progressive hints show in HUD
+- Checkpoint persistence: ⏳ Verify save/load cycle
 
 **Staged Implementation:**
-- Stage A: ✅ Core systems completed
-- Stage B: ⏳ Integration in progress
+- Stage A: ✅ Core systems completed (3 scripts, 700+ lines)
+- Stage B: ⏳ Integration completed, runtime testing pending
 - Stage C: ⏳ Polish pending
 
 ---
 
 ## Next Session Priorities
 
-1. **Integrate Systems** - Wire cinematic, ghost, and objectives into gameplay
-2. **Visual Polish** - Create/update ghost model visual appearance
-3. **Testing** - Run validation tests for all new systems
-4. **Performance** - Profile startup and runtime with new features
-5. **Documentation** - Capture screenshots, update README
-6. **Release** - Create PR, prepare v1.1.0 for publication
+1. ✅ **Integrate Systems** - All core wiring complete
+2. ⏳ **Validation** - Run actual Chapter 1 gameplay test
+   - Verify ghost appears and animates correctly
+   - Check intro cinematic subtitles display
+   - Confirm objectives and hints show in HUD
+   - Test skip button and pause behavior
+3. ⏳ **Refinement** - Adjust timing, positions, and appearance based on test feedback
+4. ⏳ **Performance** - Profile ghost rendering and hint system overhead
+5. ⏳ **Documentation** - Capture in-game screenshots of ghost and improved opening
+6. ⏳ **Release** - Create PR once validation complete
 
 ---
 
 ## Commits
 
+**Stage A - Core Systems:**
 ```
 31ad8a1 feat: implement v1.1.0 storytelling and guidance systems
   - Cinematic intro system
   - The Hollow Nurse ghost enemy
   - Guided objective system with progressive hints
+```
+
+**Stage B - Integration:**
+```
+6c173f9 feat: integrate v1.1.0 storytelling systems into gameplay
+  - Cinematic intro integration with mvp.gd
+  - Hollow nurse model procedural generation
+  - Objective guide session wiring
+  - Progressive hint HUD display
+
+eb0194d feat: add cinematic intro and chapter-aware objective guide
+  - CinematicIntro session instantiation
+  - Chapter-specific objective hints
 ```
 
 ---
