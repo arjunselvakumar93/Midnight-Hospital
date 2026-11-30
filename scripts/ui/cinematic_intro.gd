@@ -43,10 +43,10 @@ func play_intro() -> void:
 
 	# Display narrative subtitles
 	for text in subtitles:
-		if not mvp.intro_active:
+		if not (is_instance_valid(mvp) and mvp.intro_active):
 			return
 
-		if mvp.interface and mvp.interface.opening_caption:
+		if is_instance_valid(mvp) and mvp.interface and is_instance_valid(mvp.interface) and mvp.interface.opening_caption:
 			mvp.interface.opening_caption.text = text
 
 		# Calculate duration based on text length
@@ -54,7 +54,7 @@ func play_intro() -> void:
 		await get_tree().create_timer(duration).timeout
 
 	# Final subtitle
-	if mvp.intro_active and mvp.interface and mvp.interface.opening_caption:
+	if is_instance_valid(mvp) and mvp.intro_active and mvp.interface and is_instance_valid(mvp.interface) and mvp.interface.opening_caption:
 		mvp.interface.opening_caption.text = "A breath. A machine. A voice that has forgotten the time.\nYou are still in reception."
 
 	intro_complete.emit()

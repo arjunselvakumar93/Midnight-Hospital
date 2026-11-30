@@ -18,9 +18,16 @@ var is_visible := false
 var appears_in_viewport := false
 
 func _ready() -> void:
-	main = get_tree().root.get_child(0)
-	player = main.player if main else null
 	name = "HollowNurse"
+
+	# Get main node safely
+	var root = get_tree()
+	if not root or not root.root or root.root.get_child_count() == 0:
+		push_error("HollowNurse: Unable to access main node")
+		return
+
+	main = root.root.get_child(0)
+	player = main.player if main and "player" in main else null
 
 	# Create visual model
 	model = Node3D.new()
@@ -32,16 +39,17 @@ func _ready() -> void:
 	add_to_group("ghosts")
 
 func _physics_process(delta: float) -> void:
-	if not player:
+	if not player or not is_instance_valid(player):
 		return
 
 	time_alive += delta
 
 	# Update ghost animations
-	if model and is_visible:
-		if model.get_child(0):
-			model.get_child(0).animate_float(delta, time_alive)
-			model.get_child(0).animate_head_turn(delta, randf_range(-0.3, 0.3))
+	if model and is_visible and model.get_child_count() > 0:
+		var visual = model.get_child(0)
+		if visual and visual.has_method("animate_float"):
+			visual.animate_float(delta, time_alive)
+			visual.animate_head_turn(delta, randf_range(-0.3, 0.3))
 
 	var distance = global_position.distance_to(player.global_position)
 
@@ -76,15 +84,18 @@ func manifest() -> void:
 	var target_pos = calculate_manifest_position()
 	global_position = target_pos
 
-	if model:
+	if model and is_instance_valid(model):
 		model.visible = true
-		model.get_child(0).manifest() if model.get_child(0) else null
+		if model.get_child_count() > 0:
+			var visual = model.get_child(0)
+			if visual and visual.has_method("manifest"):
+				visual.manifest()
 
 	# Brief appearance
 	await get_tree().create_timer(2.0).timeout
 
 	# Vanish if player approaches
-	if player.global_position.distance_to(global_position) > 5.0:
+	if is_instance_valid(player) and player.global_position.distance_to(global_position) > 5.0:
 		disappear()
 
 	current_state = "dormant"
@@ -107,10 +118,13 @@ func calculate_manifest_position() -> Vector3:
 
 func disappear() -> void:
 	is_visible = false
-	if model and model.get_child(0):
-		model.get_child(0).vanish()
-		await get_tree().create_timer(1.0).timeout
-	model.visible = false
+	if model and is_instance_valid(model) and model.get_child_count() > 0:
+		var visual = model.get_child(0)
+		if visual and visual.has_method("vanish"):
+			visual.vanish()
+			await get_tree().create_timer(1.0).timeout
+	if model and is_instance_valid(model):
+		model.visible = false
 
 func observe_player(_distance: float) -> void:
 	# Ghost watches the player silently
