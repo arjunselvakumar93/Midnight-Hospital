@@ -54,7 +54,7 @@ Recovery checkpoint: original main.tscn remains the standalone demo/default star
 - [x] Add 79 v1.1 regression assertions for hints, journal summaries, narration fallback, journal/reset integration, v1.0 save-fixture compatibility and Hollow Nurse behavior.
 - [ ] Author and clear subtitle-matched narration clips; the candidate intentionally ships no speech audio while voice provenance/licensing is unresolved.
 - [ ] Complete a natural human full-campaign review, including first-encounter pacing and save migration with a separately preserved v1.0 user save.
-- [x] Export production and diagnostic Web builds and exercise Chapters 2â€“5, transitions, inventory, puzzles, hiding, enemy behavior and all ending presentations in 39 local Chromium scenarios.
+- [x] Export production and diagnostic Web builds and exercise Chapters 2â€“5, transitions, inventory, puzzles, hiding, enemy behavior and all ending presentations in the previous 39 local Chromium scenarios; the final candidate rerun now passes 44 scenarios, including explicit J-hint checks.
 - [x] Default fresh browser sessions to the performance-oriented Low preset; saved quality choices and desktop defaults remain available.
 - [x] Capture and inspect current candidate opening and ghost-fixture views; measure startup, short-view FPS and artifact size locally. Performance remains a release concern; results are recorded in VALIDATION.md.
 - [ ] Complete manual campaign/audio/accessibility review and obtain approval before merging or releasing v1.1.0.
@@ -72,3 +72,4 @@ The v1.1.0 recovery checkpoint passed 502 gameplay assertions and 39 Chromium sc
 - [ ] Complete human review of guidance clarity, map legibility and performance on target hardware; do not merge or publish before review approval.
 
 See [VALIDATION.md](VALIDATION.md) for measured results and limits. Candidate screenshots: [objective](docs/screenshots/navigation-objective.png), [route](docs/screenshots/navigation-route.png), [map](docs/screenshots/navigation-map.png).
+- [x] Add a reproducible Windows Desktop x86_64 export preset. The freshly exported ZIP starts successfully in a 120-frame headless smoke check; desktop visual/manual acceptance remains outstanding.

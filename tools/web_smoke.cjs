@@ -114,6 +114,14 @@ async function loadGame(context, dir, diagnostic) {
   assert((await snapshot()).guide_target_id==='Mainentrance','Initial objective directs the player to the actual main entrance');
   await page.screenshot({path:path.join(reportDir,'navigation-objective.png')});
   pass('Objective marker names the real first destination');
+  for(let i=0;i<3;i++) await page.keyboard.press('KeyJ');
+  const progressiveHint=await snapshot();
+  assert(progressiveHint.objective_text.includes('[Hint:')&&!progressiveHint.objective_text.includes('0317'),'J presents progressive guidance without exposing the exact solution early');
+  pass('J advances progressive hints without revealing the keypad solution early');
+  await page.keyboard.press('KeyJ');
+  const exactHint=await waitState(s=>s.objective_text.includes('0317'),'explicit strongest hint');
+  assert(exactHint.objective_text.includes('Exact solution requested:'),'Strongest explicit J hint discloses the Chapter 1 solution');
+  pass('Explicit strongest J hint reveals the exact Chapter 1 solution');
   await page.keyboard.press('KeyH');
   const routeOn=await waitState(s=>s.guide_route_requested&&s.guide_route_visible,'H enables the pooled navigation route');
   assert(routeOn.guide_route_points>1,'Route follows the baked navigation mesh');
