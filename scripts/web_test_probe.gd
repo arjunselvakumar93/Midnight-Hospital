@@ -15,6 +15,7 @@ var benchmark_yaw := 0.0
 var benchmark_pitch := 0.0
 var benchmark_rotation := Vector3.ZERO
 var saved_inventory: Dictionary={}
+var ending_presentations: Array[Dictionary]=[]
 var settings_gain := -1.0
 func _ready() -> void:
 	if not OS.has_feature("web_test"):
@@ -54,10 +55,36 @@ func _process(_delta: float) -> void:
 					ancestor=ancestor.get_parent()
 				buttons.append({"text":button.text,"x":rect.position.x,"y":rect.position.y,"width":rect.size.x,"height":rect.size.y,"clip":{"x":clip.position.x,"y":clip.position.y,"width":clip.size.x,"height":clip.size.y}})
 	var campaign_state = Campaign.state if Campaign else {}
+	var navigation_guide = main.navigation_guide
 	var result := {"last_id":last_id,"error":error,"started":main.started,"active":player.active,"ended":game.ended,"ui_mode":game.ui.mode,"health":player.health,"battery":player.battery,"hidden":player.hidden,"hiding_transition":game.hiding.transitioning,"physics_frame":Engine.get_physics_frames(),"position":[player.position.x,player.position.y,player.position.z],"flags":game.flags,"inventory":game.inventory.contents,"documents":game.inventory.documents_found(),"buttons":buttons,"target_id":str(target.get("item_id")) if is_instance_valid(target) else "","target_name":str(target.get("display_name")) if is_instance_valid(target) else "","target_opened":false,"enemy_state":game.enemy.state,"enemy_position":[game.enemy.position.x,game.enemy.position.y,game.enemy.position.z],"enemy_detection":game.enemy.detection,"enemy_can_see":game.enemy.can_see_player(),"nav_ready":game.navigation.synchronized,"nav_polygons":game.navigation.polygon_total,"keypad_status":game.ui.keypad_status.text if is_instance_valid(game.ui.keypad_status) else "","campaign_mode":str(Campaign.mode if Campaign else ""),"campaign_current":int(campaign_state.get("current",0))}
 	if is_instance_valid(target) and target.get_script() == load("res://scripts/gameplay/world_interactable.gd"):
 		result.target_opened = target.opened
 	result.viewport=[main.get_viewport().get_visible_rect().size.x,main.get_viewport().get_visible_rect().size.y]
+	result.chapter_id=int(main.get_meta("chapter_id",1))
+	result.opening_caption=main.mvp.interface.opening_caption.text if is_instance_valid(main.mvp.interface.opening_caption) else ""
+	result.objective_text=main.hud.text if is_instance_valid(main.hud) else ""
+	if is_instance_valid(navigation_guide):
+		result.guide_route_enabled=navigation_guide.route_enabled
+		result.guide_route_requested=navigation_guide.route_requested
+		result.guide_route_visible=navigation_guide.route_root.visible
+		result.guide_route_points=navigation_guide.route_points.size()
+		result.guide_marker_visible=navigation_guide.destination_label.visible
+		result.guide_map_open=navigation_guide.map_open
+		result.guide_map_rooms=navigation_guide.map_rooms.size()
+		result.guide_map_doors=navigation_guide.map_doors.size()
+		result.guide_target_id=navigation_guide.current_target_id
+	var journal_menu=main.find_child("JournalMenu",true,false)
+	result.journal_visible=journal_menu.is_visible if is_instance_valid(journal_menu) else false
+	result.journal_documents=game.journal.get_discovered_count() if is_instance_valid(game.journal) else 0
+	if is_instance_valid(journal_menu) and is_instance_valid(journal_menu.panel) and journal_menu.is_visible:
+		var journal_rect: Rect2=journal_menu.panel.get_global_rect()
+		result.journal_rect={"x":journal_rect.position.x,"y":journal_rect.position.y,"width":journal_rect.size.x,"height":journal_rect.size.y}
+	var ghost=game.get_node_or_null("HollowNurse")
+	result.ghost_present=is_instance_valid(ghost)
+	result.ghost_visible=ghost.is_visible if is_instance_valid(ghost) else false
+	result.ghost_manifestations=ghost.manifestations if is_instance_valid(ghost) else 0
+	result.ghost_alpha=ghost.model.get_child(0).material_ghost.albedo_color.a if is_instance_valid(ghost) and is_instance_valid(ghost.model) and ghost.model.get_child_count()>0 else 0.0
+	result.ending_presentations=ending_presentations
 	result.intro_active=main.mvp.intro_active
 	result.menu_page=main.mvp.interface.page
 	result.difficulty=main.mvp.difficulty
@@ -228,6 +255,43 @@ func run_command(command: Dictionary) -> void:
 			if Campaign:
 				var chapter: int = int(command.get("chapter",1))
 				Campaign.load_chapter(chapter,"new")
+		"campaign_unlock_all":
+			if Campaign:
+				if Campaign.state.is_empty(): Campaign.state=Campaign.storage.fresh("Normal")
+				Campaign.mode="campaign"
+				Campaign.state.unlocked=[1,2,3,4,5]
+				Campaign.state.current=1
+				Campaign.storage.save(Campaign.state)
+		"campaign_ending_screens":
+			ending_presentations.clear()
+			Campaign.game = main
+			var endings=[
+				{"research":"expose","evacuation":"route","name":"Disclosure"},
+				{"research":"expose","evacuation":"contain","name":"Containment"},
+				{"research":"destroy","evacuation":"leave","name":"Quiet escape"},
+				{"research":"expose","evacuation":"leave","name":"Unanswered truth"}
+			]
+			for ending in endings:
+				Campaign.mode="campaign"
+				Campaign.state=Campaign.storage.fresh("Story")
+				Campaign.state.unlocked=[1,2,3,4,5]
+				Campaign.state.current=5
+				Campaign.state.decisions={"research":ending.research,"evacuation":ending.evacuation}
+				var resolved: String=game.resolve_ending(ending.research,ending.evacuation)
+				game.ending_id=resolved
+				Campaign.complete_chapter()
+				var presentation: String=game.ui.column.get_child(0).text
+				ending_presentations.append({"expected":ending.name,"resolved":resolved,"shown":resolved==ending.name and presentation.contains(resolved.to_upper()),"page":game.ui.mode})
+		"ghost_manifest":
+			var ghost=game.get_node_or_null("HollowNurse")
+			if is_instance_valid(ghost):
+				ghost.reset_generation += 1
+				var target=player.global_position-player.camera.global_transform.basis.z*4.5
+				target.y=player.global_position.y
+				ghost.look_at(player.global_position+Vector3.UP)
+				ghost.manifest_encounter({"type":"web_visual_fixture","location":target,"duration":8.0})
+			else:
+				error="Hollow Nurse node is unavailable"
 		"end_chapter":
 			resume_for_fixture()
 			game.end_chapter()

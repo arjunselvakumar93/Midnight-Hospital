@@ -13,6 +13,10 @@ var reduced_shake := true
 var invert_y := false
 var brightness := 1.0
 var hints := true
+var guidance_mode := "Normal"
+var route_enabled := false
+var markers_enabled := true
+var map_detail := "Explored"
 var intro_active := false
 var intro_time := 0.0
 var stats: Dictionary={"damage":0.0,"resources":0}
@@ -40,13 +44,15 @@ func _ready() -> void:
 	for light in main.hospital.get_node("Lighting").get_children()+main.session.power_lights:
 		if light is OmniLight3D: shadow_defaults[light]=light.shadow_enabled
 	dust_amount=main.hospital.get_node("ReceptionDust").amount
-	quality="Medium" if OS.has_feature("web") else "High"
+	quality="Low" if OS.has_feature("web") else "High"
 	load_preferences()
 	var launcher_override := false
 	if OS.has_feature("web"):
 		var preferred: Variant=JavaScriptBridge.get_interface("window").midnightPreferredQuality
 		if preferred is String and preferred in ["Low","Medium","High"]: quality=preferred; launcher_override=true
 	Difficulty.apply(main.session,difficulty)
+	main.session.objective_guide.set_difficulty(difficulty)
+	if is_instance_valid(main.get("navigation_guide")): main.get("navigation_guide").apply_preferences()
 	main.session.inventory.changed.connect(func(): idle_progress=0)
 	main.player.damage_received.connect(func(amount: float): stats.damage+=amount)
 	visibility=preload("res://scripts/performance/room_visibility.gd").new()
@@ -66,11 +72,13 @@ func on_restart() -> void:
 	stats={"damage":0.0,"resources":0}
 	idle_progress=0; pending_save=false
 	Difficulty.apply(main.session,difficulty)
+	main.session.objective_guide.set_difficulty(difficulty)
 	progress_signature=signature()
 
 func begin_new(id: String, opening: bool = true) -> void:
 	if not Difficulty.PROFILES.has(id): id="Normal"
 	difficulty=id
+	main.session.objective_guide.set_difficulty(id)
 	saves.clear(); main.restart(false)
 	Difficulty.apply(main.session,difficulty); Difficulty.supplies(main.session,difficulty)
 	autosave=true; pending_save=true; save_delay=0.5
@@ -82,10 +90,16 @@ func begin_new(id: String, opening: bool = true) -> void:
 		main.session.feedback.voice.bus="Dialogue"
 		main.session.feedback.interface_cue("announcement","Dialogue")
 		main.session.feedback.play_at("breath",main.player.global_position,"Sound effects",-34)
+		if is_instance_valid(main.session.cinematic_intro):
+			main.session.cinematic_intro.play_intro()
 	else:
 		main.resume()
 
 func finish_intro() -> void:
+	if is_instance_valid(main) and is_instance_valid(main.session) and is_instance_valid(main.session.narration):
+		main.session.narration.skip_current_narration()
+	if is_instance_valid(main) and is_instance_valid(main.session) and is_instance_valid(main.session.cinematic_intro):
+		main.session.cinematic_intro.cancel_intro()
 	intro_active=false; interface.opening.hide(); main.session.ui.mode=""
 	main.session.feedback.voice.bus="Sound effects"
 	main.resume()
@@ -112,7 +126,6 @@ func _process(delta: float) -> void:
 	if intro_active:
 		intro_time+=delta
 		interface.fade.color.a=clampf(1.0-(intro_time-0.7)/3.2,0,1)
-		interface.opening_caption.text="A breath. A machine. A voice that has forgotten the time.\nYou are still in reception." if subtitles else ""
 		if intro_time>=4.5: interface.skip_button.text="Enter hospital"
 		return
 	if not main.player.active or main.session.ended: return
@@ -162,6 +175,12 @@ func load_preferences() -> void:
 	var exposure: Variant=file.get_value("presentation","brightness",1.0)
 	brightness=clampf(float(exposure),0.75,1.35) if typeof(exposure) in [TYPE_INT,TYPE_FLOAT] and is_finite(float(exposure)) else 1.0
 	hints=preference_bool(file,"hints",true)
+	var guidance: Variant=file.get_value("guidance","mode","Normal")
+	guidance_mode=guidance if guidance in ["Story","Normal","Nightmare"] else "Normal"
+	route_enabled=preference_bool_section(file,"guidance","route_enabled",guidance_mode=="Story")
+	markers_enabled=preference_bool_section(file,"guidance","markers_enabled",guidance_mode!="Nightmare")
+	map_detail=str(file.get_value("guidance","map_detail","Explored" if guidance_mode!="Story" else "Full"))
+	if map_detail not in ["Full","Explored","Minimal"]: map_detail="Explored"
 	set_meta("reduced_scares",preference_bool(file,"reduced_scares",false))
 
 func save_preferences() -> void:
@@ -169,10 +188,18 @@ func save_preferences() -> void:
 	var file := ConfigFile.new()
 	preload("res://scripts/platform/persistent_store.gd").load_config(file,settings_path)
 	for key in ["quality","subtitles","reduced_shake","invert_y","brightness","hints"]: file.set_value("presentation",key,get(key))
+	file.set_value("guidance","mode",guidance_mode)
+	file.set_value("guidance","route_enabled",route_enabled)
+	file.set_value("guidance","markers_enabled",markers_enabled)
+	file.set_value("guidance","map_detail",map_detail)
 	file.set_value("presentation","reduced_scares",get_meta("reduced_scares",false))
 	if preload("res://scripts/platform/persistent_store.gd").save_config(file,settings_path)!=OK: storage_note="Settings could not be persisted; they remain active this session."
 	apply_quality()
 
 func preference_bool(config: ConfigFile, key: String, fallback: bool) -> bool:
 	var value: Variant=config.get_value("presentation",key,fallback)
+	return value if value is bool else fallback
+
+func preference_bool_section(config: ConfigFile, section: String, key: String, fallback: bool) -> bool:
+	var value: Variant=config.get_value(section,key,fallback)
 	return value if value is bool else fallback

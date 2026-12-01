@@ -83,6 +83,11 @@ func home() -> void:
 	if controller.main.started and not controller.main.session.ended: button("Resume",controller.main.resume)
 	var campaign=get_node_or_null("/root/Campaign")
 	if campaign: button("Campaign",func():campaign.menu(self))
+	# Story journal button during gameplay
+	if controller.main.started and not controller.main.session.ended and controller.main.find_child("JournalMenu", true, false):
+		var journal_menu = controller.main.find_child("JournalMenu", true, false)
+		if journal_menu:
+			button("Story So Far", func(): journal_menu.open_journal())
 	button("New Game",new_game)
 	button("Continue",controller.continue_game,controller.saves.available())
 	if controller.main.started: button("Restart checkpoint",controller.continue_game,controller.saves.available())
@@ -137,6 +142,26 @@ func settings() -> void:
 	toggle("Subtitles",controller.subtitles,func(value: bool): controller.subtitles=value; controller.save_preferences())
 	toggle("Reduced scare intensity",controller.get_meta("reduced_scares",false),func(value: bool): controller.set_meta("reduced_scares",value); controller.save_preferences())
 	toggle("Optional contextual hints",controller.hints,func(value: bool): controller.hints=value; controller.save_preferences())
+	label("PLAYER GUIDANCE",18)
+	var guidance := OptionButton.new()
+	for id in ["Story","Normal","Nightmare"]: guidance.add_item(id)
+	guidance.selected=["Story","Normal","Nightmare"].find(controller.guidance_mode)
+	guidance.item_selected.connect(func(index: int):
+		controller.guidance_mode=guidance.get_item_text(index)
+		if controller.guidance_mode=="Story": controller.route_enabled=true; controller.markers_enabled=true; controller.map_detail="Full"
+		elif controller.guidance_mode=="Nightmare": controller.route_enabled=false; controller.markers_enabled=false; controller.map_detail="Minimal"
+		else: controller.route_enabled=true; controller.markers_enabled=true; controller.map_detail="Explored"
+		controller.save_preferences(); controller.main.navigation_guide.apply_preferences())
+	column.add_child(guidance)
+	toggle("Show route by default",controller.route_enabled,func(value: bool): controller.route_enabled=value; controller.save_preferences(); controller.main.navigation_guide.apply_preferences())
+	toggle("Destination marker",controller.markers_enabled,func(value: bool): controller.markers_enabled=value; controller.save_preferences(); controller.main.navigation_guide.apply_preferences())
+	label("Map detail",16)
+	var map_detail := OptionButton.new()
+	for id in ["Full","Explored","Minimal"]: map_detail.add_item(id)
+	map_detail.selected=["Full","Explored","Minimal"].find(controller.map_detail)
+	map_detail.item_selected.connect(func(index: int): controller.map_detail=map_detail.get_item_text(index); controller.save_preferences())
+	column.add_child(map_detail)
+	label("H route  /  M map  /  J next hint. The exact solution appears only after requesting the strongest hint.",14)
 	button("Fullscreen",func():
 		if OS.has_feature("web"): JavaScriptBridge.eval("document.getElementById('fullscreen').click()")
 		else: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN))

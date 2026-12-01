@@ -10,6 +10,7 @@ var sensitivity_slider: HSlider
 var started := false
 var session: Node
 var mvp: Node
+var navigation_guide: Node
 const Startup = preload("res://scripts/startup_metrics.gd")
 
 func _enter_tree() -> void:
@@ -47,7 +48,8 @@ func _ready() -> void:
 func configure_inputs() -> void:
 	var bindings := {"forward": KEY_W, "back": KEY_S, "left": KEY_A, "right": KEY_D,
 		"sprint": KEY_SHIFT, "crouch": KEY_CTRL, "flashlight": KEY_F,
-		"interact": KEY_E, "inventory": KEY_TAB, "pause": KEY_ESCAPE, "skip_intro": KEY_SPACE}
+		"interact": KEY_E, "inventory": KEY_TAB, "pause": KEY_ESCAPE, "skip_intro": KEY_SPACE,
+		"route_toggle": KEY_H, "hospital_map": KEY_M, "request_hint": KEY_J}
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
@@ -75,11 +77,21 @@ func build_interface() -> void:
 	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(crosshair)
+	var guide_layer := CanvasLayer.new()
+	guide_layer.name = "NavigationGuide"
+	add_child(guide_layer)
+	var guide = preload("res://scripts/ui/navigation_guide.gd").new()
+	guide.name = "GuideRuntime"
+	guide.game = self
+	navigation_guide = guide
+	guide_layer.add_child(guide)
 	var help := Label.new()
 	help.name="ControlLegend"
 	help.text = "WASD Move  SHIFT Sprint  CTRL Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / close"
 	if OS.has_feature("web"):
-		help.text = "WASD Move  SHIFT Sprint  C Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / release mouse"
+		help.text = "WASD Move  SHIFT Sprint  C Crouch  F Flashlight  TAB Inventory\nE Interact  H Route  M Map  J Hint  ESC Pause"
+	else:
+		help.text = "WASD Move  SHIFT Sprint  CTRL/C Crouch  F Flashlight  TAB Inventory\nE Interact  H Route  M Map  J Hint  ESC Pause"
 	help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	help.position = Vector2(30,-70)
 	root.add_child(help)
@@ -97,6 +109,11 @@ func build_interface() -> void:
 	# The lifecycle installs the single professional menu after session construction.
 	menu = PanelContainer.new()
 	root.add_child(menu)
+
+	# Add journal menu
+	var journal_menu = preload("res://scripts/ui/journal_menu.gd").new()
+	root.add_child(journal_menu)
+
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -154,8 +171,11 @@ func restart(resume_play: bool = true) -> void:
 func update_hud() -> void:
 	if not is_instance_valid(hud) or not is_instance_valid(player): return
 	hud.text="HEALTH %03d   /   STAMINA %03d   /   TORCH %03d%%" % [player.health,player.stamina,player.battery]
-	if session:
+	if session and is_instance_valid(session):
 		hud.text += "\n"+session.objective()
+		if mvp and is_instance_valid(mvp) and mvp.hints and session.objective_guide and is_instance_valid(session.objective_guide) and session.objective_guide.hint_level > 0:
+			var hint_text = session.objective_guide.get_hint()
+			hud.text += "\n[Hint: " + hint_text + "]" if hint_text else ""
 		if session.notification_time>0: hud.text += "\n"+session.notice
 	hud.modulate=Color(1,0.7,0.65) if player.health<35 else Color(0.82,0.9,0.86)
 

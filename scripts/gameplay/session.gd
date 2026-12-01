@@ -4,10 +4,18 @@ const Catalog = preload("res://scripts/gameplay/catalog.gd")
 const Inventory = preload("res://scripts/gameplay/inventory.gd")
 const WorldItem = preload("res://scripts/gameplay/world_interactable.gd")
 const GameUI = preload("res://scripts/gameplay/game_ui.gd")
+const ObjectiveGuide = preload("res://scripts/ui/objective_guide.gd")
+const CinematicIntro = preload("res://scripts/ui/cinematic_intro.gd")
+const NarrationSystem = preload("res://scripts/ui/narration_system.gd")
+const StoryJournal = preload("res://scripts/ui/story_journal.gd")
 var main: Node
 var inventory = Inventory.new()
 var ui: CanvasLayer
 var feedback: Node
+var objective_guide: Node
+var cinematic_intro: Node
+var narration: Node
+var journal: Node
 var flags: Dictionary = {}
 var elapsed := 0.0
 var ended := false
@@ -60,6 +68,38 @@ func _ready() -> void:
 	director = make_director()
 	director.game = self
 	add_child(director)
+	objective_guide = ObjectiveGuide.new()
+	objective_guide.name = "ObjectiveGuide"
+	add_child(objective_guide)
+	objective_guide.hint_given.connect(func(): main.update_hud())
+	cinematic_intro = CinematicIntro.new()
+	cinematic_intro.name = "CinematicIntro"
+	cinematic_intro.main = main
+	add_child(cinematic_intro)
+	# Set chapter for objective guide
+	var chapter_id = int(main.get_meta("chapter_id", 1))
+	objective_guide.set_chapter(chapter_id)
+	objective_guide.difficulty = main.mvp.difficulty if main and main.mvp else "Normal"
+	narration = NarrationSystem.new()
+	narration.main = main
+	narration.feedback = feedback
+	add_child(narration)
+	narration.subtitle_changed.connect(func(text: String):
+		if is_instance_valid(main.mvp) and is_instance_valid(main.mvp.interface.subtitle):
+			main.mvp.interface.subtitle.text = text if main.mvp.subtitles else ""
+	)
+	journal = StoryJournal.new()
+	add_child(journal)
+	journal.set_chapter(chapter_id)
+	var journal_menu = main.find_child("JournalMenu", true, false)
+	if journal_menu:
+		journal_menu.game = main
+		journal_menu.journal = journal
+	# Set difficulty on objective guide if available
+	var difficulty_name = main.mvp.difficulty if main and main.mvp and "difficulty" in main.mvp else "Normal"
+	objective_guide.difficulty = difficulty_name
+	add_hollow_nurse()
+	objective_guide.set_objective(objective())
 
 func _process(delta: float) -> void:
 	if main.player.active and not ended:
@@ -67,6 +107,7 @@ func _process(delta: float) -> void:
 		notification_time = maxf(0,notification_time-delta)
 		if flags.get("exit_authorized",false) and main.player.position.z < -26.6:
 			finish(true)
+	if objective_guide and is_instance_valid(objective_guide): objective_guide.set_objective(objective())
 	main.update_hud()
 
 func notify(words: String) -> void:
@@ -99,6 +140,11 @@ func objective() -> String:
 func collect(id: String) -> bool:
 	if not inventory.add(id):
 		return false
+	if Catalog.is_document(id):
+		var document_summaries = preload("res://scripts/ui/document_summaries.gd").new()
+		document_summaries.add_to_journal(journal, id)
+		document_summaries.queue_narration(narration, id)
+		journal.add_evidence(Catalog.document(id).get("name", id))
 	collected_total += 1
 	if main.mvp and id in ["battery","medkit","fuse"]: main.mvp.stats.resources+=1
 	notify("Collected: "+Catalog.definition(id).name)
@@ -201,6 +247,15 @@ func finish(victory: bool) -> void:
 	else: ui.outcome(victory)
 
 func reset() -> void:
+	if is_instance_valid(narration):
+		narration.skip_current_narration()
+	if is_instance_valid(cinematic_intro):
+		cinematic_intro.cancel_intro()
+	if is_instance_valid(journal):
+		journal.reset(int(main.get_meta("chapter_id", 1)))
+	var hollow_nurse = get_node_or_null("HollowNurse")
+	if is_instance_valid(hollow_nurse) and hollow_nurse.has_method("reset"):
+		hollow_nurse.reset()
 	flags.clear()
 	if director: director.reset()
 	inventory.reset()
@@ -339,5 +394,11 @@ func make_enemy() -> CharacterBody3D:
 	return patient
 func make_director() -> Node:
 	return preload("res://scripts/horror/director.gd").new()
+func add_hollow_nurse() -> void:
+	var ghost = preload("res://scripts/enemy/hollow_nurse.gd").new()
+	ghost.name = "HollowNurse"
+	ghost.main = main
+	ghost.position = Vector3(0, 1.5, -15)
+	add_child(ghost)
 func document_total() -> int:
 	return 8
