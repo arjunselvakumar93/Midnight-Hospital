@@ -79,6 +79,7 @@ func _ready() -> void:
 	# Set chapter for objective guide
 	var chapter_id = int(main.get_meta("chapter_id", 1))
 	objective_guide.set_chapter(chapter_id)
+	objective_guide.difficulty = main.mvp.difficulty if main and main.mvp else "Normal"
 	narration = NarrationSystem.new()
 	narration.main = main
 	narration.feedback = feedback
@@ -98,6 +99,7 @@ func _ready() -> void:
 	var difficulty_name = main.mvp.difficulty if main and main.mvp and "difficulty" in main.mvp else "Normal"
 	objective_guide.difficulty = difficulty_name
 	add_hollow_nurse()
+	objective_guide.set_objective(objective())
 
 func _process(delta: float) -> void:
 	if main.player.active and not ended:
@@ -105,6 +107,7 @@ func _process(delta: float) -> void:
 		notification_time = maxf(0,notification_time-delta)
 		if flags.get("exit_authorized",false) and main.player.position.z < -26.6:
 			finish(true)
+	if objective_guide and is_instance_valid(objective_guide): objective_guide.set_objective(objective())
 	main.update_hud()
 
 func notify(words: String) -> void:

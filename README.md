@@ -1,4 +1,4 @@
-# MIDNIGHT HOSPITAL
+﻿# MIDNIGHT HOSPITAL
 
 **Some patients never left.**
 
@@ -8,20 +8,21 @@
 [![GDScript](https://img.shields.io/badge/Language-GDScript-5D9939?style=flat-square)](https://docs.godotengine.org/en/stable/getting_started/scripting/gdscript/index.html)
 [![WebGL 2.0](https://img.shields.io/badge/WebGL-2.0-990000?style=flat-square)](https://www.khronos.org/webgl/wiki/Main_Page)
 [![WebAssembly](https://img.shields.io/badge/WASM-Binary-654FF0?style=flat-square)](https://webassembly.org/)
-[![GitHub Actions](https://img.shields.io/github/actions/workflow/status/arjunselvakumar93/Midnight-Hospital/.github%2Fworkflows%2Fbuild.yml?branch=main&style=flat-square)](https://github.com/arjunselvakumar93/Midnight-Hospital/actions)
+[![GitHub Actions](https://img.shields.io/github/actions/workflow/status/arjunselvakumar93/Midnight-Hospital/.github%2Fworkflows%2Fweb-deploy.yml?branch=main&style=flat-square)](https://github.com/arjunselvakumar93/Midnight-Hospital/actions)
 [![GitHub Release](https://img.shields.io/github/v/release/arjunselvakumar93/Midnight-Hospital?style=flat-square)](https://github.com/arjunselvakumar93/Midnight-Hospital/releases)
 [![GitHub Stars](https://img.shields.io/github/stars/arjunselvakumar93/Midnight-Hospital?style=flat-square)](https://github.com/arjunselvakumar93/Midnight-Hospital)
+[![GitHub Forks](https://img.shields.io/github/forks/arjunselvakumar93/Midnight-Hospital?style=flat-square)](https://github.com/arjunselvakumar93/Midnight-Hospital/network/members)
 
 ## About the Game
 
-You wake in an abandoned hospital at midnight with fragmented memories and no way out. The corridors are dark, the emergency systems are offline, and something is hunting you. Patient records scattered throughout the facility hint at Project Midnight—an illegal neurological experiment—and the truth may be the only way to escape.
+You wake in an abandoned hospital at midnight with fragmented memories and no way out. The corridors are dark, the emergency systems are offline, and something is hunting you. Patient records scattered throughout the facility hint at Project Midnightâ€”an illegal neurological experimentâ€”and the truth may be the only way to escape.
 
 **Midnight Hospital** is a first-person psychological survival horror game built with Godot and GDScript. Navigate a hostile environment, solve environmental puzzles, evade intelligent enemies and uncover the hospital's secrets through five interconnected chapters. Your choices determine which of four distinct endings you experience.
 
 **Currently Available:** v1.0.0 (Five-Chapter Campaign)
-**In Development:** v1.1.0 — *The Haunting* (unpublished candidate on `feature/v1.1-the-haunting`)
+**In Development:** v1.1.0 â€” *The Haunting* (unpublished candidate on `feature/v1.1-the-haunting`)
 
-The Play Online link serves the published v1.0.0 campaign. The two Hospital Environments screenshots below are archived from v0.6.1; the separately labeled v1.1.0 preview images are local release-candidate captures and are not part of the public build. The v1.1.0 storytelling additions remain under integration and release testing.
+The Play Online link serves the published v1.0.0 campaign. Hospital Environment screenshots are archived from v0.6.1. Screenshots labeled v1.1.0 are local candidate captures and are not part of the public build. The v1.1.0 candidate adds navigation guidance and retains release review items documented in [VALIDATION.md](VALIDATION.md).
 
 ---
 
@@ -109,6 +110,9 @@ The following captures are from the locally tested release candidate and are **n
 | **E** | Interact, collect items, operate doors/panels, hide |
 | **F** | Toggle flashlight (uses battery) |
 | **Tab** | Open inventory |
+| **H** | Toggle optional floor route |
+| **M** | Open/close schematic hospital map |
+| **J** | Request the next objective hint |
 | **Escape** | Pause game, close menus, release mouse capture |
 | **Space** | Skip opening sequence |
 
@@ -190,26 +194,26 @@ graph TB
 ### Project Structure
 ```
 Midnight-Hospital/
-├── scenes/              # Chapter scenes and UI
-│   ├── main.tscn       # Original standalone demo
-│   ├── chapters/       # ch 1-5 scenes
-│   └── ui/             # Menu and interface
-├── scripts/
-│   ├── player/         # Player controller, flashlight, inventory
-│   ├── enemy/          # Patient and Listener AI
-│   ├── gameplay/       # Puzzle logic, interaction system
-│   ├── horror/         # Event director, atmosphere
-│   ├── audio/          # Spatial sound, mixing
-│   ├── campaign/       # Campaign manager, save system
-│   ├── ui/             # Menu and HUD
-│   ├── materials.gd    # Procedural material generation
-│   └── props.gd        # Furniture and environment generation
-├── resources/          # Baked navigation meshes
-├── tools/              # Validation and testing scripts
-├── tests/              # Automated gameplay tests
-├── web/                # Browser launcher HTML
-├── docs/               # Documentation and screenshots
-└── build/              # Generated exports (not committed)
+â”œâ”€â”€ scenes/              # Chapter scenes and UI
+â”‚   â”œâ”€â”€ main.tscn       # Original standalone demo
+â”‚   â”œâ”€â”€ chapters/       # ch 1-5 scenes
+â”‚   â””â”€â”€ ui/             # Menu and interface
+â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ player/         # Player controller, flashlight, inventory
+â”‚   â”œâ”€â”€ enemy/          # Patient and Listener AI
+â”‚   â”œâ”€â”€ gameplay/       # Puzzle logic, interaction system
+â”‚   â”œâ”€â”€ horror/         # Event director, atmosphere
+â”‚   â”œâ”€â”€ audio/          # Spatial sound, mixing
+â”‚   â”œâ”€â”€ campaign/       # Campaign manager, save system
+â”‚   â”œâ”€â”€ ui/             # Menu and HUD
+â”‚   â”œâ”€â”€ materials.gd    # Procedural material generation
+â”‚   â””â”€â”€ props.gd        # Furniture and environment generation
+â”œâ”€â”€ resources/          # Baked navigation meshes
+â”œâ”€â”€ tools/              # Validation and testing scripts
+â”œâ”€â”€ tests/              # Automated gameplay tests
+â”œâ”€â”€ web/                # Browser launcher HTML
+â”œâ”€â”€ docs/               # Documentation and screenshots
+â””â”€â”€ build/              # Generated exports (not committed)
 ```
 
 ---
@@ -265,16 +269,16 @@ Then open `http://127.0.0.1:8060/Midnight-Hospital/`
 ## Browser Requirements
 
 ### Supported Platforms
-- ✅ **Chrome/Chromium 158+** (Windows, Linux) - Fully tested
-- ✅ **Microsoft Edge 158+** (Windows) - Tested
-- ⚠️ **Firefox** - Expected to work but not fully tested
-- ⚠️ **Safari** - Expected to work but not fully tested
-- ❌ **Mobile Browsers** - Not currently optimized
+- âœ… **Chrome/Chromium 158+** (Windows, Linux) - Fully tested
+- âœ… **Microsoft Edge 158+** (Windows) - Tested
+- âš ï¸ **Firefox** - Expected to work but not fully tested
+- âš ï¸ **Safari** - Expected to work but not fully tested
+- âŒ **Mobile Browsers** - Not currently optimized
 
 ### Hardware & Performance
 - **Minimum**: Intel integrated graphics (Iris, UHD)
 - **Recommended**: NVIDIA GeForce GTX 1050 / AMD Radeon RX 460 or better
-- **Resolution**: 1280×720 minimum recommended
+- **Resolution**: 1280Ã—720 minimum recommended
 - **Input**: Desktop keyboard and mouse (touchpad supported)
 
 ### Technical Requirements
@@ -373,11 +377,11 @@ Midnight Hospital welcomes contributions from the game development community.
 
 If you enjoyed Midnight Hospital or found its Godot implementation interesting:
 
-- ⭐ **Star the repository** to show your support
-- 🐛 **Report bugs** to help improve the game
-- 💬 **Share feedback** in Discussions or Issues
-- 🔗 **Share the game** with friends and game developers
-- 📝 **Contribute** improvements back to the community
+- â­ **Star the repository** to show your support
+- ðŸ› **Report bugs** to help improve the game
+- ðŸ’¬ **Share feedback** in Discussions or Issues
+- ðŸ”— **Share the game** with friends and game developers
+- ðŸ“ **Contribute** improvements back to the community
 
 Your engagement helps make Midnight Hospital better for everyone!
 
@@ -417,20 +421,20 @@ The game and its source code are provided for:
 
 ## Roadmap
 
-**v0.6.1** ✅ — Original hospital chapter checkpoint
-**v1.0.0** ✅ — Public five-chapter campaign with multiple endings
-**v1.1.0 The Haunting** ⏳ — Storytelling and supernatural polish candidate; validation and audio provenance remain open
-**Future** — Additional chapters, expanded story, desktop releases, additional platforms
+**v0.6.1** âœ… â€” Original hospital chapter checkpoint
+**v1.0.0** âœ… â€” Public five-chapter campaign with multiple endings
+**v1.1.0 The Haunting** â³ â€” Storytelling and supernatural polish candidate; validation and audio provenance remain open
+**Future** â€” Additional chapters, expanded story, desktop releases, additional platforms
 
 ---
 
 ## Get Started
 
-**Ready to explore?** 👉 [**Play Midnight Hospital in Your Browser**](https://arjunselvakumar93.github.io/Midnight-Hospital/)
+**Ready to explore?** ðŸ‘‰ [**Play Midnight Hospital in Your Browser**](https://arjunselvakumar93.github.io/Midnight-Hospital/)
 
-**Want to explore the code?** 👉 Clone the repository and open it in Godot 4.7.2
+**Want to explore the code?** ðŸ‘‰ Clone the repository and open it in Godot 4.7.2
 
-**Found a bug?** 👉 [Open an Issue](https://github.com/arjunselvakumar93/Midnight-Hospital/issues)
+**Found a bug?** ðŸ‘‰ [Open an Issue](https://github.com/arjunselvakumar93/Midnight-Hospital/issues)
 
 ---
 
@@ -441,3 +445,22 @@ For technical questions about Godot implementation, GDScript patterns, game AI o
 ---
 
 #GameDev #IndieGameDev #GodotEngine #Godot4 #GDScript #HorrorGame #SurvivalHorror #PsychologicalHorror #IndieHorror #GameAI #WebGame #GameDevelopment #FirstPerson #3DGame
+
+## v1.1.0 Navigation Usability Candidate
+
+This unpublished candidate adds player-controlled guidance across all five chapters:
+
+- Live objective metadata names the destination, needed item, prerequisite and completion condition.
+- Optional H route uses the chapter's baked navigation mesh and batched floor indicators.
+- M opens a schematic map showing discovered rooms, player heading, objective and door states. It is not a surveyed floor plan.
+- J progressively reveals hints; the strongest explicit hint can reveal the Chapter 1 keypad code.
+- Story, Normal and Nightmare guidance defaults, route/marker toggles and map detail preferences are saved independently.
+- Guidance reads the existing campaign state and does not change puzzle, ending or enemy rules.
+
+These screenshots were captured in a local Chromium run of the candidate. They are genuine game captures, not part of the currently published v1.0.0 build.
+
+![Candidate objective marker](docs/screenshots/navigation-objective.png)
+![Candidate optional floor route](docs/screenshots/navigation-route.png)
+![Candidate schematic map](docs/screenshots/navigation-map.png)
+
+The local Godot validator passed **538 gameplay assertions** plus editor import and headless runtime validation. The expanded Chromium harness passed **42 scenarios** with no critical console errors or failed resource responses. Test coverage and limitations, including short uncontrolled frame samples and the uncompleted human campaign review, are recorded in [VALIDATION.md](VALIDATION.md). This branch is a development candidate; it has not been merged, tagged, published or manually approved.

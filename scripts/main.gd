@@ -10,6 +10,7 @@ var sensitivity_slider: HSlider
 var started := false
 var session: Node
 var mvp: Node
+var navigation_guide: Node
 const Startup = preload("res://scripts/startup_metrics.gd")
 
 func _enter_tree() -> void:
@@ -47,7 +48,8 @@ func _ready() -> void:
 func configure_inputs() -> void:
 	var bindings := {"forward": KEY_W, "back": KEY_S, "left": KEY_A, "right": KEY_D,
 		"sprint": KEY_SHIFT, "crouch": KEY_CTRL, "flashlight": KEY_F,
-		"interact": KEY_E, "inventory": KEY_TAB, "pause": KEY_ESCAPE, "skip_intro": KEY_SPACE}
+		"interact": KEY_E, "inventory": KEY_TAB, "pause": KEY_ESCAPE, "skip_intro": KEY_SPACE,
+		"route_toggle": KEY_H, "hospital_map": KEY_M, "request_hint": KEY_J}
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
@@ -75,11 +77,21 @@ func build_interface() -> void:
 	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(crosshair)
+	var guide_layer := CanvasLayer.new()
+	guide_layer.name = "NavigationGuide"
+	add_child(guide_layer)
+	var guide = preload("res://scripts/ui/navigation_guide.gd").new()
+	guide.name = "GuideRuntime"
+	guide.game = self
+	navigation_guide = guide
+	guide_layer.add_child(guide)
 	var help := Label.new()
 	help.name="ControlLegend"
 	help.text = "WASD Move  SHIFT Sprint  CTRL Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / close"
 	if OS.has_feature("web"):
-		help.text = "WASD Move  SHIFT Sprint  C Crouch  F Flashlight  TAB Inventory\nE Interact / read  ESC Pause / release mouse"
+		help.text = "WASD Move  SHIFT Sprint  C Crouch  F Flashlight  TAB Inventory\nE Interact  H Route  M Map  J Hint  ESC Pause"
+	else:
+		help.text = "WASD Move  SHIFT Sprint  CTRL/C Crouch  F Flashlight  TAB Inventory\nE Interact  H Route  M Map  J Hint  ESC Pause"
 	help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	help.position = Vector2(30,-70)
 	root.add_child(help)

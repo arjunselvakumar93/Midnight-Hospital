@@ -110,6 +110,23 @@ async function loadGame(context, dir, diagnostic) {
   await waitState(s=>s.active,'begin gameplay');
   await page.waitForFunction(() => !!document.pointerLockElement, null, { timeout:10000 });
   pass('Native game menu captures the mouse'); pass('Responsive 960x540 menu accepts real New Game and opening input');
+  await waitState(s=>s.guide_marker_visible&&s.guide_route_points>1,'objective marker and baked route data');
+  assert((await snapshot()).guide_target_id==='Mainentrance','Initial objective directs the player to the actual main entrance');
+  await page.screenshot({path:path.join(reportDir,'navigation-objective.png')});
+  pass('Objective marker names the real first destination');
+  await page.keyboard.press('KeyH');
+  const routeOn=await waitState(s=>s.guide_route_requested&&s.guide_route_visible,'H enables the pooled navigation route');
+  assert(routeOn.guide_route_points>1,'Route follows the baked navigation mesh');
+  await page.screenshot({path:path.join(reportDir,'navigation-route.png')});
+  const fpsSample=async()=>{const start=(await snapshot()).frames_drawn;await page.waitForTimeout(1200);const end=(await snapshot()).frames_drawn;return (end-start)/1.2;};
+  const routeFps=await fpsSample(); await page.keyboard.press('KeyH'); await waitState(s=>!s.guide_route_visible,'H hides the navigation route');
+  const noRouteFps=await fpsSample(); report.navigationPerformance={routeVisibleFps:routeFps,routeHiddenFps:noRouteFps,note:'Short, uncontrolled headless Chromium frame samples; not a sustained or hardware benchmark.'};
+  pass('H hides the route; short frame samples recorded with route visible and hidden');
+  await page.keyboard.press('KeyM');
+  const mapState=await waitState(s=>s.guide_map_open&&s.guide_map_rooms>0&&s.guide_map_doors>0,'M opens the authored hospital map');
+  await page.screenshot({path:path.join(reportDir,'navigation-map.png')});
+  pass('Chapter map displays authored rooms, door states, player and objective');
+  await page.keyboard.press('KeyM'); await waitState(s=>!s.guide_map_open&&s.active,'M closes map and resumes the player');
   await page.bringToFront();
   // Some headless platforms discard the first locked motion as a pointer warp.
   await page.waitForTimeout(200);

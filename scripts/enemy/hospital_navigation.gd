@@ -9,7 +9,10 @@ func _physics_process(_delta: float) -> void:
 	if not synchronized:
 		var map := get_world_3d().navigation_map
 		if NavigationServer3D.map_get_iteration_id(map)>0:
-			synchronized = NavigationServer3D.map_get_closest_point_owner(map,Vector3(0,0,-12)).is_valid()
+			var probe:=Vector3(0,0,-12)
+			var closest:=NavigationServer3D.map_get_closest_point(map,probe)
+			var owner:=NavigationServer3D.map_get_closest_point_owner(map,probe)
+			synchronized = owner==get_region_rid() and closest.distance_to(probe)<1.0
 func build(main: Node3D) -> void:
 	name = "HospitalNavigation"
 	if (OS.has_feature("web") or prefer_cache) and ResourceLoader.exists(cache_path):

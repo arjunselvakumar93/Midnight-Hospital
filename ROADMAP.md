@@ -1,4 +1,4 @@
-# Development roadmap
+﻿# Development roadmap
 
 - [x] Phase 1 implementation: first-person controller, collision, camera, sprint/stamina, crouch, battery spotlight, menu/settings.
 - [x] Phase 1 user acceptance: user imported and launched the working project. Controller regression checked automatically during Phase 2. macOS remains untested.
@@ -42,7 +42,7 @@ The v1.0.0 campaign is published on GitHub Pages. The v0.6.1 checkpoint had 289 
 - Production web build: 42 MB, single-threaded WebGL 2
 - Godot engine diagnostics: Non-fatal RID/ObjectDB leaks at shutdown (no gameplay impact)
 
-Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapters 1–5 load independently. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. Manual human playthrough, audio mix review, cross-browser testing (Firefox/Safari) and performance validation on consumer hardware remain for pre-release approval.
+Recovery checkpoint: original main.tscn remains the standalone demo/default startup, with a Campaign menu. Autoload chapter_manager.gd owns persistent progression and scene replacement. Chapters 1â€“5 load independently. Campaign records use campaign_v2.json (Web campaign-v2); original checkpoint.json / Web checkpoint remains untouched. Manual human playthrough, audio mix review, cross-browser testing (Firefox/Safari) and performance validation on consumer hardware remain for pre-release approval.
 
 ## v1.1.0 The Haunting recovery candidate
 
@@ -54,9 +54,21 @@ Recovery checkpoint: original main.tscn remains the standalone demo/default star
 - [x] Add 79 v1.1 regression assertions for hints, journal summaries, narration fallback, journal/reset integration, v1.0 save-fixture compatibility and Hollow Nurse behavior.
 - [ ] Author and clear subtitle-matched narration clips; the candidate intentionally ships no speech audio while voice provenance/licensing is unresolved.
 - [ ] Complete a natural human full-campaign review, including first-encounter pacing and save migration with a separately preserved v1.0 user save.
-- [x] Export production and diagnostic Web builds and exercise Chapters 2–5, transitions, inventory, puzzles, hiding, enemy behavior and all ending presentations in 39 local Chromium scenarios.
+- [x] Export production and diagnostic Web builds and exercise Chapters 2â€“5, transitions, inventory, puzzles, hiding, enemy behavior and all ending presentations in 39 local Chromium scenarios.
 - [x] Default fresh browser sessions to the performance-oriented Low preset; saved quality choices and desktop defaults remain available.
 - [x] Capture and inspect current candidate opening and ghost-fixture views; measure startup, short-view FPS and artifact size locally. Performance remains a release concern; results are recorded in VALIDATION.md.
 - [ ] Complete manual campaign/audio/accessibility review and obtain approval before merging or releasing v1.1.0.
 
-The latest local run passed **502 native gameplay assertions** plus editor import and headless runtime startup using Godot 4.7.2. Local Chromium validation passed 39 scenarios. The branch contains no speech audio, and narration clearance, human review and acceptable performance on target hardware remain outstanding. PR, CI, merge and release tag are still pending; public main and release tags remain unchanged. See the latest entry in VALIDATION.md.
+The v1.1.0 recovery checkpoint passed 502 gameplay assertions and 39 Chromium scenarios. The later navigation usability candidate supersedes those counts: see the final roadmap section and current-candidate results in VALIDATION.md. The branch contains no speech audio, and narration clearance, human review and acceptable performance on target hardware remain outstanding. PR, CI, merge and release tag are still pending; public main and release tags remain unchanged. See the latest entry in VALIDATION.md.
+
+## v1.1.0 navigation usability candidate
+
+- [x] Add live objective destination, required-item, prerequisite and completion metadata for the five campaign chapters.
+- [x] Add optional H route visualization based on the baked navigation map, plus M schematic map and persistent explored-room detail modes.
+- [x] Add progressive J hints and independently saved Story, Normal and Nightmare guidance preferences.
+- [x] Validate actual objective routing, locked-door prerequisites, settings persistence and ending eligibility with 36 focused native assertions.
+- [x] Run full native validation: 538 gameplay assertions passed, alongside editor import and headless runtime.
+- [x] Export production and diagnostic Web builds and pass 42 local Chromium scenarios, including route/map, movement, puzzle, enemy, audio, death/restart and ending flows.
+- [ ] Complete human review of guidance clarity, map legibility and performance on target hardware; do not merge or publish before review approval.
+
+See [VALIDATION.md](VALIDATION.md) for measured results and limits. Candidate screenshots: [objective](docs/screenshots/navigation-objective.png), [route](docs/screenshots/navigation-route.png), [map](docs/screenshots/navigation-map.png).

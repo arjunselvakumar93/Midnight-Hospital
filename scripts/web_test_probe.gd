@@ -55,6 +55,7 @@ func _process(_delta: float) -> void:
 					ancestor=ancestor.get_parent()
 				buttons.append({"text":button.text,"x":rect.position.x,"y":rect.position.y,"width":rect.size.x,"height":rect.size.y,"clip":{"x":clip.position.x,"y":clip.position.y,"width":clip.size.x,"height":clip.size.y}})
 	var campaign_state = Campaign.state if Campaign else {}
+	var navigation_guide = main.navigation_guide
 	var result := {"last_id":last_id,"error":error,"started":main.started,"active":player.active,"ended":game.ended,"ui_mode":game.ui.mode,"health":player.health,"battery":player.battery,"hidden":player.hidden,"hiding_transition":game.hiding.transitioning,"physics_frame":Engine.get_physics_frames(),"position":[player.position.x,player.position.y,player.position.z],"flags":game.flags,"inventory":game.inventory.contents,"documents":game.inventory.documents_found(),"buttons":buttons,"target_id":str(target.get("item_id")) if is_instance_valid(target) else "","target_name":str(target.get("display_name")) if is_instance_valid(target) else "","target_opened":false,"enemy_state":game.enemy.state,"enemy_position":[game.enemy.position.x,game.enemy.position.y,game.enemy.position.z],"enemy_detection":game.enemy.detection,"enemy_can_see":game.enemy.can_see_player(),"nav_ready":game.navigation.synchronized,"nav_polygons":game.navigation.polygon_total,"keypad_status":game.ui.keypad_status.text if is_instance_valid(game.ui.keypad_status) else "","campaign_mode":str(Campaign.mode if Campaign else ""),"campaign_current":int(campaign_state.get("current",0))}
 	if is_instance_valid(target) and target.get_script() == load("res://scripts/gameplay/world_interactable.gd"):
 		result.target_opened = target.opened
@@ -62,6 +63,16 @@ func _process(_delta: float) -> void:
 	result.chapter_id=int(main.get_meta("chapter_id",1))
 	result.opening_caption=main.mvp.interface.opening_caption.text if is_instance_valid(main.mvp.interface.opening_caption) else ""
 	result.objective_text=main.hud.text if is_instance_valid(main.hud) else ""
+	if is_instance_valid(navigation_guide):
+		result.guide_route_enabled=navigation_guide.route_enabled
+		result.guide_route_requested=navigation_guide.route_requested
+		result.guide_route_visible=navigation_guide.route_root.visible
+		result.guide_route_points=navigation_guide.route_points.size()
+		result.guide_marker_visible=navigation_guide.destination_label.visible
+		result.guide_map_open=navigation_guide.map_open
+		result.guide_map_rooms=navigation_guide.map_rooms.size()
+		result.guide_map_doors=navigation_guide.map_doors.size()
+		result.guide_target_id=navigation_guide.current_target_id
 	var journal_menu=main.find_child("JournalMenu",true,false)
 	result.journal_visible=journal_menu.is_visible if is_instance_valid(journal_menu) else false
 	result.journal_documents=game.journal.get_discovered_count() if is_instance_valid(game.journal) else 0
