@@ -59,7 +59,7 @@ Recovery checkpoint: original main.tscn remains the standalone demo/default star
 - [x] Capture and inspect current candidate opening and ghost-fixture views; measure startup, short-view FPS and artifact size locally. Performance remains a release concern; results are recorded in VALIDATION.md.
 - [ ] Complete manual campaign/audio/accessibility review and obtain approval before merging or releasing v1.1.0.
 
-The v1.1.0 recovery checkpoint passed 502 gameplay assertions and 39 Chromium scenarios. The later navigation usability candidate supersedes those counts: see the final roadmap section and current-candidate results in VALIDATION.md. The branch contains no speech audio, and narration clearance, human review and acceptable performance on target hardware remain outstanding. PR, CI, merge and release tag are still pending; public main and release tags remain unchanged. See the latest entry in VALIDATION.md.
+The v1.1.0 recovery checkpoint passed 502 gameplay assertions and 39 Chromium scenarios. The later navigation usability candidate supersedes those counts: see the final roadmap section and current-candidate results in VALIDATION.md. The branch contains no cleared narration audio. PR #8 is open as a draft; its required native/browser validation passed and the deployment job was skipped for the PR. Human acceptance is the remaining merge gate. Public main and release tags remain unchanged. See the latest entry in VALIDATION.md.
 
 ## v1.1.0 navigation usability candidate
 
@@ -68,7 +68,7 @@ The v1.1.0 recovery checkpoint passed 502 gameplay assertions and 39 Chromium sc
 - [x] Add progressive J hints and independently saved Story, Normal and Nightmare guidance preferences.
 - [x] Validate actual objective routing, locked-door prerequisites, settings persistence and ending eligibility with 36 focused native assertions.
 - [x] Run full native validation: 538 gameplay assertions passed, alongside editor import and headless runtime.
-- [x] Export production and diagnostic Web builds and pass 42 local Chromium scenarios, including route/map, movement, puzzle, enemy, audio, death/restart and ending flows.
+- [x] Export production and diagnostic Web builds and pass 44 local Chromium scenarios, including route/map, progressive hints, movement, puzzle, enemy, audio, death/restart and ending flows.
 - [ ] Complete human review of guidance clarity, map legibility and performance on target hardware; do not merge or publish before review approval.
 
 See [VALIDATION.md](VALIDATION.md) for measured results and limits. Candidate screenshots: [objective](docs/screenshots/navigation-objective.png), [route](docs/screenshots/navigation-route.png), [map](docs/screenshots/navigation-map.png).
